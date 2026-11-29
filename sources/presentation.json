@@ -1,6 +1,32 @@
 {
   "records": [
     {
+      "id": "2026-11-28-tuenmun-scaffold-fire",
+      "titleEn": "Secretary for Labour and Welfare meets the media (Tuen Mun scaffolding fire)",
+      "sources": [
+        {
+          "title": "新聞公報（中文）",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/29/P2026112900298.htm"
+        },
+        {
+          "title": "RTHK report (Chinese), 28 November 2026, 21:11 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879618-20261128.htm"
+        },
+        {
+          "title": "RTHK report (Chinese), 28 November 2026, 22:39 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879622-20261128.htm"
+        },
+        {
+          "title": "RTHK report (Chinese), 29 November 2026, 09:30 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879636-20261129.htm"
+        }
+      ]
+    },
+    {
       "id": "2026-11-11-urban",
       "titleEn": "Employer fined for violation of safety legislation",
       "sources": [
@@ -2041,6 +2067,7 @@
       "key": "fire",
       "label": "火災",
       "ids": [
+        "2026-11-28-tuenmun-scaffold-fire",
         "2026-09-09-wangfuk",
         "2025-11-26-highly-concerned-about-no-5-alarm-fire-at-wang-f"
       ]

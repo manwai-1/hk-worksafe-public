@@ -1,6 +1,45 @@
 {
   "records": [
     {
+      "id": "2026-11-28-tuenmun-scaffold-fire",
+      "datetime": "2026-11-28, afternoon (HKT)",
+      "type": "incident",
+      "titleEn": "Secretary for Labour and Welfare meets the media (Tuen Mun scaffolding fire)",
+      "titleZh": "勞工及福利局局長會見傳媒談話內容（只有中文）",
+      "summaryEn": "On the afternoon of 28 November 2026, a fire broke out in scaffolding netting on the external wall of 利通工業大廈 on 建旺街, Tuen Mun, during building maintenance works. Radio Television Hong Kong, quoting the Fire Services Department, reported that a fire call was received at 2:05 pm and that the fire was extinguished at 2:40 pm; that about 200 people had to be evacuated; that part of the external-wall scaffolding was burned; that the fire was found to have started at a 3rd-floor platform on the external wall and spread upwards; that cigarette butts were found on the rooftop and on the scaffolding, and burnt debris and cigarette packs were found on the platform; that the maintenance works did not involve the use of naked-flame tools; and that the Fire Services Department’s preliminary view was that the fire was related to cigarette butts and was not suspicious. The same reports stated that a cross-departmental investigation group led by the Fire Services Department, including the Buildings Department, the Labour Department and the Government Laboratory, would further investigate the cause, and that fire service installations at the building had been tested and found to be operating normally. Those reports did not state a casualty figure. The Labour Department, in a reply quoted by Radio Television Hong Kong on 28 November 2026, said it had sent staff to the scene and was investigating jointly with other departments, including whether smoking was involved, and that it would take action according to the law if contraventions were found. In an official press release issued at 12:23 HKT on 29 November 2026, the Secretary for Labour and Welfare, 孫玉菡, said the Government was highly concerned about the scaffolding fire in Tuen Mun the previous day; that the territory-wide construction site smoking ban had taken effect on 17 July 2026 and had been in force for four months; that in that period the Labour Department had inspected more than 7,000 construction sites and had taken enforcement action against individuals and against contractors considered not to have taken reasonable smoking-control measures; that the Department would investigate the Tuen Mun fire at full speed and would not hesitate to take enforcement action if evidence showed that a contractor had not taken reasonable measures; and that from 30 November 2026 the Labour Department would carry out a special inspection operation targeting repair works with large scaffolding throughout Hong Kong, to better implement the comprehensive smoking ban on construction sites.",
+      "summaryZh": "勞工及福利局局長孫玉菡今日（十一月二十九日）上午會見傳媒時表示，昨日在屯門發生棚架的火災，政府是高度關注的。他說，從今年七月十七日開始，全港地盤已實施全面禁煙，法例已經實施了四個月，其間勞工處巡查了超過7 000個地盤，無論針對個人，或者針對一些當局認為沒有採取合理控煙措施的承建商，都採取了執法行動。就今次屯門發生的火災，當局會全速進行調查，只要掌握到證據，包括發現如果是承建商沒有採取合理措施的話，會毫不猶豫進行執法的工作。從明日（十一月三十日）開始，勞工處會進行一個特別巡查行動，針對全港有大型棚架的維修工程作一個特別巡查行動，確保地盤全禁煙方面可以落實得更加好。官方中文公報於2026年11月29日（星期日）香港時間12時23分發出，並註明只有中文。公報沒有寫出大廈名稱、傷亡數字，亦沒有寫明火警的具體時間。",
+      "legalEn": "The Secretary referred to the territory-wide construction site smoking ban that took effect on 17 July 2026. A reporter at the media session referred to the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section number was stated in the official press release.",
+      "legalZh": "局長提述自2026年7月17日起實施的全港地盤全面禁煙。記者提問中提述《建築地盤（安全）規例》。官方中文公報未列明章次或條次。",
+      "sourceNote": "",
+      "status": "official",
+      "officialSource": "Government of the Hong Kong Special Administrative Region, press release (Labour and Welfare Bureau). Chinese only, issued 29 November 2026 at 12:23 HKT: https://www.info.gov.hk/gia/general/202611/29/P2026112900298.htm Named, dated news reports (Radio Television Hong Kong): 28 November 2026, 21:11 HKT: https://news.rthk.hk/rthk/ch/component/k2/1879618-20261128.htm 28 November 2026, 22:39 HKT: https://news.rthk.hk/rthk/ch/component/k2/1879622-20261128.htm 29 November 2026, 09:30 HKT: https://news.rthk.hk/rthk/ch/component/k2/1879636-20261129.htm",
+      "updatesEn": [],
+      "updatesZh": [],
+      "sources": [
+        {
+          "title": "新聞公報（中文）",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/29/P2026112900298.htm"
+        },
+        {
+          "title": "RTHK report (Chinese), 28 November 2026, 21:11 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879618-20261128.htm"
+        },
+        {
+          "title": "RTHK report (Chinese), 28 November 2026, 22:39 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879622-20261128.htm"
+        },
+        {
+          "title": "RTHK report (Chinese), 29 November 2026, 09:30 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879636-20261129.htm"
+        }
+      ],
+      "patternKey": "fire"
+    },
+    {
       "id": "2026-11-11-urban",
       "datetime": "2026-11-11 (HKT; time of day not stated)",
       "type": "prosecution",
@@ -826,8 +865,18 @@
       "sourceNote": "官方公報標題為「建築地盤全面禁煙法例今日生效（附圖／短片）」，登記冊中文標題略去「（附圖／短片）」。 勞工處另有中文「建築地盤實施全面禁煙的安全提示」專頁，屬安全提示，並非職安警示。摘要只取該頁及生效公告中與登記冊摘要對應的事實，不包括有關「合理步驟」的指導清單。",
       "status": "official",
       "officialSource": "Government of the Hong Kong Special Administrative Region, press release (Labour Department). English: https://www.info.gov.hk/gia/general/202607/17/P2026071600302.htm Chinese: https://www.info.gov.hk/gia/general/202607/17/P2026071600303.htm Labour Department pages: https://www.labour.gov.hk/eng/news/smoking_ban.htm and https://www.labour.gov.hk/tc/news/smoking_ban.htm also https://www.labour.gov.hk/eng/public/od/safety_hints_smoking_ban.htm and https://www.labour.gov.hk/tc/public/od/safety_hints_smoking_ban.htm",
-      "updatesEn": [],
-      "updatesZh": [],
+      "updatesEn": [
+        {
+          "key": "Update (2026-11-29 12:23 HKT)",
+          "value": "In an official press release issued at 12:23 HKT on 29 November 2026 (Chinese only: https://www.info.gov.hk/gia/general/202611/29/P2026112900298.htm), the Secretary for Labour and Welfare said the construction site smoking ban had been in force for four months, that the Labour Department had inspected more than 7,000 construction sites in that period and had taken enforcement action against individuals and against contractors considered not to have taken reasonable smoking-control measures, and that from 30 November 2026 the Department would carry out a special inspection operation targeting repair works with large scaffolding throughout Hong Kong. The same remarks were made in connection with a scaffolding fire in Tuen Mun on 28 November 2026, which is entered as a separate incident record."
+        }
+      ],
+      "updatesZh": [
+        {
+          "key": "Update（2026-11-29 12:23 香港時間）",
+          "value": "勞工及福利局局長孫玉菡於2026年11月29日（星期日）香港時間12時23分發出的官方中文公報（https://www.info.gov.hk/gia/general/202611/29/P2026112900298.htm）中表示，地盤全面禁煙法例已實施四個月，其間勞工處巡查了超過7 000個地盤，並對個人及當局認為沒有採取合理控煙措施的承建商採取了執法行動；從2026年11月30日開始，勞工處會針對全港有大型棚架的維修工程進行特別巡查行動。該等陳述是就2026年11月28日屯門棚架火災而作出，該火災另以獨立事故紀錄載於本冊，並未覆寫本筆。"
+        }
+      ],
       "sources": [
         {
           "title": "Press release (English)",
@@ -3176,6 +3225,7 @@
       "key": "fire",
       "label": "火災",
       "ids": [
+        "2026-11-28-tuenmun-scaffold-fire",
         "2026-09-09-wangfuk",
         "2025-11-26-highly-concerned-about-no-5-alarm-fire-at-wang-f"
       ]
