@@ -1,9 +1,65 @@
 {
   "records": [
     {
+      "id": "2026-11-29-tsingyi-warehouse-fire",
+      "titleEn": "No. 3 alarm fire in Tsing Yi South",
+      "sources": [
+        {
+          "title": "Press release (English), final update (3), issued 22:36 HKT",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/29/P2026112900636.htm"
+        },
+        {
+          "title": "新聞公報（中文），最終更新（三），22時35分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/29/P2026112900637.htm"
+        },
+        {
+          "title": "Press release (English), first release, issued 18:32 HKT",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/29/P2026112900516.htm"
+        },
+        {
+          "title": "新聞公報（中文），首份，18時21分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/29/P2026112900507.htm"
+        },
+        {
+          "title": "RTHK report (Chinese), 29 November 2026, 21:52 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879683-20261129.htm"
+        },
+        {
+          "title": "Wen Wei Po report (Chinese), 30 November 2026, 04:27 HKT",
+          "site": "wenweipo.com",
+          "href": "https://www.wenweipo.com/a/202611/30/AP6b0c8ad6e4b028ec01961e3f.html"
+        },
+        {
+          "title": "am730 report (Chinese), updated 29 November 2026, 22:20 HKT",
+          "site": "am730.com.hk",
+          "href": "https://www.am730.com.hk/article/1066352"
+        },
+        {
+          "title": "TVB News report (Chinese), 29 November 2026, 23:43 HKT",
+          "site": "news.tvb.com",
+          "href": "https://news.tvb.com/sc/1209094-%E9%9D%92%E8%A1%A3%E4%B8%89%E7%B4%9A%E7%81%AB%E6%93%9A%E6%82%89%E8%B2%A8%E5%80%89%E8%81%B7%E5%93%A1%E7%87%92%E7%84%8A%E7%81%AB%E5%B1%91%E7%87%92%E8%91%97%E9%9B%9C%E7%89%A9%E5%BC%95%E8%B5%B7%E7%81%AB%E5%A0%B4%E9%9D%9E%E5%B8%B8%E6%8E%A5%E8%BF%91%E6%B2%B9%E5%BA%AB"
+        }
+      ]
+    },
+    {
       "id": "2026-11-28-tuenmun-scaffold-fire",
       "titleEn": "Secretary for Labour and Welfare meets the media (Tuen Mun scaffolding fire)",
       "sources": [
+        {
+          "title": "Press release (English), issued 21:24 HKT on 30 November 2026",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/30/P2026113000687.htm"
+        },
+        {
+          "title": "新聞公報（中文），2026年11月30日19時59分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202611/30/P2026113000649.htm"
+        },
         {
           "title": "新聞公報（中文）",
           "site": "info.gov.hk",
@@ -2067,6 +2123,7 @@
       "key": "fire",
       "label": "火災",
       "ids": [
+        "2026-11-29-tsingyi-warehouse-fire",
         "2026-11-28-tuenmun-scaffold-fire",
         "2026-09-09-wangfuk",
         "2025-11-26-highly-concerned-about-no-5-alarm-fire-at-wang-f"
