@@ -9,6 +9,7 @@ import {
   assemble,
   chartMonthsFrom,
   classify,
+  formatCountLine,
   isSafeRef,
   loadTexts,
   missingSnapshotStatus,
@@ -54,14 +55,15 @@ function recordMarkdown(item, update) {
   const extra = update
     ? `- **Update (2026-11-21 09:00 HKT):** A dated line.\n`
     : "";
+  const status = item.recordStatus || "official";
   return `### ${item.date}
 
 - **Type:** ${item.type}
 - **Title:** ${item.titleEn} / ${item.titleZh}
-- **Official source:** Fixture page. ${item.href}
+- **Official source:** ${item.sourceLine || `Fixture page. ${item.href}`}
 - **Summary:** ${item.summary}
 - **Legal reference:** None stated.
-${extra}- **Status:** official
+${extra}- **Status:** ${status}
 `;
 }
 
@@ -126,24 +128,33 @@ function toy(options = {}) {
       date: "2026-11-03 (HKT)",
       status: "fetched（2026-11-20 香港時間）",
     },
+    news: {
+      id: "2026-11-15-reported-fixture",
+      type: "incident",
+      titleEn: "Fixture news item",
+      titleZh: "測試報道",
+      href: "https://example.com/fixture-news-2026-11-15",
+      sourceLine: "Fixture News, 2026-11-15. https://example.com/fixture-news-2026-11-15",
+      summary: "A fixture news sentence.",
+      zhSummary: "一則測試報道，不是官方紀錄。",
+      date: "2026-11-15 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+      recordStatus: "reported",
+      sources: [{
+        title: "Fixture News, 2026-11-15",
+        site: "example.com",
+        href: "https://example.com/fixture-news-2026-11-15",
+      }],
+    },
   };
   const keys = options.keys || ["alpha"];
-  const items = keys.map((key) => defs[key]);
+  const items = keys.map((key) => ({ ...defs[key], ...(options.overrides?.[key] || {}) }));
   const scan = options.scan || "2026-11-20 08:59";
   const coverage = options.coverage || "2026年11月1日至2026年11月20日";
-  const counts = {};
-  for (const item of items) counts[item.type] = (counts[item.type] || 0) + 1;
-  const labels = {
-    guidance: "指引",
-    incident: "事故",
-    prosecution: "檢控",
-    alert: "職安警示",
-    "code of practice": "工作守則",
-    "ordinance/regulation": "條例／規例",
-  };
-  const countLine = `${items.length}筆，分為：${Object.entries(counts)
-    .map(([type, count]) => `${labels[type]}（${type}）${count}`)
-    .join("、")}。`;
+  const countLine = formatCountLine(items.map((item) => ({
+    type: item.type,
+    status: item.recordStatus || "official",
+  })));
   const patternIds = options.patternIds || items.map((item) => item.id);
   const register = `# Fixture
 
@@ -173,7 +184,7 @@ ${items.map((item) => summaryMarkdown(item, options.update && item.id.endsWith("
     records: items.map((item) => ({
       id: item.id,
       titleEn: item.titleEn,
-      sources: [{ title: "Fixture", site: "example.com", href: item.href }],
+      sources: item.sources || [{ title: "Fixture", site: "example.com", href: item.href }],
     })),
     patternGroups: [{ key: "other", label: options.patternLabel || "其他", ids: patternIds }],
     followThreads: options.threads || [],
@@ -215,22 +226,8 @@ const FIXTURE_ID = `2099-01-01-fixture-${crypto.randomBytes(3).toString("hex")}`
 function withFixture(texts) {
   const current = assemble(texts);
   if (current.errors.length) throw new Error(current.errors.join("\n"));
-  const counts = {};
-  for (const record of current.records) counts[record.type] = (counts[record.type] || 0) + 1;
-  counts.guidance = (counts.guidance || 0) + 1;
   const total = current.records.length + 1;
-  const labels = {
-    prosecution: "檢控",
-    incident: "事故",
-    alert: "職安警示",
-    guidance: "指引",
-    "code of practice": "工作守則",
-    "ordinance/regulation": "條例／規例",
-  };
-  const countLine = `${total}筆，與登記冊相同，分為：${Object.keys(labels)
-    .filter((type) => counts[type])
-    .map((type) => `${labels[type]}（${type}）${counts[type]}`)
-    .join("、")}。`;
+  const countLine = formatCountLine([...current.records, { type: "guidance", status: "official" }]);
   const registerRecord = `### 2099-01-01 (HKT; fixture, not an official record)
 
 - **Type:** guidance
@@ -775,21 +772,8 @@ check("glued count-line text is a draft and is not dropped", () => {
   if (exit.exitCode !== null || !exit.openPr) throw new Error(JSON.stringify(exit));
 
   const base = assemble(production);
-  const counts = {};
-  for (const record of base.records) counts[record.type] = (counts[record.type] || 0) + 1;
-  counts.incident += 1;
-  const labels = {
-    prosecution: "檢控",
-    incident: "事故",
-    alert: "職安警示",
-    guidance: "指引",
-    "code of practice": "工作守則",
-    "ordinance/regulation": "條例／規例",
-  };
-  const gluedLine = `${base.records.length + 1}筆，與登記冊相同，分為：${Object.keys(labels)
-    .filter((type) => counts[type])
-    .map((type) => `${type === "prosecution" ? "這句不應自動發佈" : labels[type]}（${type}）${counts[type]}`)
-    .join("、")}。`;
+  const gluedLine = formatCountLine([...base.records, { type: "incident", status: "official" }])
+    .replace("檢控（prosecution）", "這句不應自動發佈（prosecution）");
   const id = "2026-11-25-count-line-fixture";
   const registerRecord = `### 2026-11-25 (HKT; fixture, not an official record)
 
@@ -863,21 +847,7 @@ check("a false count before the true count is a draft", () => {
   if (plan(masked) !== "draft") throw new Error(plan(masked));
 
   const base = assemble(production);
-  const counts = {};
-  for (const record of base.records) counts[record.type] = (counts[record.type] || 0) + 1;
-  counts.incident += 1;
-  const labels = {
-    prosecution: "檢控",
-    incident: "事故",
-    alert: "職安警示",
-    guidance: "指引",
-    "code of practice": "工作守則",
-    "ordinance/regulation": "條例／規例",
-  };
-  const countLine = `${base.records.length + 1}筆，與登記冊相同，分為：${Object.keys(labels)
-    .filter((type) => counts[type])
-    .map((type) => `${labels[type]}（${type}）${counts[type]}`)
-    .join("、")}。`;
+  const countLine = formatCountLine([...base.records, { type: "incident", status: "official" }]);
   const id = "2026-11-25-qa-dup-add";
   const registerRecord = `### 2026-11-25 (HKT; fixture, not an official record)
 
@@ -950,13 +920,19 @@ check("published header matches the source cutoff and count", () => {
   const copy = publicCopy(production, { kind: "scan-time", added: [], modified: [], removed: [] });
   if (!content.includes(copy.header)) throw new Error(copy.header);
   if (!content.includes(copy.callout)) throw new Error(copy.callout);
-  const headerCount = copy.header.match(/收錄 (\d+) 筆/);
-  const calloutCount = copy.callout.match(/本冊共 (\d+) 筆/);
+  const headerCount = copy.header.match(/收錄 (\d+) 筆（官方 (\d+) 筆、已報道 (\d+) 筆）/);
+  const calloutCount = copy.callout.match(/本冊共 (\d+) 筆紀錄，其中官方 (\d+) 筆、已報道 (\d+) 筆/);
   if (!headerCount || !calloutCount || headerCount[1] !== calloutCount[1] || Number(headerCount[1]) !== bundle.records.length) {
     throw new Error(`${copy.header} / ${copy.callout}`);
   }
+  if (headerCount[3] !== "0" || calloutCount[3] !== "0" || !copy.header.includes("\u00b7")) {
+    throw new Error(`${copy.header} / ${copy.callout}`);
+  }
   const typeCounts = {};
-  for (const record of bundle.records) typeCounts[record.type] = (typeCounts[record.type] || 0) + 1;
+  for (const record of bundle.records) {
+    if (record.status !== "official" && record.status !== "updated") continue;
+    typeCounts[record.type] = (typeCounts[record.type] || 0) + 1;
+  }
   const labels = [
     ["incident", "意外"],
     ["prosecution", "檢控"],
@@ -975,16 +951,155 @@ check("published header matches the source cutoff and count", () => {
   }
 });
 
-check("callout is refused when a record is not official", () => {
+check("unknown status is invalid and is not counted as official", () => {
   const texts = toy();
-  texts.register = texts.register.replace("- **Status:** official", "- **Status:** reported");
-  let message = "";
-  try {
-    publicCopy(texts, { kind: "scan-time", added: [], modified: [], removed: [] });
-  } catch (error) {
-    message = String(error && error.message);
+  texts.register = texts.register.replace("- **Status:** official", "- **Status:** draft");
+  const result = classifyToy(toy(), texts);
+  assertKind(result, "invalid");
+  if (!result.errors.some((error) => error.includes("未知狀態") && error.includes("不計入官方"))) {
+    throw new Error(result.errors.join("\n"));
   }
-  if (!message.includes("CALLOUT 要求全部紀錄狀態為 official")) throw new Error(message || "non-official status still produced a callout");
+  if (syncExit(plan(result)).exitCode !== 1 || syncExit(plan(result)).openPr) throw new Error(plan(result));
+});
+
+function applyFixture(texts, result) {
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), "sync-apply-"));
+  fs.mkdirSync(path.join(dest, "src"), { recursive: true });
+  fs.writeFileSync(path.join(dest, "src/content.ts"), fs.readFileSync(path.join(root, "src/content.ts")));
+  applySnapshot(dest, texts, result);
+  return dest;
+}
+
+check("mixed official and reported apply writes the new header, callout, and count line", () => {
+  const incoming = toy({
+    keys: ["news", "beta", "alpha"],
+    overrides: { beta: { recordStatus: "updated" } },
+  });
+  const result = classifyToy(toy({ keys: ["alpha"] }), incoming);
+  if (result.kind === "invalid") throw new Error(result.errors.join("\n"));
+  const copy = publicCopy(incoming, result);
+  const dest = applyFixture(incoming, result);
+  const written = fs.readFileSync(path.join(dest, "src/content.ts"), "utf8");
+  const summaries = fs.readFileSync(path.join(dest, "sources/ZH_OFFICIAL_SUMMARIES.md"), "utf8");
+  const countLine = summaries.match(/^\*\*紀錄數目：\*\*\s*(.*)$/m)[1].trim();
+  const expectedCount = formatCountLine([
+    { type: "incident", status: "reported" },
+    { type: "guidance", status: "updated" },
+    { type: "guidance", status: "official" },
+  ]);
+  if (countLine !== expectedCount) throw new Error(countLine);
+  if (!written.includes(copy.header) || !copy.header.includes("收錄 3 筆（官方 2 筆、已報道 1 筆）")) {
+    throw new Error(copy.header);
+  }
+  if (!written.includes(copy.callout)) throw new Error(copy.callout);
+  const lead =
+    "本冊共 3 筆紀錄，其中官方 2 筆、已報道 1 筆。官方紀錄狀態為 official（官方）或 updated（已更新）。已報道紀錄狀態為 reported（已報道），來源為已載明、註有日期的新聞，並非官方公報。";
+  if (!copy.callout.includes(lead) || !copy.callout.includes("指引 2。") || copy.callout.includes("意外 1")) {
+    throw new Error(copy.callout);
+  }
+  if (!copy.header.includes("\u00b7")) throw new Error("middle dot missing");
+  fs.rmSync(dest, { recursive: true, force: true });
+});
+
+check("all-official apply still shows zero reported records", () => {
+  const incoming = toy();
+  const result = classifyToy(incoming, incoming);
+  const copy = publicCopy(incoming, result);
+  const dest = applyFixture(incoming, result);
+  const written = fs.readFileSync(path.join(dest, "src/content.ts"), "utf8");
+  const summaries = fs.readFileSync(path.join(dest, "sources/ZH_OFFICIAL_SUMMARIES.md"), "utf8");
+  if (!written.includes("收錄 1 筆（官方 1 筆、已報道 0 筆）")) throw new Error(copy.header);
+  if (!written.includes("其中官方 1 筆、已報道 0 筆。")) throw new Error(copy.callout);
+  if (!summaries.includes("其中官方 1、已報道 0，")) throw new Error(summaries.split(/^## Records\s*$/m)[0]);
+  fs.rmSync(dest, { recursive: true, force: true });
+});
+
+check("reported without a named dated news URL is invalid", () => {
+  const undated = toy({
+    keys: ["news", "alpha"],
+    overrides: {
+      news: {
+        href: "https://example.com/fixture-news-undated",
+        sourceLine: "Fixture News. https://example.com/fixture-news-undated",
+        sources: [{ title: "Fixture News", site: "example.com", href: "https://example.com/fixture-news-undated" }],
+      },
+    },
+  });
+  const missing = classifyToy(toy({ keys: ["alpha"] }), undated);
+  assertKind(missing, "invalid");
+  if (!missing.errors.some((error) => error.includes("缺少已載明並註有日期的新聞連結"))) {
+    throw new Error(missing.errors.join("\n"));
+  }
+  if (syncExit(plan(missing)).exitCode !== 1 || syncExit(plan(missing)).openPr) throw new Error(plan(missing));
+});
+
+check("reported row with an invented official source is invalid", () => {
+  const invented = toy({
+    keys: ["news", "alpha"],
+    overrides: {
+      news: {
+        sourceLine:
+          "Fixture News, 2026-11-15. https://example.com/fixture-news-2026-11-15 Invented Labour Department source. https://www.labour.gov.hk/fixture/invented-official-source.htm",
+        sources: [
+          { title: "Fixture News, 2026-11-15", site: "example.com", href: "https://example.com/fixture-news-2026-11-15" },
+          {
+            title: "Invented Labour Department source",
+            site: "labour.gov.hk",
+            href: "https://www.labour.gov.hk/fixture/invented-official-source.htm",
+          },
+        ],
+      },
+    },
+  });
+  const result = classifyToy(toy({ keys: ["alpha"] }), invented);
+  assertKind(result, "invalid");
+  if (!result.errors.some((error) => error.includes("含官方勞工處來源"))) throw new Error(result.errors.join("\n"));
+  if (result.errors.some((error) => error.includes("缺少已載明並註有日期的新聞連結"))) {
+    throw new Error(result.errors.join("\n"));
+  }
+  const press = toy({
+    keys: ["news"],
+    overrides: {
+      news: {
+        href: "https://www.info.gov.hk/gia/general/2099/11/15/P2099111500001.htm",
+        sourceLine: "Labour Department press release, 2026-11-15. https://www.info.gov.hk/gia/general/2099/11/15/P2099111500001.htm",
+        sources: [{
+          title: "Labour Department press release, 2026-11-15",
+          site: "info.gov.hk",
+          href: "https://www.info.gov.hk/gia/general/2099/11/15/P2099111500001.htm",
+        }],
+      },
+    },
+  });
+  const pressResult = classifyToy(toy(), press);
+  assertKind(pressResult, "invalid");
+  if (!pressResult.errors.some((error) => error.includes("含官方勞工處來源"))) throw new Error(pressResult.errors.join("\n"));
+});
+
+check("adding a reported id is draft and is not auto-merged", () => {
+  const current = toy({ keys: ["alpha"] });
+  const incoming = toy({
+    keys: ["news", "alpha"],
+    scan: "2026-11-21 09:10",
+    status: "fetched（2026-11-21 香港時間）",
+  });
+  const result = classifyToy(current, incoming);
+  assertKind(result, "add");
+  if (plan(result) !== "draft") throw new Error(plan(result));
+  if (result.added.length !== 1 || result.added[0].status !== "reported" || result.added[0].id !== "2026-11-15-reported-fixture") {
+    throw new Error(JSON.stringify(result.added));
+  }
+  if (result.preambleChanged || !result.scanChanged || result.blocks.length) {
+    throw new Error(JSON.stringify({ preamble: result.preambleChanged, scan: result.scanChanged, blocks: result.blocks }));
+  }
+  const exit = syncExit(plan(result));
+  if (exit.exitCode !== null || !exit.openPr) throw new Error(JSON.stringify(exit));
+});
+
+check("official-only add is still auto-merge", () => {
+  const result = classifyToy(toy({ keys: ["alpha"] }), toy({ keys: ["beta", "alpha"] }));
+  expectPublish(result, "add");
+  if (result.added.some((item) => item.status === "reported")) throw new Error(JSON.stringify(result.added));
 });
 
 check("crlf snapshot matches", () => {
@@ -1020,17 +1135,21 @@ check("apply scan-time rewrites a stale CALLOUT from the snapshot counts", () =>
   const result = classifyToy(current, incoming);
   const dest = fs.mkdtempSync(path.join(os.tmpdir(), "sync-apply-"));
   fs.mkdirSync(path.join(dest, "src"), { recursive: true });
-  const stale = fs
-    .readFileSync(path.join(root, "src/content.ts"), "utf8")
-    .replace(
-      /本冊共 \d+ 筆官方紀錄，狀態均為 official（官方）：[^。]*。/,
-      "本冊共 85 筆官方紀錄，狀態均為 official（官方）：意外 23、檢控 31、職安警示 25、指引 3、法例／規例 2、工作守則 1。",
-    );
+  const original = fs.readFileSync(path.join(root, "src/content.ts"), "utf8");
+  const marker = "export const CALLOUT = `${CUTOFF} ";
+  const start = original.indexOf(marker);
+  const tailAt = original.indexOf("此冊是資料匯編", start);
+  const stale =
+    original.slice(0, start + marker.length) +
+    "本冊共 85 筆官方紀錄，狀態均為 official（官方）：意外 23、檢控 31、職安警示 25、指引 3、法例／規例 2、工作守則 1。" +
+    original.slice(tailAt);
   fs.writeFileSync(path.join(dest, "src/content.ts"), stale);
   applySnapshot(dest, incoming, result);
   const patched = fs.readFileSync(path.join(dest, "src/content.ts"), "utf8");
   const copy = publicCopy(incoming, result);
-  if (!patched.includes("資料截止：2026-11-21 09:10 香港時間 · 收錄 1 筆")) throw new Error("header not refreshed");
+  if (!patched.includes("資料截止：2026-11-21 09:10 香港時間 · 收錄 1 筆（官方 1 筆、已報道 0 筆）")) {
+    throw new Error("header not refreshed");
+  }
   if (!patched.includes("該次掃描未發現新的意外、檢控、職安警示、法例／規例、工作守則或指引")) {
     throw new Error("scan-time note missing");
   }

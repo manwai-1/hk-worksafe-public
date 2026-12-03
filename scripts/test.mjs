@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assemble } from "./lib/register-sources.mjs";
+import { assemble, formatCountLine } from "./lib/register-sources.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
@@ -155,11 +155,29 @@ if (!registerSource.includes("MONTH_FILTER_OPTIONS.map") || !registerSource.incl
 const zhHead = read("sources/ZH_OFFICIAL_SUMMARIES.md").split(/^## Records\s*$/m)[0];
 const cutoffLine = (zhHead.match(/^\*\*資料截止時間：\*\*\s*(.*)$/m) || [])[1]?.trim();
 const coverageLine = (zhHead.match(/^\*\*涵蓋範圍：\*\*\s*(.*)$/m) || [])[1]?.trim();
-const headerLine = `資料截止：${cutoffLine} · 收錄 ${data.records.length} 筆`;
+const countLine = (zhHead.match(/^\*\*紀錄數目：\*\*\s*(.*)$/m) || [])[1]?.trim();
+let nOfficial = 0;
+let nReported = 0;
+const officialCounts = {};
+for (const record of data.records) {
+  if (record.status === "official" || record.status === "updated") {
+    nOfficial += 1;
+    officialCounts[record.type] = (officialCounts[record.type] || 0) + 1;
+  } else if (record.status === "reported") {
+    nReported += 1;
+  } else {
+    fail("未知狀態，不計入官方：" + record.id + " " + record.status);
+  }
+}
+if (nOfficial + nReported !== data.records.length) fail("官方與已報道合計與紀錄不符");
+if (nReported !== 0) fail("正式資料含已報道紀錄");
+const headerLine = `資料截止：${cutoffLine} · 收錄 ${data.records.length} 筆（官方 ${nOfficial} 筆、已報道 ${nReported} 筆）`;
 const contentSource = read("src/content.ts");
 if (!contentSource.includes(headerLine) || !appSource.includes("HEADER_LINE")) {
   fail("頁首截止列缺失");
 }
+if (!headerLine.includes("\u00b7")) fail("頁首截止列缺少間隔號");
+if (countLine !== formatCountLine(assembled.records)) fail("紀錄數目行不是規範句：" + countLine);
 const calloutLabels = [
   ["incident", "意外"],
   ["prosecution", "檢控"],
@@ -168,23 +186,21 @@ const calloutLabels = [
   ["ordinance/regulation", "法例／規例"],
   ["code of practice", "工作守則"],
 ];
-const calloutSentence = contentSource.match(/本冊共 (\d+) 筆官方紀錄，狀態均為 official（官方）：([^。]*)。/);
-const statuses = new Set(data.records.map((record) => record.status));
-if (statuses.size !== 1 || !statuses.has("official")) fail("紀錄狀態並非全部 official：" + [...statuses].join(","));
+const calloutSentence = contentSource.match(/本冊共 (\d+) 筆紀錄，其中官方 (\d+) 筆、已報道 (\d+) 筆。官方紀錄狀態為 official（官方）或 updated（已更新）。已報道紀錄狀態為 reported（已報道），來源為已載明、註有日期的新聞，並非官方公報。([^。]*)。/);
 if (!calloutSentence) fail("CALLOUT 筆數句缺失");
-if (Number(calloutSentence[1]) !== data.records.length) {
-  fail(`CALLOUT 總數 ${calloutSentence[1]} 與紀錄 ${data.records.length} 不符`);
+if (Number(calloutSentence[1]) !== nOfficial + nReported || Number(calloutSentence[2]) !== nOfficial || Number(calloutSentence[3]) !== nReported) {
+  fail(`CALLOUT 筆數 ${calloutSentence && calloutSentence.slice(1, 4).join("/")} 與官方 ${nOfficial}、已報道 ${nReported} 不符`);
 }
 const headerCount = headerLine.match(/收錄 (\d+) 筆/);
 if (!headerCount || headerCount[1] !== calloutSentence[1]) {
   fail(`HEADER_LINE 收錄 ${headerCount ? headerCount[1] : "缺"} 筆，CALLOUT 共 ${calloutSentence[1]} 筆`);
 }
 const expectedCallout = calloutLabels
-  .filter(([type]) => typeCounts[type])
-  .map(([type, label]) => `${label} ${typeCounts[type]}`)
+  .filter(([type]) => officialCounts[type])
+  .map(([type, label]) => `${label} ${officialCounts[type]}`)
   .join("、");
-if (calloutSentence[2] !== expectedCallout) {
-  fail("CALLOUT 類型筆數與紀錄不符：" + calloutSentence[2] + " !== " + expectedCallout);
+if (calloutSentence[4] !== expectedCallout) {
+  fail("CALLOUT 類型筆數與官方紀錄不符：" + calloutSentence[4] + " !== " + expectedCallout);
 }
 if (!cutoffLine || !read("src/content.ts").includes(`涵蓋範圍：${coverageLine}`)) fail("免責截止涵蓋範圍缺失");
 if (!appSource.includes(">說明<") || !appSource.includes("免責說明")) fail("說明或免責說明缺失");
