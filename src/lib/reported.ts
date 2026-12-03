@@ -41,7 +41,7 @@ export function reportedScanSentence(cutoffBody: string, nReported: number): str
 
 const DEATH = /死亡|身亡|遇難|致命|喪生|殉職|不治|斃命|\bfatal(?:ity|ities)?\b|\bkilled\b|\bdied\b|\bdeaths?\b/iu;
 const NEGATED =
-  /沒有(?:人)?死亡|並非致命|非致命|無人死亡|沒有傷亡|無傷亡|無死亡|未述明死亡|未有死亡|not a fatality|non-fatal|no fatality|no deaths?|not fatal|without (?:a )?fatality/iu;
+  /沒有(?:人)?死亡|沒有指工人死亡|並非致命|非致命|無人死亡|沒有傷亡|無傷亡|無死亡|未述明死亡|未有死亡|not a fatality|non-fatal|no fatality|no deaths?|not fatal|without (?:a )?fatality/iu;
 
 export function reportedFactsStateFatality(
   record: Pick<OshRecord, "titleZh" | "titleEn" | "summaryZh" | "summaryEn" | "sourceNote">,

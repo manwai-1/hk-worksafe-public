@@ -922,10 +922,12 @@ check("published header matches the source cutoff and count", () => {
   if (!content.includes(copy.callout)) throw new Error(copy.callout);
   const headerCount = copy.header.match(/收錄 (\d+) 筆（官方 (\d+) 筆、已報道 (\d+) 筆）/);
   const calloutCount = copy.callout.match(/本冊共 (\d+) 筆紀錄，其中官方 (\d+) 筆、已報道 (\d+) 筆/);
+  const nOfficial = bundle.records.filter((record) => record.status === "official" || record.status === "updated").length;
+  const nReported = bundle.records.filter((record) => record.status === "reported").length;
   if (!headerCount || !calloutCount || headerCount[1] !== calloutCount[1] || Number(headerCount[1]) !== bundle.records.length) {
     throw new Error(`${copy.header} / ${copy.callout}`);
   }
-  if (headerCount[3] !== "0" || calloutCount[3] !== "0" || !copy.header.includes("\u00b7")) {
+  if (headerCount[2] !== String(nOfficial) || headerCount[3] !== String(nReported) || calloutCount[3] !== String(nReported) || !copy.header.includes("\u00b7")) {
     throw new Error(`${copy.header} / ${copy.callout}`);
   }
   const typeCounts = {};

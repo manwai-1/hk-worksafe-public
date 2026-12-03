@@ -93,8 +93,11 @@ function periodOf(datetime) {
   return `${named[2]}-${monthName[named[1].toLowerCase()]}`;
 }
 const monthCounts = {};
+const officialChartCounts = { incident: 0, prosecution: 0, alert: 0 };
 for (const record of data.records) {
   if (!["incident", "prosecution", "alert"].includes(record.type)) continue;
+  if (record.status !== "official" && record.status !== "updated") continue;
+  officialChartCounts[record.type] += 1;
   const key = periodOf(record.datetime);
   if (!key) fail("圖表月份無法歸入：" + record.id + " " + record.datetime);
   else {
@@ -127,8 +130,8 @@ for (const [key, counts] of Object.entries(monthCounts)) {
   sums.prosecution += counts.prosecution;
   sums.alert += counts.alert;
 }
-if (sums.incident !== (typeCounts.incident || 0) || sums.prosecution !== (typeCounts.prosecution || 0) || sums.alert !== (typeCounts.alert || 0)) {
-  fail("月份合計與類型數目不符 " + JSON.stringify(sums));
+if (sums.incident !== officialChartCounts.incident || sums.prosecution !== officialChartCounts.prosecution || sums.alert !== officialChartCounts.alert) {
+  fail("月份合計與官方類型數目不符 " + JSON.stringify(sums) + " !== " + JSON.stringify(officialChartCounts));
 }
 if (chartMonths.join(",") !== [...chartMonths].sort().join(",")) fail("趨勢圖月份不是由早到晚：" + chartMonths.join(","));
 if (chartsSource.includes(".reverse(") || chartsSource.includes("TABLE_MONTHS")) fail("趨勢圖反轉了月份陣列");
@@ -170,7 +173,6 @@ for (const record of data.records) {
   }
 }
 if (nOfficial + nReported !== data.records.length) fail("官方與已報道合計與紀錄不符");
-if (nReported !== 0) fail("正式資料含已報道紀錄");
 const headerLine = `資料截止：${cutoffLine} · 收錄 ${data.records.length} 筆（官方 ${nOfficial} 筆、已報道 ${nReported} 筆）`;
 const contentSource = read("src/content.ts");
 if (!contentSource.includes(headerLine) || !appSource.includes("HEADER_LINE")) {
@@ -406,21 +408,25 @@ if (split.nOfficial !== nOfficial || split.nReported !== nReported || split.tota
 if (headerLineFor(contentModule.HEADER_LINE, split.nOfficial, split.nReported) !== contentModule.HEADER_LINE) {
   fail("頁首組句與 HEADER_LINE 不一致");
 }
-if (headerLineFor(contentModule.HEADER_LINE, 87, 1) !== "資料截止：2026-12-01 09:06 香港時間 · 收錄 88 筆（官方 87 筆、已報道 1 筆）") {
+if (headerLineFor(contentModule.HEADER_LINE, 87, 1) !== "資料截止：2026-12-03 17:08 香港時間 · 收錄 88 筆（官方 87 筆、已報道 1 筆）") {
   fail("頁首組句未跟上已報道筆數：" + headerLineFor(contentModule.HEADER_LINE, 87, 1));
 }
 const meta = metaDescriptionFromHeader(contentModule.HEADER_LINE);
 if (!read("index.html").includes(meta)) fail("meta description 未跟上頁首截止：" + meta);
-if (meta.includes("2026年11月20日") || !meta.includes("2026年12月1日 09:06")) fail("meta 截止形式不對：" + meta);
+if (meta.includes("2026年11月20日") || !meta.includes("2026年12月3日 17:08")) fail("meta 截止形式不對：" + meta);
 if (reportedScanSentence(contentModule.CUTOFF, 0) !== "") fail("沒有已報道時仍附加收錄句");
 const scanSentence = reportedScanSentence(contentModule.CUTOFF, 1);
-if (scanSentence !== "2026-12-01 09:06 香港時間 起，本冊亦收錄已報道（新聞）紀錄；該等紀錄不是官方公報，來源以當筆已載明、註有日期的新聞連結為準。") {
+if (scanSentence !== "2026-12-03 17:08 香港時間 起，本冊亦收錄已報道（新聞）紀錄；該等紀錄不是官方公報，來源以當筆已載明、註有日期的新聞連結為準。") {
   fail("收錄經過新句不對：" + scanSentence);
 }
 for (const record of data.records) {
+  if (record.status === "reported") continue;
   if (record.type === "incident" && !includeInFatalTable(record)) fail("官方意外被排除出致命意外：" + record.id);
   if (record.type !== "incident" && includeInFatalTable(record)) fail("非意外被列入致命意外：" + record.id);
 }
+const wahFu = data.records.find((record) => record.id === "2026-12-01-wahfu-swp-injury");
+if (!wahFu || wahFu.status !== "reported" || wahFu.type !== "incident") fail("華富邨已報道紀錄缺失");
+if (includeInFatalTable(wahFu)) fail("華富邨已報道被列入致命意外");
 const nonFatal = {
   type: "incident",
   status: "reported",
@@ -449,7 +455,6 @@ if (!legalZhForDisplay({ status: "reported", legalZh: "《工廠及工業經營�
   fail("已報道真實法例編號被蓋過");
 }
 if (contentModule.STATUS_LABEL.reported !== "已報道") fail("STATUS_LABEL 仍為報道");
-if (JSON.stringify(data).includes('"status": "reported"')) fail("正式資料含已報道紀錄");
 if (read("src/fixtures/reported-preview.ts").includes("華富")) fail("測試夾具寫了華富邨");
 
 if (failures.length) {

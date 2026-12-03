@@ -756,6 +756,7 @@ function chartBlocks(incoming, chartMonths) {
   if (!chartMonths) return [];
   const blocks = [];
   for (const record of incoming.records) {
+    if (record.status === "reported") continue;
     if (!["incident", "prosecution", "alert"].includes(record.type)) continue;
     const period = periodKey(record.heading);
     if (!period || !chartMonths.includes(period)) {

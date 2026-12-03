@@ -1,6 +1,42 @@
 {
   "records": [
     {
+      "id": "2026-12-01-wahfu-swp-injury",
+      "titleEn": "Work accident at Wah Fu Estate involving a suspended working platform",
+      "sources": [
+        {
+          "title": "RTHK report (Chinese), 1 December 2026, 14:37 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1879904-20261201.htm"
+        },
+        {
+          "title": "Oriental Daily report (Chinese), 1 December 2026, 11:14 HKT",
+          "site": "on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261201/bkn-20261201111403796-1201_00822_001.html"
+        },
+        {
+          "title": "HK01 report (Chinese), published 11:27 HKT, updated 12:53 HKT, 1 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60416783/%E9%A6%99%E6%B8%AF%E4%BB%94%E8%8F%AF%E5%AF%8C%E9%82%A8%E9%87%8D%E5%BB%BA%E5%9C%B0%E7%9B%A4-%E5%B7%A5%E4%BA%BA%E9%81%AD%E9%90%B5%E9%80%9A%E6%8F%92%e5%82%B7%e5%A4%A7%e8%85%BF-%E7%8D%B2%e6%95%91%e9%80%81%e9%99%A2"
+        },
+        {
+          "title": "am730 report (Chinese), 1 December 2026, 11:50 HKT",
+          "site": "am730.com.hk",
+          "href": "https://www.am730.com.hk/%E6%9C%AC%E5%9C%B0/1066657/%E8%8F%AF%E5%AF%8C%E9%82%A8%E9%87%8D%E5%BB%BA%E5%9C%B0%E7%9B%A4-%E5%B7%A5%E4%BA%BA%E9%81%AD%E9%90%B5%E9%80%9A%E6%8F%92%E5%82%B7%e5%A4%A7%e8%85%BF%e9%80%81%e9%99%A2"
+        },
+        {
+          "title": "Wen Wei Po report (Chinese), 1 December 2026, 16:02 HKT",
+          "site": "wenweipo.com",
+          "href": "https://www.wenweipo.com/a/202612/01/AP6b0e7f02e4b028ec019656dc.html"
+        },
+        {
+          "title": "Bastille Post report (Chinese), 1 December 2026, 15:00 HKT (updated 15:03 HKT)",
+          "site": "bastillepost.com",
+          "href": "https://www.bastillepost.com/hongkong/article/17299601-%e8%8f%af%e5%af%8c%e9%82%a8%e7%96%91%e6%9c%89%e9%90%b5%e6%9e%9d%e7%94%b1%e5%90%8a%e8%88%b9%e5%a2%ae%e4%b8%8b-%e7%94%b7%e5%b7%a5%e4%ba%ba%e5%a4%a7%e8%85%bf%e8%a2%ab%e6%8f%92%e5%82%b7%e9%80%81%e9%99%a2"
+        }
+      ]
+    },
+    {
       "id": "2026-11-29-tsingyi-warehouse-fire",
       "titleEn": "No. 3 alarm fire in Tsing Yi South",
       "sources": [
@@ -2123,6 +2159,7 @@
       "key": "struck",
       "label": "物體倒塌或擊中",
       "ids": [
+        "2026-12-01-wahfu-swp-injury",
         "2026-11-10-cinfung",
         "2026-11-05-finepoint",
         "2026-09-03-pilot",
