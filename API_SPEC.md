@@ -68,16 +68,17 @@ An incident, prosecution, or alert whose month is outside `CHART_MONTHS` in `src
 
 Scan-time snapshots are applied and published. They are not dropped.
 
-The public cutoff is `HEADER_LINE` and `CUTOFF` in `src/content.ts`. On `scan-time`, `add`, `modify`, and `mixed`, the workflow copies the three source files, regenerates `src/data/register.json`, and rewrites only those two strings:
+The public cutoff is `HEADER_LINE`, `CUTOFF`, and the count sentence in `CALLOUT` in `src/content.ts`. On `scan-time`, `add`, `modify`, and `mixed`, the workflow copies the three source files, regenerates `src/data/register.json`, and rewrites those strings from the snapshot:
 
 - `HEADER_LINE` is `資料截止：{資料截止時間} · 收錄 {N} 筆`, with `N` taken from the snapshot’s record count.
 - For `scan-time`, `CUTOFF` keeps the sentence that the routine scan found no new incident, prosecution, alert, ordinance/regulation, code of practice, or guidance, and uses the snapshot’s coverage line.
 - For `add`, the sentence states how many records were added.
 - For `modify` and `mixed`, the sentence states the added, changed, and removed counts and that they await review.
+- `CALLOUT` stays a template that begins with `${CUTOFF}` and keeps the sentences after the count. The count sentence is generated from the assembled records, not copied from the previous `content.ts`: `本冊共 {N} 筆官方紀錄，狀態均為 official（官方）：` followed by each type that has at least one record, in the order 意外、檢控、職安警示、指引、法例／規例、工作守則. `{N}` and each type count are the snapshot’s record counts, the same counts the `**紀錄數目：**` line must match. The sentence is written only when every record’s status is `official`. Otherwise apply fails and does not leave the previous counts in place. `scripts/test.mjs` fails when the `HEADER_LINE` total, the `CALLOUT` total, or a `CALLOUT` type count disagrees with the built records.
 
-`SCOPE_PARAGRAPHS`, the unused `CALLOUT`, and `README.md` are left as written. They are historical prose, not the live cutoff.
+`SCOPE_PARAGRAPHS` and `README.md` are left as written. They are historical prose, not the live cutoff.
 
-The register caption uses `RECORDS.length`, so an add-only publish does not leave a hardcoded total of 85.
+The register caption uses `RECORDS.length`. `HEADER_LINE` and `CALLOUT` take `{N}` and the type counts from the snapshot, so an add-only publish does not leave a hardcoded total of 85.
 
 ## Merge rules
 
