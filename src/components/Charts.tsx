@@ -1,6 +1,9 @@
 import { useMemo } from "react";
-import { RECORDS, data } from "../data";
+import { BY_ID, RECORDS, data } from "../data";
 import { CHART_MONTHS, monthAxisLabel, recordPeriod } from "../lib/period";
+import { isOfficialRecord } from "../lib/reported";
+
+const OFFICIAL_ONLY_CAPTION = "只計官方紀錄，已報道新聞不列入。";
 
 const SERIES = [
   { key: "incident" as const, name: "意外", color: "#3B82F6" },
@@ -14,6 +17,7 @@ export function Charts() {
       CHART_MONTHS.map((key) => [key, { incident: 0, prosecution: 0, alert: 0 }]),
     ) as Record<(typeof CHART_MONTHS)[number], { incident: number; prosecution: number; alert: number }>;
     for (const record of RECORDS) {
+      if (!isOfficialRecord(record)) continue;
       if (record.type !== "incident" && record.type !== "prosecution" && record.type !== "alert") continue;
       const period = recordPeriod(record.datetime);
       if (!period) continue;
@@ -29,7 +33,13 @@ export function Charts() {
   }, []);
 
   const bars = [...data.patternGroups]
-    .map((group) => ({ label: group.label, value: group.ids.length }))
+    .map((group) => ({
+      label: group.label,
+      value: group.ids.filter((id) => {
+        const record = BY_ID[id];
+        return Boolean(record && isOfficialRecord(record));
+      }).length,
+    }))
     .sort((a, b) => b.value - a.value);
   const max = Math.max(...bars.map((bar) => bar.value));
 
@@ -37,6 +47,7 @@ export function Charts() {
     <div className="chart-grid">
       <section className="card" aria-labelledby="month-chart-heading">
         <h2 id="month-chart-heading">按月分布</h2>
+        <p className="caption chart-scope">{OFFICIAL_ONLY_CAPTION}</p>
         <p className="caption chart-cue">左右滑動查看其他月份</p>
         <div className="chart-scroll" role="region" aria-labelledby="month-chart-heading" tabIndex={0}>
           <div className="chart" aria-hidden="true">
@@ -70,6 +81,7 @@ export function Charts() {
       </section>
       <section className="card" aria-labelledby="category-chart-heading">
         <h2 id="category-chart-heading">按類別分布</h2>
+        <p className="caption chart-scope">{OFFICIAL_ONLY_CAPTION}</p>
         <svg className="category-chart" viewBox="0 0 400 182" role="img" aria-label="按類別分布">
           {bars.map((bar, index) => {
             const rowH = 26;

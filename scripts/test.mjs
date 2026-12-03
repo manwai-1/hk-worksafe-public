@@ -208,7 +208,10 @@ if (!appSource.includes("關注與跟進") || !appSource.includes("按類別查�
 if (appSource.includes("形態歸類") || followSource.includes("形態歸類")) fail("仍使用舊層級名稱");
 if (!followSource.includes("近期關注") || !followSource.includes("其後發展") || !followSource.includes("致命意外")) fail("關注層分段缺失");
 if (!followSource.includes("已有安全提示") || !followSource.includes("尚無職安警示")) fail("關注標示缺失");
-if (!registerSource.includes("全部 {RECORDS.length} 筆官方紀錄")) fail("登記冊總數仍寫死");
+if (!registerSource.includes("全部 {total} 筆紀錄（官方 {nOfficial} 筆、已報道 {nReported} 筆）")) {
+  fail("登記冊總數仍寫死或未列官方／已報道");
+}
+if (registerSource.includes("筆官方紀錄，最新者在前")) fail("登記冊說明仍稱全部為官方紀錄");
 if (!registerSource.includes("顯示英文原文") || !registerSource.includes("const PAGE_SIZE = 15")) {
   fail("登記冊英文開關或分頁缺失");
 }
@@ -343,6 +346,111 @@ if (!read("src/styles.css").includes("background: var(--accent-deep);")) fail("�
 if (!read("vite.config.ts").includes('base: "/hk-worksafe-public/"')) fail("Pages base path 不正確");
 const workflow = read(".github/workflows/pages.yml");
 if (!workflow.includes("actions/deploy-pages") || !workflow.includes("actions/upload-pages-artifact")) fail("Pages workflow 不完整");
+
+const reportedUi = [
+  read("src/components/ReportedMark.tsx"),
+  read("src/lib/reported.ts"),
+  registerSource,
+  followSource,
+  chartsSource,
+  read("src/components/PatternLayer.tsx"),
+  appSource,
+  contentSource,
+  css,
+  read("index.html"),
+].join("\n");
+if (!reportedUi.includes("已報道（新聞報道，並非官方紀錄）")) fail("已報道徽章無障礙名稱缺失");
+if (!reportedUi.includes("新聞報道，並非官方紀錄")) fail("已報道微文缺失");
+if (!reportedUi.includes("此筆為新聞報道，不是勞工處或其他官方機構的公報")) fail("已報道提示缺失");
+if (!reportedUi.includes("不適用（此筆為新聞報道，並無官方法例編號）")) fail("已報道法例編號句缺失");
+if (!registerSource.includes("新聞來源") || !registerSource.includes("官方來源")) fail("來源標題未按紀錄狀態分開");
+if (!registerSource.includes("本冊目前沒有已報道（新聞）紀錄。")) fail("登記冊已報道空狀態缺失");
+if (!followSource.includes('id="reported-news"')) fail("已報道面板缺少 id");
+if (!followSource.includes("沒有符合的已報道紀錄。")) fail("已報道搜尋空狀態缺失");
+if (!followSource.includes("已報道而事實未述明死亡的紀錄不在此列。")) fail("致命意外說明未加句");
+if (!followSource.includes("includeInFatalTable")) fail("致命意外未排除非致命已報道");
+const reportedAt = followSource.indexOf('id="reported-news"');
+const fatalAt = followSource.indexOf("致命意外");
+const threadsAt = followSource.indexOf("其後發展");
+if (!(threadsAt >= 0 && reportedAt > threadsAt && fatalAt > reportedAt)) fail("已報道面板次序不對");
+if (!css.includes(".pill-reported") || !css.includes("border-left: 2px solid var(--warn)")) fail("已報道徽章樣式缺失");
+if (!css.includes("#reported-news")) fail("已報道面板 scroll-margin 缺失");
+if (!chartsSource.includes("只計官方紀錄，已報道新聞不列入。")) fail("圖表說明缺失");
+if (!chartsSource.includes("isOfficialRecord") || !read("src/components/PatternLayer.tsx").includes("isOfficialRecord")) {
+  fail("圖表或按類別查看未限官方紀錄");
+}
+if (!appSource.includes("本冊紀錄") || appSource.includes("總紀錄")) fail("KPI 標籤未改");
+if (!appSource.includes("官方 {nOfficial} 筆 · 已報道 {nReported} 筆")) fail("KPI 未列官方與已報道");
+if (!appSource.includes("reportedScanSentence")) fail("收錄經過未按已報道筆數附加");
+if (contentSource.includes("紀錄按官方來源編列，並非勞工處或香港特區政府刊物。")) fail("紀錄編列或 CALLOUT 仍稱整冊只按官方來源");
+if (!contentSource.includes("此冊是資料匯編")) fail("CALLOUT 缺少此冊是資料匯編標記");
+if (!contentSource.includes("已報道紀錄的摘要只可取自該筆快照已載明的新聞來源")) fail("CALLOUT 尾段仍把摘要限於官方來源");
+if (!contentSource.includes("加注日期的更新行") || contentSource.includes("加註")) fail("加注被改掉");
+if (contentSource.includes("本冊亦收錄已報道")) fail("收錄經過在沒有已報道紀錄時寫入了新句");
+if (!contentSource.includes('reported: "已報道"') || contentSource.includes('reported: "報道"')) fail("狀態標籤仍為報道");
+if (!contentSource.includes('label: "已報道"')) fail("篩選標籤仍為報道");
+if (read("index.html").includes("2026年11月20日") || read("index.html").includes("官方紀錄資料匯編")) fail("meta 仍是舊的官方匯編截止");
+
+const {
+  headerLineFor,
+  metaDescriptionFromHeader,
+  reportedScanSentence,
+  includeInFatalTable,
+  legalZhForDisplay,
+  splitCounts,
+  REPORTED_LEGAL_ABSENT,
+} = await import("../src/lib/reported.ts");
+const contentModule = await import("../src/content.ts");
+const split = splitCounts(data.records);
+if (split.nOfficial !== nOfficial || split.nReported !== nReported || split.total !== data.records.length) fail("筆數拆分不符");
+if (headerLineFor(contentModule.HEADER_LINE, split.nOfficial, split.nReported) !== contentModule.HEADER_LINE) {
+  fail("頁首組句與 HEADER_LINE 不一致");
+}
+if (headerLineFor(contentModule.HEADER_LINE, 87, 1) !== "資料截止：2026-12-01 09:06 香港時間 · 收錄 88 筆（官方 87 筆、已報道 1 筆）") {
+  fail("頁首組句未跟上已報道筆數：" + headerLineFor(contentModule.HEADER_LINE, 87, 1));
+}
+const meta = metaDescriptionFromHeader(contentModule.HEADER_LINE);
+if (!read("index.html").includes(meta)) fail("meta description 未跟上頁首截止：" + meta);
+if (meta.includes("2026年11月20日") || !meta.includes("2026年12月1日 09:06")) fail("meta 截止形式不對：" + meta);
+if (reportedScanSentence(contentModule.CUTOFF, 0) !== "") fail("沒有已報道時仍附加收錄句");
+const scanSentence = reportedScanSentence(contentModule.CUTOFF, 1);
+if (scanSentence !== "2026-12-01 09:06 香港時間 起，本冊亦收錄已報道（新聞）紀錄；該等紀錄不是官方公報，來源以當筆已載明、註有日期的新聞連結為準。") {
+  fail("收錄經過新句不對：" + scanSentence);
+}
+for (const record of data.records) {
+  if (record.type === "incident" && !includeInFatalTable(record)) fail("官方意外被排除出致命意外：" + record.id);
+  if (record.type !== "incident" && includeInFatalTable(record)) fail("非意外被列入致命意外：" + record.id);
+}
+const nonFatal = {
+  type: "incident",
+  status: "reported",
+  titleZh: "預覽夾具",
+  titleEn: "fixture",
+  summaryZh: "工人受傷並送院，並非致命，沒有死亡。",
+  summaryEn: "A worker was injured and sent to hospital. This is not a fatality. No death was stated.",
+  sourceNote: "未見勞工處新聞公報。",
+};
+if (includeInFatalTable(nonFatal)) fail("非致命已報道被列入致命意外");
+if (!includeInFatalTable({ ...nonFatal, status: "official", summaryZh: "沒有死亡。" })) fail("官方意外因字面被排除");
+if (!includeInFatalTable({ ...nonFatal, summaryZh: "一人死亡。", summaryEn: "One worker died.", titleZh: "已述明死亡" })) {
+  fail("已述明死亡的已報道未被列入");
+}
+if (includeInFatalTable({ ...nonFatal, type: "prosecution", summaryZh: "一人死亡。", summaryEn: "One worker died." })) {
+  fail("非意外已報道被列入致命意外");
+}
+if (legalZhForDisplay({ status: "reported", legalZh: "" }) !== REPORTED_LEGAL_ABSENT) fail("已報道無法例編號時未顯示不適用");
+if (legalZhForDisplay({ status: "reported", legalZh: "官方中文來源未列明條次。" }) !== REPORTED_LEGAL_ABSENT) {
+  fail("已報道沿用了官方法例缺項句");
+}
+if (legalZhForDisplay({ status: "official", legalZh: "官方中文來源未列明條次。" }) !== "官方中文來源未列明條次。") {
+  fail("官方法例編號被改寫");
+}
+if (!legalZhForDisplay({ status: "reported", legalZh: "《工廠及工業經營條例》（第59章）。" }).includes("第59章")) {
+  fail("已報道真實法例編號被蓋過");
+}
+if (contentModule.STATUS_LABEL.reported !== "已報道") fail("STATUS_LABEL 仍為報道");
+if (JSON.stringify(data).includes('"status": "reported"')) fail("正式資料含已報道紀錄");
+if (read("src/fixtures/reported-preview.ts").includes("華富")) fail("測試夾具寫了華富邨");
 
 if (failures.length) {
   console.error(failures.join("\n"));

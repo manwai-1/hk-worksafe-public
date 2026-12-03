@@ -2,9 +2,11 @@ import { useMemo, useState } from "react";
 import { THREAD_STATUS_OPTIONS, TYPE_LABEL } from "../content";
 import { BY_ID, RECORDS, data } from "../data";
 import { dateLabel, dateShort } from "../lib/period";
+import { includeInFatalTable, isOfficialRecord } from "../lib/reported";
 import { DateText } from "../lib/text";
 import type { FollowThread, OshRecord } from "../types";
 import { TitleMark } from "./marks";
+import { ReportedMark } from "./ReportedMark";
 import { StackRecordTable } from "./RecordTable";
 
 const NO_ALERT_IDS = new Set(["2026-11-05-shatin", "2026-10-07-tungchung"]);
@@ -53,10 +55,11 @@ export function FollowLayer({ onOpen }: { onOpen: (id: string) => void }) {
   const [threadQuery, setThreadQuery] = useState("");
   const [threadStatusFilter, setThreadStatusFilter] = useState("all");
   const [threadsExpanded, setThreadsExpanded] = useState(false);
+  const [reportedQuery, setReportedQuery] = useState("");
 
   const watchRows = useMemo(() => {
-    const rows = [BY_ID["2026-11-05-shatin"], BY_ID["2026-10-07-tungchung"]].filter((record): record is OshRecord =>
-      Boolean(record),
+    const rows = [BY_ID["2026-11-05-shatin"], BY_ID["2026-10-07-tungchung"]].filter(
+      (record): record is OshRecord => Boolean(record) && isOfficialRecord(record),
     );
     const needle = noAlertQuery.trim().toLowerCase();
     if (!needle) return rows;
@@ -85,7 +88,27 @@ export function FollowLayer({ onOpen }: { onOpen: (id: string) => void }) {
   }, [threadQuery, threadStatusFilter]);
 
   const shownThreads = threadsExpanded ? filteredThreads : filteredThreads.slice(0, 5);
-  const incidents = RECORDS.filter((record) => record.type === "incident");
+  const reportedNeedle = reportedQuery.trim().toLowerCase();
+  const reportedRows = useMemo(() => {
+    const rows = RECORDS.filter((record) => record.status === "reported");
+    if (!reportedNeedle) return rows;
+    return rows.filter((record) =>
+      [
+        record.titleZh,
+        record.titleEn,
+        record.summaryZh,
+        record.summaryEn,
+        record.officialSource,
+        record.sourceNote,
+        ...record.sources.flatMap((source) => [source.title, source.href, source.site]),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(reportedNeedle),
+    );
+  }, [reportedNeedle]);
+  const incidents = RECORDS.filter((record) => includeInFatalTable(record));
+  const fatalTitle = incidents.some((record) => record.status === "reported") ? "中文標題" : "官方中文標題";
 
   return (
     <div id="follow-up" className="layer">
@@ -240,6 +263,63 @@ export function FollowLayer({ onOpen }: { onOpen: (id: string) => void }) {
         ) : null}
       </section>
 
+      <section id="reported-news" className="panel" aria-labelledby="reported-heading">
+        <h2 id="reported-heading" className="panel-title">
+          <TitleMark kind="list" />
+          已報道（新聞）
+        </h2>
+        <p className="caption">
+          僅列本冊已載、狀態為已報道的新聞紀錄，最新者在前。不是官方公報，亦不是職安警示或安全提示。
+        </p>
+        <label className="field">
+          搜尋已報道紀錄的標題或來源
+          <input
+            type="search"
+            value={reportedQuery}
+            onChange={(event) => setReportedQuery(event.target.value)}
+            placeholder="標題或新聞來源"
+          />
+        </label>
+        {reportedRows.length === 0 ? (
+          <p className="empty">{reportedNeedle ? "沒有符合的已報道紀錄。" : "本冊目前沒有已報道（新聞）紀錄。"}</p>
+        ) : (
+          <StackRecordTable
+            caption="已報道（新聞），最新者在前。"
+            rows={reportedRows}
+            columns={[
+              {
+                key: "date",
+                label: "日期",
+                stack: "date",
+                render: (record) => <DateText value={dateShort(record.datetime)} />,
+              },
+              {
+                key: "title",
+                label: "中文標題",
+                stack: "title",
+                render: (record) => <span className="stack-title">{record.titleZh}</span>,
+              },
+              {
+                key: "mark",
+                label: "標示",
+                stack: "mark",
+                render: () => <ReportedMark />,
+              },
+              {
+                key: "action",
+                label: "紀錄",
+                stack: "action",
+                render: (record) => (
+                  <button type="button" className="quiet stack-action" onClick={() => onOpen(record.id)}>
+                    查看
+                  </button>
+                ),
+              },
+            ]}
+          />
+        )}
+      </section>
+
       <section className="panel" aria-labelledby="fatals-heading">
         <h2 id="fatals-heading" className="panel-title">
           <TitleMark kind="list" />
@@ -247,11 +327,11 @@ export function FollowLayer({ onOpen }: { onOpen: (id: string) => void }) {
         </h2>
         <div className="table-scroll">
           <table className="data-table">
-            <caption>本冊全部意外類紀錄，最新者在前。</caption>
+            <caption>本冊全部意外類紀錄，最新者在前。已報道而事實未述明死亡的紀錄不在此列。</caption>
             <thead>
               <tr>
                 <th scope="col">日期</th>
-                <th scope="col">官方中文標題</th>
+                <th scope="col">{fatalTitle}</th>
                 <th scope="col">跟進狀態</th>
                 <th scope="col">紀錄</th>
               </tr>
@@ -262,7 +342,10 @@ export function FollowLayer({ onOpen }: { onOpen: (id: string) => void }) {
                 return (
                   <tr key={record.id}>
                     <td>{dateShort(record.datetime)}</td>
-                    <td>{record.titleZh}</td>
+                    <td>
+                      <span className="stack-title">{record.titleZh}</span>
+                      {record.status === "reported" ? <ReportedMark /> : null}
+                    </td>
                     <td>
                       <span className={`pill pill-${followTone(label)}`}>{label}</span>
                     </td>
