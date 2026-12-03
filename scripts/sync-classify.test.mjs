@@ -732,11 +732,46 @@ check("missing or incomplete count lines are invalid and open no pull request", 
 
 check("published header matches the source cutoff and count", () => {
   const content = fs.readFileSync(path.join(root, "src/content.ts"), "utf8");
+  const bundle = assemble(production);
+  if (bundle.errors.length) throw new Error(bundle.errors.join("\n"));
   const copy = publicCopy(production, { kind: "scan-time", added: [], modified: [], removed: [] });
   if (!content.includes(copy.header)) throw new Error(copy.header);
+  if (!content.includes(copy.callout)) throw new Error(copy.callout);
+  const headerCount = copy.header.match(/收錄 (\d+) 筆/);
+  const calloutCount = copy.callout.match(/本冊共 (\d+) 筆/);
+  if (!headerCount || !calloutCount || headerCount[1] !== calloutCount[1] || Number(headerCount[1]) !== bundle.records.length) {
+    throw new Error(`${copy.header} / ${copy.callout}`);
+  }
+  const typeCounts = {};
+  for (const record of bundle.records) typeCounts[record.type] = (typeCounts[record.type] || 0) + 1;
+  const labels = [
+    ["incident", "意外"],
+    ["prosecution", "檢控"],
+    ["alert", "職安警示"],
+    ["guidance", "指引"],
+    ["ordinance/regulation", "法例／規例"],
+    ["code of practice", "工作守則"],
+  ];
+  for (const [type, label] of labels) {
+    const count = typeCounts[type] || 0;
+    if (!count) continue;
+    if (!copy.callout.includes(`${label} ${count}`)) throw new Error(`${label} ${count} missing from ${copy.callout}`);
+  }
   if (content.includes("該次掃描未發現新的意外、檢控、職安警示、法例／規例、工作守則或指引") && !content.includes(copy.body)) {
     throw new Error(copy.body);
   }
+});
+
+check("callout is refused when a record is not official", () => {
+  const texts = toy();
+  texts.register = texts.register.replace("- **Status:** official", "- **Status:** reported");
+  let message = "";
+  try {
+    publicCopy(texts, { kind: "scan-time", added: [], modified: [], removed: [] });
+  } catch (error) {
+    message = String(error && error.message);
+  }
+  if (!message.includes("CALLOUT 要求全部紀錄狀態為 official")) throw new Error(message || "non-official status still produced a callout");
 });
 
 check("crlf snapshot matches", () => {
@@ -766,20 +801,36 @@ check("follow thread of only a new record stays add", () => {
   if (plan(result) !== "publish") throw new Error(plan(result));
 });
 
-check("apply scan-time is idempotent and refreshes the cutoff", () => {
+check("apply scan-time rewrites a stale CALLOUT from the snapshot counts", () => {
   const current = toy();
   const incoming = toy({ scan: "2026-11-21 09:10", status: "fetched（2026-11-21 香港時間）" });
   const result = classifyToy(current, incoming);
   const dest = fs.mkdtempSync(path.join(os.tmpdir(), "sync-apply-"));
   fs.mkdirSync(path.join(dest, "src"), { recursive: true });
-  fs.copyFileSync(path.join(root, "src/content.ts"), path.join(dest, "src/content.ts"));
+  const stale = fs
+    .readFileSync(path.join(root, "src/content.ts"), "utf8")
+    .replace(
+      /本冊共 \d+ 筆官方紀錄，狀態均為 official（官方）：[^。]*。/,
+      "本冊共 85 筆官方紀錄，狀態均為 official（官方）：意外 23、檢控 31、職安警示 25、指引 3、法例／規例 2、工作守則 1。",
+    );
+  fs.writeFileSync(path.join(dest, "src/content.ts"), stale);
   applySnapshot(dest, incoming, result);
   const patched = fs.readFileSync(path.join(dest, "src/content.ts"), "utf8");
+  const copy = publicCopy(incoming, result);
   if (!patched.includes("資料截止：2026-11-21 09:10 香港時間 · 收錄 1 筆")) throw new Error("header not refreshed");
   if (!patched.includes("該次掃描未發現新的意外、檢控、職安警示、法例／規例、工作守則或指引")) {
     throw new Error("scan-time note missing");
   }
-  if (!patched.includes("本冊共 85 筆官方紀錄")) throw new Error("unused CALLOUT was rewritten");
+  if (!patched.includes(copy.callout)) throw new Error("CALLOUT was not generated from the snapshot: " + copy.callout);
+  if (patched.includes("本冊共 85 筆") || patched.includes("意外 23")) throw new Error("stale CALLOUT counts survived");
+  const headerCount = copy.header.match(/收錄 (\d+) 筆/);
+  const calloutCount = copy.callout.match(/本冊共 (\d+) 筆/);
+  if (!headerCount || !calloutCount || headerCount[1] !== "1" || calloutCount[1] !== "1" || !copy.callout.includes("指引 1")) {
+    throw new Error(`${copy.header} / ${copy.callout}`);
+  }
+  applySnapshot(dest, incoming, result);
+  const twice = fs.readFileSync(path.join(dest, "src/content.ts"), "utf8");
+  if (twice !== patched) throw new Error("second apply changed CALLOUT");
   const written = loadTexts(dest);
   const again = classifyToy(written, incoming);
   assertKind(again, "none");

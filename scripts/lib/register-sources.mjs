@@ -644,12 +644,45 @@ export function cutoffNote(result) {
   return `最近一次例行掃描；加入 ${result.added.length} 筆，既有紀錄改動 ${result.modified.length} 筆，移除 ${result.removed.length} 筆，尚待覆核`;
 }
 
+// Page labels. The count line uses 事故 and 條例／規例; the public callout uses 意外 and 法例／規例.
+const CALLOUT_LABELS = [
+  ["incident", "意外"],
+  ["prosecution", "檢控"],
+  ["alert", "職安警示"],
+  ["guidance", "指引"],
+  ["ordinance/regulation", "法例／規例"],
+  ["code of practice", "工作守則"],
+];
+
+export function calloutCountSentence(records) {
+  const typeCounts = new Map();
+  const statuses = new Set();
+  for (const record of records) {
+    typeCounts.set(record.type, (typeCounts.get(record.type) || 0) + 1);
+    statuses.add((record.reg?.fields?.Status || "").trim());
+  }
+  if (statuses.size !== 1 || !statuses.has("official")) {
+    throw new Error("CALLOUT 要求全部紀錄狀態為 official");
+  }
+  const parts = [];
+  let covered = 0;
+  for (const [type, label] of CALLOUT_LABELS) {
+    const count = typeCounts.get(type) || 0;
+    if (!count) continue;
+    parts.push(`${label} ${count}`);
+    covered += count;
+  }
+  if (covered !== records.length) throw new Error("CALLOUT 類型未覆蓋全部紀錄");
+  return `本冊共 ${records.length} 筆官方紀錄，狀態均為 official（官方）：${parts.join("、")}。`;
+}
+
 export function publicCopy(texts, result) {
   const bundle = assemble(texts);
   if (bundle.errors.length) throw new Error(bundle.errors.join("\n"));
   const header = `資料截止：${bundle.scan.cutoff} · 收錄 ${bundle.records.length} 筆`;
   const body = `資料截止：${bundle.scan.cutoff}（${cutoffNote(result)}）。涵蓋範圍：${bundle.scan.coverage}。`;
-  return { header, body, recordCount: bundle.records.length };
+  const callout = calloutCountSentence(bundle.records);
+  return { header, body, callout, recordCount: bundle.records.length };
 }
 
 function replaceOnce(source, regex, replacement) {
@@ -662,6 +695,12 @@ export function patchContent(content, texts, result) {
   const copy = publicCopy(texts, result);
   let next = replaceOnce(content, /export const HEADER_LINE = ".*";/, `export const HEADER_LINE = ${JSON.stringify(copy.header)};`);
   next = replaceOnce(next, /export const CUTOFF =\n  ".*";/, `export const CUTOFF =\n  ${JSON.stringify(copy.body)};`);
+  const calloutPrefix = "export const CALLOUT = `" + "${CUTOFF} ";
+  next = replaceOnce(
+    next,
+    /export const CALLOUT = `\$\{CUTOFF\} 本冊共 \d+ 筆官方紀錄，狀態均為 official（官方）：[^。]*。/,
+    calloutPrefix + copy.callout,
+  );
   return next;
 }
 
