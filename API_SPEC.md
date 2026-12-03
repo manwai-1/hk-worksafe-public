@@ -43,24 +43,27 @@ Records are compared by id. A dated progress update on an existing record is not
 | Kind | Meaning | Plan |
 | --- | --- | --- |
 | `none` | Parsed snapshot matches `main` | Exit 0. No commit. |
-| `add` | New ids only. Existing bodies, relative order, pattern labels, and non-scan prose are unchanged. Derived counts may change so they match the records. | Publish after CI. Auto-merge. |
-| `append` | Existing records changed only by appended dated update lines. The snapshot may also add new ids and may update derived counts, statistics, or scan-date metadata. | Publish after CI. Auto-merge. Not a draft. |
+| `add` | New ids only. Existing bodies, relative order, pattern labels, and non-scan prose are unchanged. Derived counts may change so they match the records. | Publish after CI and auto-merge when every new id is `official` or `updated`. A new `reported` id is a draft and is not auto-merged. |
+| `append` | Existing records changed only by appended dated update lines. The snapshot may also add new ids and may update derived counts, statistics, or scan-date metadata. | Publish after CI and auto-merge when no new id is `reported`. A new `reported` id is a draft and is not auto-merged. |
 | `scan-time` | Only scan-date metadata, derived counts, or statistics changed. No record body change. | Publish after CI. Auto-merge. |
 | `modify` | An existing record’s historical text was rewritten, a record was removed, or page structure changed, and no new id was added. | Draft pull request. No auto-merge. |
 | `mixed` | At least one new id and at least one real modification or removal. An append plus a new id is `append`, not `mixed`. | Draft pull request. The body lists both. No auto-merge. |
-| `invalid` | The snapshot cannot be assembled (count mismatch, missing id, title or type mismatch, source URL missing from `presentation.json`, record with no pattern group, bad JSON, missing cutoff). | Exit 1. No commit and no pull request. |
+| `invalid` | The snapshot cannot be assembled (count mismatch, missing id, title or type mismatch, an official source URL missing from `presentation.json`, a `reported` record without a named dated news URL, a `reported` record that contains an official Labour Department source, an unknown status, record with no pattern group, bad JSON, missing cutoff). | Exit 1. No commit and no pull request. |
 
-Auto-merge (a normal pull request, not a draft) when the snapshot only does any combination of these:
+Auto-merge (a normal pull request, not a draft) when the snapshot only does any combination of these, and adds no `reported` id:
 
-- adds new official records
+- adds new official records (`status` `official` or `updated`)
 - appends dated progress updates to existing records
 - updates derived counts, statistics, or scan-date metadata
 
 Open a draft for the owner’s manual approval when the snapshot does any of these, even if it also adds records, appends updates, or refreshes counts and scan dates:
 
+- adds any id whose status is `reported`
 - deletes any record
 - rewrites or overwrites existing historical text
 - changes page structure or logic
+
+Adding a `reported` id is a draft and is not auto-merged, even when the diff is otherwise add-only or append-only and also updates derived counts or the cutoff. Adding official records, append-only dated updates, and scan-time metadata still auto-merge when they meet the rules above and the snapshot includes no new `reported` id. `nOfficial` counts `official` and `updated`. `nReported` counts `reported`. `total` is `nOfficial + nReported`. Any other status is unknown: the snapshot is `invalid`, and that status is not counted as 官方.
 
 Append-only means the previous record text stays byte-identical. The new text is only dated update lines: a new field whose key starts with `Update`, is not `Updates`, and contains a `YYYY-MM-DD` date, or extra lines at the end of an existing update field where that field’s previous text is a byte-identical prefix and each added line contains a `YYYY-MM-DD` date. Those new lines come after every historical update line, or immediately before `Status` / `ZH source status` when that does not push a historical update line backward. `ZH source status` may change in the same record; that stamp is scan metadata. An undated update line, a line inserted before historical text, an edited or deleted earlier update, or any other change to an earlier line is not append-only.
 
@@ -70,7 +73,7 @@ Scan metadata and derived counts, which are not an item modification:
 - `**資料截止時間：**` and `**涵蓋範圍：**`
 - the preamble date in `並於YYYY-MM-DD 香港時間讀取核對`
 - each record’s `ZH source status` fetch stamp
-- the canonical total and each type count on `**紀錄數目：**`, when the numbers match the records and the non-numeric wording left after those numbers are removed is unchanged
+- the canonical total, the `其中官方` count, the `已報道` count, and each official type count on `**紀錄數目：**`, when those numbers match the records and the non-numeric wording left after those numbers are removed is unchanged
 
 A derived-count or scan-date edit by itself is `scan-time` and is auto-merged. A count line that does not match the records is `invalid`. Unexpected wording on that line is `modify` or `mixed` and a draft.
 
@@ -80,29 +83,35 @@ Page structure or logic, which stays a draft, is any of: existing-record order, 
 
 Comparison uses the raw record text that would be written, not only the fields the parser keeps. Text before the first field, an earlier duplicate field, or any other raw change to an existing record is `modify` (or `mixed` when new records are also present), even if the parsed summary is unchanged and the cutoff also moved. The only record-local text that may change on the `scan-time` path is `ZH source status`. On the `append` path the only additional record-local text is the new dated update lines.
 
-The `**紀錄數目：**` line is required. If it is missing, or it states a total without the per-type counts, the snapshot is `invalid`: exit 1 and no pull request. Unexpected text on a complete line is `modify` and a draft, not `scan-time`, `add`, or `none`. That includes a label rewritten directly against `（type）`, a second `N筆`, spaced trailing prose such as `QA count prose`, a repeated type token (a false count before the true count), and a literal mask such as `«TOTAL»`. The draft stands when that text is the only edit, when the cutoff also changes, and when a new in-range record is added in the same snapshot. Updating the single canonical total and each type’s single canonical count so the numbers match the records is not, by itself, a modification. A repeated token is not that update: the extra token stays in the comparison. If the last number for a type does not match the records, the snapshot is `invalid`.
+The `**紀錄數目：**` line is required. Its canonical wording, including when `nReported` is 0, is:
 
-An incident, prosecution, or alert whose month is outside `CHART_MONTHS` in `src/lib/period.ts` is not auto-merged. The kind may still be `add`, but the plan is a draft. Extending the chart is a code change on that draft; this workflow does not edit `period.ts`.
+`**紀錄數目：** {total}筆，與登記冊相同，其中官方 {nOfficial}、已報道 {nReported}，官方分為：檢控（prosecution）{n}、事故（incident）{n}、職安警示（alert）{n}、指引（guidance）{n}、工作守則（code of practice）{n}、條例／規例（ordinance/regulation）{n}。`
+
+`{total}` is `nOfficial + nReported`. The `官方分為` counts are official-only (`official` and `updated`). A `reported` row is not included in those type counts, even when its type is `incident`. If the line is missing, or it states a total without the official / 已報道 split or without the per-type counts, the snapshot is `invalid`: exit 1 and no pull request. Unexpected text on a complete line is `modify` and a draft, not `scan-time`, `add`, or `none`. That includes a label rewritten directly against `（type）`, a second `N筆`, spaced trailing prose such as `QA count prose`, a repeated type token (a false count before the true count), and a literal mask such as `«TOTAL»`. The draft stands when that text is the only edit, when the cutoff also changes, and when a new in-range record is added in the same snapshot. Updating the single canonical total, the single `其中官方` count, the single `已報道` count, and each type’s single canonical count so the numbers match the records is not, by itself, a modification. Comparison removes the first `{total}筆`, the first `官方 {nOfficial}`, the first `已報道 {nReported}`, and the first count of each official type. A repeated token is not that update: the extra token stays in the comparison. If the last number for a type does not match the official records, or the stated official / 已報道 numbers do not match, the snapshot is `invalid`. The first change from the previous `分為：` line to this wording is page structure. After this wording is on `main`, later number-only updates are derived counts.
+
+An official or updated incident, prosecution, or alert whose month is outside `CHART_MONTHS` in `src/lib/period.ts` is not auto-merged. The kind may still be `add`, but the plan is a draft. Extending the chart is a code change on that draft; this workflow does not edit `period.ts`. A `reported` record is not a chart-month block: the charts count official records only, so a reported incident outside `CHART_MONTHS` does not by itself stop a later official-only snapshot from auto-merging.
 
 ## Scan-time choice
 
 Scan-time snapshots are applied and published. They are not dropped.
 
-The public cutoff is `HEADER_LINE`, `CUTOFF`, and the count sentence in `CALLOUT` in `src/content.ts`. On `scan-time`, `add`, `modify`, and `mixed`, the workflow copies the three source files, regenerates `src/data/register.json`, and rewrites those strings from the snapshot:
+The public cutoff is `HEADER_LINE`, `CUTOFF`, and the count sentences in `CALLOUT` in `src/content.ts`. On `scan-time`, `add`, `modify`, and `mixed`, the workflow copies the three source files, regenerates `src/data/register.json`, and rewrites those strings from the snapshot:
 
-- `HEADER_LINE` is `資料截止：{資料截止時間} · 收錄 {N} 筆`, with `N` taken from the snapshot’s record count.
+- `HEADER_LINE` is `資料截止：{資料截止時間} · 收錄 {total} 筆（官方 {nOfficial} 筆、已報道 {nReported} 筆）`. `{資料截止時間}` is the snapshot cutoff and already includes `香港時間`. The dot between the cutoff and `收錄` is U+00B7. `{total}` is `nOfficial + nReported`. Always write `已報道 0 筆` when there are no reported rows. Do not fold an unknown status into 官方.
 - For `scan-time`, `CUTOFF` keeps the sentence that the routine scan found no new incident, prosecution, alert, ordinance/regulation, code of practice, or guidance, and uses the snapshot’s coverage line.
 - For `add`, the sentence states how many records were added.
 - For `modify` and `mixed`, the sentence states the added, changed, and removed counts and that they await review.
-- `CALLOUT` stays a template that begins with `${CUTOFF}` and keeps the sentences after the count. The count sentence is generated from the assembled records, not copied from the previous `content.ts`: `本冊共 {N} 筆官方紀錄，狀態均為 official（官方）：` followed by each type that has at least one record, in the order 意外、檢控、職安警示、指引、法例／規例、工作守則. `{N}` and each type count are the snapshot’s record counts, the same counts the `**紀錄數目：**` line must match. The sentence is written only when every record’s status is `official`. Otherwise apply fails and does not leave the previous counts in place. `scripts/test.mjs` fails when the `HEADER_LINE` total, the `CALLOUT` total, or a `CALLOUT` type count disagrees with the built records.
+- `CALLOUT` stays a template that begins with `${CUTOFF}` and keeps the sentences after the count. The count sentences are generated from the assembled records, not copied from the previous `content.ts`. Apply does not fail merely because a status is `reported`. The required sentences are `本冊共 {total} 筆紀錄，其中官方 {nOfficial} 筆、已報道 {nReported} 筆。官方紀錄狀態為 official（官方）或 updated（已更新）。已報道紀錄狀態為 reported（已報道），來源為已載明、註有日期的新聞，並非官方公報。` Then the official type-count tail follows, for each official type that has at least one record, in the order 意外、檢控、職安警示、指引、法例／規例、工作守則. Those type counts are official-only, the same official counts the `**紀錄數目：**` line must match. `scripts/test.mjs` fails when the `HEADER_LINE` total, the `CALLOUT` total, the official / 已報道 split, or a `CALLOUT` type count disagrees with the built records.
+
+Official records (`official` and `updated`) still need each URL in the register `Official source` field to be listed in that record’s `presentation.json` `sources`. A `reported` record must cite at least one named, dated news URL already in the snapshot: a `presentation.json` source with a non-empty title, an `http` or `https` href written in that record’s `Official source` or `Official Chinese source` field, and a date in the source title or in that citing field (`YYYY-MM-DD`, `YYYY年M月D日`, or an English month with a day and year). The record heading’s date does not satisfy this. A `labour.gov.hk` or `info.gov.hk` URL does not count as that news citation. A `reported` record is `invalid` if it lacks that citation, or if it contains an official Labour Department source: any `labour.gov.hk` URL, or an `info.gov.hk` URL whose official-source field or presentation source title names the Labour Department, a Work Safety Alert, 職安警示, or 安全提示. Apply does not invent titles or URLs.
 
 `SCOPE_PARAGRAPHS` and `README.md` are left as written. They are historical prose, not the live cutoff.
 
-The register caption uses `RECORDS.length`. `HEADER_LINE` and `CALLOUT` take `{N}` and the type counts from the snapshot, so an add-only publish does not leave a hardcoded total of 85.
+The register caption uses `RECORDS.length`. `HEADER_LINE` and `CALLOUT` take `{total}`, `{nOfficial}`, `{nReported}`, and the official type counts from the snapshot, so an add-only publish does not leave a hardcoded total of 85.
 
 ## Merge rules
 
-Publish (`add` or `append` with no chart-month block, or `scan-time`):
+Publish (`add` or `append` with no chart-month block and no new `reported` id, or `scan-time`):
 
 1. Run `npm test` and `npm run build` on the snapshot branch.
 2. If either fails, do not push and exit 1.
@@ -111,7 +120,7 @@ Publish (`add` or `append` with no chart-month block, or `scan-time`):
 
 A push made with the default `GITHUB_TOKEN` does not trigger `pages.yml`’s `on: push`. The dispatch uses the workflow file that is already on `main`. This repository’s Pages deploy steps are not edited.
 
-Draft (`modify`, `mixed`, or a chart-month block):
+Draft (`modify`, `mixed`, a chart-month block, or any new `reported` id):
 
 1. Run the same CI commands and record the result in the pull request body.
 2. Open a draft pull request. Do not enable auto-merge, do not request reviewers, and do not mention anyone.
@@ -120,7 +129,7 @@ Idempotency:
 
 - The snapshot digest is the SHA-256 of the three LF-normalized files. The pull request body contains `Snapshot-Digest: <hex>`.
 - Auto-merge and the Pages dispatch run only for a pull request that this repository opened from `sync/data-<first 12 hex>-…`, whose head is in this repository, and whose three source files hash to that same digest. A digest string in any other pull request, including another repository or an unrelated branch, is ignored.
-- For `modify`, `mixed`, and a chart-month block, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest. A delete, a rewrite of earlier text, or a page-structure change stays on that draft path even when the same snapshot also adds records or appends dated updates. `append` is a publish kind: it opens a normal pull request and is offered to auto-merge.
+- For `modify`, `mixed`, a chart-month block, and any new `reported` id, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest. A delete, a rewrite of earlier text, or a page-structure change stays on that draft path even when the same snapshot also adds records or appends dated updates. `append` is a publish kind: it opens a normal pull request and is offered to auto-merge.
 - A non-draft publish pull request that passes the checks above is offered to auto-merge again on the next run. Drafts are updated in place and are not auto-merged.
 - After merge, the next run classifies `none`.
 - If `main` was merged and Pages was not dispatched, the next run sees a `sync:` commit with no Pages run for that SHA and dispatches `pages.yml` once.

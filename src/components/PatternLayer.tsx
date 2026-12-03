@@ -2,6 +2,7 @@ import { useState } from "react";
 import { TYPE_LABEL } from "../content";
 import { BY_ID, data } from "../data";
 import { dateShort } from "../lib/period";
+import { isOfficialRecord } from "../lib/reported";
 import { DateText } from "../lib/text";
 import type { OshRecord } from "../types";
 import { TitleMark } from "./marks";
@@ -10,7 +11,10 @@ import { StackRecordTable } from "./RecordTable";
 export function PatternLayer({ onOpen }: { onOpen: (id: string) => void }) {
   const [patternKey, setPatternKey] = useState(data.patternGroups[0]?.key ?? "");
   const selected = data.patternGroups.find((group) => group.key === patternKey) ?? data.patternGroups[0];
-  const records = selected.ids.map((id) => BY_ID[id]).filter((record): record is OshRecord => Boolean(record));
+  const records = selected.ids
+    .map((id) => BY_ID[id])
+    .filter((record): record is OshRecord => Boolean(record) && isOfficialRecord(record));
+  const officialCount = (ids: string[]) => ids.filter((id) => Boolean(BY_ID[id] && isOfficialRecord(BY_ID[id]))).length;
 
   return (
     <section id="patterns" className="panel" aria-labelledby="patterns-heading">
@@ -28,7 +32,7 @@ export function PatternLayer({ onOpen }: { onOpen: (id: string) => void }) {
             onClick={() => setPatternKey(group.key)}
           >
             {group.label}
-            <span className="count">{group.ids.length}</span>
+            <span className="count">{officialCount(group.ids)}</span>
           </button>
         ))}
       </div>

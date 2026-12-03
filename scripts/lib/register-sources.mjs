@@ -201,6 +201,67 @@ function urlsIn(text) {
   return [...String(text).matchAll(/https?:\/\/[^\s)]+/g)].map((match) => match[0].replace(/[),.;]+$/, ""));
 }
 
+function hostnameOf(url) {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function isLabourHost(url) {
+  const host = hostnameOf(url);
+  return host === "labour.gov.hk" || host.endsWith(".labour.gov.hk");
+}
+
+function isInfoGovHost(url) {
+  const host = hostnameOf(url);
+  return host === "info.gov.hk" || host.endsWith(".info.gov.hk");
+}
+
+const LD_SOURCE_MARK = /Labour Department|勞工處|Work Safety Alert|職安警示|安全提示|Safety Hint/i;
+
+function hasCitationDate(text) {
+  return (
+    /\d{4}-\d{2}-\d{2}/.test(text) ||
+    /\d{4}年\d{1,2}月\d{1,2}日/.test(text) ||
+    /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}\b/i.test(text) ||
+    /\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i.test(text)
+  );
+}
+
+function citedFields(reg, zh, href) {
+  return [reg.fields["Official source"] || "", zh.fields["Official Chinese source"] || ""].filter((field) => field.includes(href));
+}
+
+function isNamedDatedNewsSource(source, reg, zh) {
+  const title = String(source?.title || "").trim();
+  const href = String(source?.href || "").trim();
+  if (!title || title === href || !/^https?:\/\//.test(href)) return false;
+  if (isLabourHost(href) || isInfoGovHost(href)) return false;
+  const cited = citedFields(reg, zh, href);
+  if (!cited.length) return false;
+  return hasCitationDate(title) || cited.some((field) => hasCitationDate(field));
+}
+
+function reportedSourceErrors(id, reg, zh, meta) {
+  const errors = [];
+  const snapshotText = `${reg.raw}\n${zh.raw}`;
+  const sources = Array.isArray(meta.sources) ? meta.sources : [];
+  const urls = [...urlsIn(snapshotText), ...sources.map((source) => source?.href || "")];
+  const fields = [reg.fields["Official source"] || "", zh.fields["Official Chinese source"] || ""];
+  const infoPairedWithLabour =
+    fields.some((field) => urlsIn(field).some((url) => isInfoGovHost(url)) && LD_SOURCE_MARK.test(field)) ||
+    sources.some((source) => isInfoGovHost(source?.href || "") && LD_SOURCE_MARK.test(`${source?.title || ""} ${source?.site || ""}`));
+  if (urls.some((url) => isLabourHost(url)) || infoPairedWithLabour) {
+    errors.push(`已報道紀錄含官方勞工處來源：${id}`);
+  }
+  if (!sources.some((source) => isNamedDatedNewsSource(source, reg, zh))) {
+    errors.push(`已報道紀錄缺少已載明並註有日期的新聞連結：${id}`);
+  }
+  return errors;
+}
+
 function isUpdateKey(key) {
   return key.startsWith("Update");
 }
@@ -245,10 +306,33 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function splitCounts(records) {
+  let nOfficial = 0;
+  let nReported = 0;
+  let unknown = 0;
+  const officialTypeCounts = new Map();
+  for (const record of records) {
+    const status = String(record.status || "").trim();
+    if (status === "official" || status === "updated") {
+      nOfficial += 1;
+      officialTypeCounts.set(record.type, (officialTypeCounts.get(record.type) || 0) + 1);
+    } else if (status === "reported") {
+      nReported += 1;
+    } else {
+      unknown += 1;
+    }
+  }
+  return { nOfficial, nReported, total: nOfficial + nReported, unknown, officialTypeCounts };
+}
+
 function countResidue(text) {
   const spans = [];
   const total = /\d+\s*筆/.exec(text);
   if (total) spans.push([total.index, total.index + total[0].length]);
+  const official = /官方\s*\d+/.exec(text);
+  if (official) spans.push([official.index, official.index + official[0].length]);
+  const reported = /已報道\s*\d+/.exec(text);
+  if (reported) spans.push([reported.index, reported.index + reported[0].length]);
   for (const [type, label] of COUNT_LABELS) {
     const match = new RegExp(`${escapeRegExp(label)}（${escapeRegExp(type)}）\\s*\\d+`).exec(text);
     if (match) spans.push([match.index, match.index + match[0].length]);
@@ -286,8 +370,22 @@ function validateCountLine(countLine, records, errors) {
     errors.push("紀錄數目行沒有筆數");
     return;
   }
+  const { nOfficial, nReported, officialTypeCounts } = splitCounts(records);
   if (Number(totalMatch[1]) !== records.length) {
     errors.push(`紀錄數目行是 ${totalMatch[1]}，實際 ${records.length}`);
+  }
+  const officialMatch = countLine.match(/其中官方\s*(\d+)/);
+  const reportedMatch = countLine.match(/已報道\s*(\d+)/);
+  if (!officialMatch || !reportedMatch) {
+    errors.push("紀錄數目行沒有官方或已報道筆數");
+  } else {
+    const statedOfficial = Number(officialMatch[1]);
+    const statedReported = Number(reportedMatch[1]);
+    if (statedOfficial !== nOfficial) errors.push(`紀錄數目行的官方是 ${statedOfficial}，實際 ${nOfficial}`);
+    if (statedReported !== nReported) errors.push(`紀錄數目行的已報道是 ${statedReported}，實際 ${nReported}`);
+    if (statedOfficial + statedReported !== Number(totalMatch[1])) {
+      errors.push("紀錄數目行的官方與已報道合計與總筆數不符");
+    }
   }
   const pairs = [...countLine.matchAll(/（([a-z][a-z /]+)）\s*(\d+)/g)];
   if (!pairs.length) {
@@ -295,17 +393,26 @@ function validateCountLine(countLine, records, errors) {
     return;
   }
   const seen = new Map(pairs.map((match) => [match[1], Number(match[2])]));
-  const typeCounts = {};
-  for (const record of records) typeCounts[record.type] = (typeCounts[record.type] || 0) + 1;
-  for (const [type, count] of Object.entries(typeCounts)) {
+  for (const [type, count] of officialTypeCounts) {
     if (seen.get(type) !== count) {
       errors.push(`紀錄數目行的 ${type} 是 ${seen.has(type) ? seen.get(type) : "缺"}，實際 ${count}`);
     }
   }
   for (const [type, count] of seen) {
-    if (count > 0 && !typeCounts[type]) errors.push(`紀錄數目行列出沒有紀錄的類型 ${type}`);
+    if (count > 0 && !officialTypeCounts.get(type)) errors.push(`紀錄數目行列出沒有紀錄的類型 ${type}`);
     if (!KNOWN_TYPES.has(type)) errors.push("紀錄數目行有未知類型 " + type);
   }
+}
+
+export function formatCountLine(records) {
+  const { nOfficial, nReported, total, officialTypeCounts } = splitCounts(records);
+  const parts = [];
+  for (const [type, label] of COUNT_LABELS) {
+    const count = officialTypeCounts.get(type) || 0;
+    if (!count) continue;
+    parts.push(`${label}（${type}）${count}`);
+  }
+  return `${total}筆，與登記冊相同，其中官方 ${nOfficial}、已報道 ${nReported}，官方分為：${parts.join("、")}。`;
 }
 
 export function assemble(texts) {
@@ -388,6 +495,11 @@ export function assemble(texts) {
     for (const url of urlsIn(officialSource)) {
       if (!hrefs.has(url)) errors.push(`官方來源網址未列入連結：${meta.id} ${url}`);
     }
+    const status = (reg.fields.Status || "").trim();
+    if (status !== "official" && status !== "updated" && status !== "reported") {
+      errors.push(`未知狀態，不計入官方：${meta.id} ${status || "缺"}`);
+    }
+    if (status === "reported") errors.push(...reportedSourceErrors(meta.id, reg, zh, meta));
     if (!patternOf.has(meta.id)) errors.push("未有形態歸類：" + meta.id);
     const summaryZh = zh.fields["Official Chinese summary"];
     const legalZh = zh.fields["Legal reference (official Chinese)"];
@@ -399,6 +511,7 @@ export function assemble(texts) {
       type,
       titleEn,
       titleZh,
+      status,
       reg,
       zh,
       meta,
@@ -643,6 +756,7 @@ function chartBlocks(incoming, chartMonths) {
   if (!chartMonths) return [];
   const blocks = [];
   for (const record of incoming.records) {
+    if (record.status === "reported") continue;
     if (!["incident", "prosecution", "alert"].includes(record.type)) continue;
     const period = periodKey(record.heading);
     if (!period || !chartMonths.includes(period)) {
@@ -687,7 +801,7 @@ export function classify(currentTexts, incomingTexts, options = {}) {
   const shared = new Set(currentIds.filter((id) => incomingSet.has(id)));
   const added = incoming.records
     .filter((record) => !currentSet.has(record.id))
-    .map((record) => ({ id: record.id, type: record.type, titleEn: record.titleEn }));
+    .map((record) => ({ id: record.id, type: record.type, titleEn: record.titleEn, status: record.status }));
   const removed = current.records
     .filter((record) => !incomingSet.has(record.id))
     .map((record) => ({ id: record.id, titleEn: record.titleEn }));
@@ -740,6 +854,7 @@ export function plan(result) {
   if (result.kind === "invalid") return "fail";
   if (result.kind === "none") return "noop";
   if (result.blocks.length > 0) return "draft";
+  if (result.added.some((item) => item.status === "reported")) return "draft";
   if (result.kind === "add" || result.kind === "scan-time" || result.kind === "append") return "publish";
   return "draft";
 }
@@ -771,34 +886,32 @@ const CALLOUT_LABELS = [
 ];
 
 export function calloutCountSentence(records) {
-  const typeCounts = new Map();
-  const statuses = new Set();
-  for (const record of records) {
-    typeCounts.set(record.type, (typeCounts.get(record.type) || 0) + 1);
-    statuses.add((record.reg?.fields?.Status || "").trim());
-  }
-  if (statuses.size !== 1 || !statuses.has("official")) {
-    throw new Error("CALLOUT 要求全部紀錄狀態為 official");
-  }
+  const { nOfficial, nReported, total, unknown, officialTypeCounts } = splitCounts(records);
+  if (unknown) throw new Error("CALLOUT 不能把未知狀態算入官方");
   const parts = [];
   let covered = 0;
   for (const [type, label] of CALLOUT_LABELS) {
-    const count = typeCounts.get(type) || 0;
+    const count = officialTypeCounts.get(type) || 0;
     if (!count) continue;
     parts.push(`${label} ${count}`);
     covered += count;
   }
-  if (covered !== records.length) throw new Error("CALLOUT 類型未覆蓋全部紀錄");
-  return `本冊共 ${records.length} 筆官方紀錄，狀態均為 official（官方）：${parts.join("、")}。`;
+  if (covered !== nOfficial) throw new Error("CALLOUT 類型未覆蓋全部官方紀錄");
+  const lead =
+    `本冊共 ${total} 筆紀錄，其中官方 ${nOfficial} 筆、已報道 ${nReported} 筆。` +
+    "官方紀錄狀態為 official（官方）或 updated（已更新）。" +
+    "已報道紀錄狀態為 reported（已報道），來源為已載明、註有日期的新聞，並非官方公報。";
+  return parts.length ? `${lead}${parts.join("、")}。` : lead;
 }
 
 export function publicCopy(texts, result) {
   const bundle = assemble(texts);
   if (bundle.errors.length) throw new Error(bundle.errors.join("\n"));
-  const header = `資料截止：${bundle.scan.cutoff} · 收錄 ${bundle.records.length} 筆`;
+  const { nOfficial, nReported, total } = splitCounts(bundle.records);
+  const header = `資料截止：${bundle.scan.cutoff} · 收錄 ${total} 筆（官方 ${nOfficial} 筆、已報道 ${nReported} 筆）`;
   const body = `資料截止：${bundle.scan.cutoff}（${cutoffNote(result)}）。涵蓋範圍：${bundle.scan.coverage}。`;
   const callout = calloutCountSentence(bundle.records);
-  return { header, body, callout, recordCount: bundle.records.length };
+  return { header, body, callout, recordCount: total };
 }
 
 function replaceOnce(source, regex, replacement) {
@@ -811,13 +924,13 @@ export function patchContent(content, texts, result) {
   const copy = publicCopy(texts, result);
   let next = replaceOnce(content, /export const HEADER_LINE = ".*";/, `export const HEADER_LINE = ${JSON.stringify(copy.header)};`);
   next = replaceOnce(next, /export const CUTOFF =\n  ".*";/, `export const CUTOFF =\n  ${JSON.stringify(copy.body)};`);
-  const calloutPrefix = "export const CALLOUT = `" + "${CUTOFF} ";
-  next = replaceOnce(
-    next,
-    /export const CALLOUT = `\$\{CUTOFF\} 本冊共 \d+ 筆官方紀錄，狀態均為 official（官方）：[^。]*。/,
-    calloutPrefix + copy.callout,
-  );
-  return next;
+  const marker = "export const CALLOUT = `${CUTOFF} ";
+  const start = next.indexOf(marker);
+  if (start < 0) throw new Error("content.ts 格式不符");
+  const bodyStart = start + marker.length;
+  const tail = next.indexOf("此冊是資料匯編", bodyStart);
+  if (tail < 0) throw new Error("content.ts 格式不符");
+  return next.slice(0, bodyStart) + copy.callout + next.slice(tail);
 }
 
 function finish(text) {
@@ -848,7 +961,7 @@ export function summarize(result) {
     "",
     `\`${result.kind}\`。合併路徑：\`${decision}\`。`,
     "",
-    line("新增", result.added, (item) => `- \`${item.id}\` ${item.type} — ${item.titleEn}`),
+    line("新增", result.added, (item) => `- \`${item.id}\` ${item.type} ${item.status || ""} — ${item.titleEn}`),
     "",
     line(
       "改動",

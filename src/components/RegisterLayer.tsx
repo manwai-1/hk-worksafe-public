@@ -1,8 +1,10 @@
 import { STATUS_LABEL, STATUS_OPTIONS, TYPE_LABEL, TYPE_OPTIONS } from "../content";
 import { RECORDS, hasDatedUpdate } from "../data";
 import { MONTH_FILTER_OPTIONS, dateShort, inPeriod, recordPeriod } from "../lib/period";
+import { isOfficialRecord, legalZhForDisplay, splitCounts } from "../lib/reported";
 import { LinkText } from "../lib/text";
 import type { OshRecord } from "../types";
+import { REPORTED_NOTICE, ReportedBadge, ReportedMark, ReportedMicro } from "./ReportedMark";
 
 const PAGE_SIZE = 15;
 
@@ -43,17 +45,23 @@ export function RegisterLayer({
   onToggle: (id: string) => void;
   onReset: () => void;
 }) {
+  const { nOfficial, nReported, total } = splitCounts(RECORDS);
   const years = [...new Set(RECORDS.map((record) => recordPeriod(record.datetime)?.year).filter((year): year is string => Boolean(year)))].sort().reverse();
   const periodRecords = RECORDS.filter((record) => inPeriod(record.datetime, yearFilter, monthFilter));
-  const counts: Record<string, number> = { all: periodRecords.length };
+  const officialPeriod = periodRecords.filter((record) => isOfficialRecord(record));
+  const counts: Record<string, number> = { all: officialPeriod.length };
   for (const option of TYPE_OPTIONS) if (option.value !== "all") counts[option.value] = 0;
-  for (const record of periodRecords) counts[record.type] += 1;
+  for (const record of officialPeriod) counts[record.type] += 1;
   const needle = query.trim().toLowerCase();
   const visible = periodRecords.filter((record) => {
     if (typeFilter !== "all" && record.type !== typeFilter) return false;
-    if (statusFilter === "updated") {
+    if (statusFilter === "official") {
+      if (!isOfficialRecord(record)) return false;
+    } else if (statusFilter === "updated") {
       if (!hasDatedUpdate(record)) return false;
-    } else if (statusFilter !== "all" && record.status !== statusFilter) return false;
+    } else if (statusFilter === "reported") {
+      if (record.status !== "reported") return false;
+    }
     if (!needle) return true;
     return [
       record.datetime,
@@ -69,7 +77,7 @@ export function RegisterLayer({
       record.sourceNote,
       ...record.updatesEn.map((line) => `${line.key} ${line.value}`),
       ...record.updatesZh.map((line) => `${line.key} ${line.value}`),
-      ...record.sources.map((source) => source.href),
+      ...record.sources.flatMap((source) => [source.href, source.title, source.site]),
     ]
       .join(" ")
       .toLowerCase()
@@ -78,11 +86,22 @@ export function RegisterLayer({
   const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
   const pageRows = visible.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const nFilteredReported = visible.filter((record) => record.status === "reported").length;
+  const reportedOnlyEmpty =
+    visible.length === 0 &&
+    statusFilter === "reported" &&
+    nReported === 0 &&
+    yearFilter === "all" &&
+    monthFilter === "all" &&
+    typeFilter === "all" &&
+    needle === "";
 
   return (
     <section id="register" className="register-layer" aria-labelledby="register-heading">
       <h2 id="register-heading">完整登記冊</h2>
-      <p className="caption">全部 {RECORDS.length} 筆官方紀錄，最新者在前。篩選只影響本頁顯示。「已更新」指本冊已加注日期更新行。</p>
+      <p className="caption">
+        全部 {total} 筆紀錄（官方 {nOfficial} 筆、已報道 {nReported} 筆），最新者在前。篩選只影響本頁顯示。「已更新」指本冊已加注日期更新行。「已報道」指新聞報道，並非官方紀錄。分類圖表及左列類型數目只計官方紀錄。
+      </p>
       <label className="toggle">
         <input type="checkbox" checked={showEnglish} onChange={(event) => onEnglish(event.target.checked)} />
         顯示英文原文
@@ -148,7 +167,8 @@ export function RegisterLayer({
         重設篩選
       </button>
       <p className="result-count" aria-live="polite">
-        顯示 {visible.length} / {RECORDS.length} 筆紀錄。
+        顯示 {visible.length} / {total} 筆紀錄。
+        {nFilteredReported > 0 ? `（其中已報道 ${nFilteredReported} 筆）` : ""}
       </p>
       {visible.length > 0 ? (
         <div className="pager">
@@ -175,7 +195,9 @@ export function RegisterLayer({
         </div>
       ) : null}
       {visible.length === 0 ? (
-        <p className="empty">本冊沒有紀錄符合目前的年份、月份、類型、狀態或搜尋條件。</p>
+        <p className="empty">
+          {reportedOnlyEmpty ? "本冊目前沒有已報道（新聞）紀錄。" : "本冊沒有紀錄符合目前的年份、月份、類型、狀態或搜尋條件。"}
+        </p>
       ) : (
         pageRows.map((record) => (
           <RegisterRow
@@ -205,10 +227,14 @@ function RegisterRow({
   return (
     <article className="reg-row" id={record.id}>
       <div className="reg-summary">
-        <h3>{record.titleZh}</h3>
+        <div className="reg-title">
+          <h3>{record.titleZh}</h3>
+          {record.status === "reported" ? <ReportedMicro /> : null}
+        </div>
         <div className="reg-side">
           <span className="short-date">{dateShort(record.datetime)}</span>
           <span className="pill">{TYPE_LABEL[record.type]}</span>
+          {record.status === "reported" ? <ReportedBadge /> : null}
           {hasDatedUpdate(record) ? <span className="pill pill-accent">已更新</span> : null}
           <button type="button" className="quiet detail-toggle" aria-expanded={open} onClick={onToggle}>
             {open ? "收起詳情" : "查看詳情 ›"}
@@ -229,11 +255,11 @@ function RegisterRow({
             </div>
             <div>
               <dt>狀態</dt>
-              <dd>{STATUS_LABEL[record.status]}</dd>
+              <dd>{record.status === "reported" ? <ReportedMark /> : STATUS_LABEL[record.status]}</dd>
             </div>
             <div>
               <dt>法例編號（官方中文）</dt>
-              <dd>{record.legalZh}</dd>
+              <dd>{legalZhForDisplay(record)}</dd>
             </div>
             {showEnglish ? (
               <>
@@ -248,6 +274,7 @@ function RegisterRow({
               </>
             ) : null}
           </dl>
+          {record.status === "reported" ? <p className="reported-notice">{REPORTED_NOTICE}</p> : null}
           <p>{record.summaryZh}</p>
           {record.sourceNote ? (
             <dl className="props">
@@ -279,10 +306,23 @@ function RegisterRow({
                 </dl>
               ))
             : null}
-          <h4>官方來源</h4>
-          <p className="source-prose">
-            <LinkText text={record.officialSource} />
-          </p>
+          {record.status === "reported" ? (
+            <>
+              <h4>新聞來源</h4>
+              {record.officialSource.trim() ? (
+                <p className="source-prose">
+                  <LinkText text={record.officialSource} />
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <h4>官方來源</h4>
+              <p className="source-prose">
+                <LinkText text={record.officialSource} />
+              </p>
+            </>
+          )}
           <ul className="links">
             {record.sources.map((source) => (
               <li key={source.href + source.title}>

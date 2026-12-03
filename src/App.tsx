@@ -15,6 +15,7 @@ import {
   TYPE_NOTE,
 } from "./content";
 import { RECORDS, scrollToId } from "./data";
+import { headerLineFor, isOfficialRecord, reportedScanSentence, splitCounts } from "./lib/reported";
 import type { RecType } from "./types";
 
 type LayerKey = "follow-up" | "patterns" | "register";
@@ -36,8 +37,14 @@ export default function App() {
   const [jumpNonce, setJumpNonce] = useState(0);
   const [layerNonce, setLayerNonce] = useState(0);
 
+  const { nOfficial, nReported, total } = splitCounts(RECORDS);
+  const headerLine = headerLineFor(HEADER_LINE, nOfficial, nReported);
+  const reportedScan = reportedScanSentence(CUTOFF, nReported);
   const counts = Object.fromEntries(TYPE_ORDER.map((type) => [type, 0])) as Record<RecType, number>;
-  for (const record of RECORDS) counts[record.type] += 1;
+  for (const record of RECORDS) {
+    if (!isOfficialRecord(record)) continue;
+    counts[record.type] += 1;
+  }
 
   function resetFilters() {
     setTypeFilter("all");
@@ -81,7 +88,7 @@ export default function App() {
         <p className="kicker">Hong Kong OSH Register</p>
         <h1>香港職安登記冊</h1>
         <div className="cutoff-row">
-          <p>{HEADER_LINE}</p>
+          <p>{headerLine}</p>
           <button type="button" className="quiet" aria-expanded={showTypeNote} onClick={() => setShowTypeNote((value) => !value)}>
             說明
           </button>
@@ -116,7 +123,10 @@ export default function App() {
               return (
                 <Fragment key={paragraph.slice(0, 24)}>
                   {heading ? <h2>{heading}</h2> : null}
-                  <p>{paragraph}</p>
+                  <p>
+                    {paragraph}
+                    {index === 0 && reportedScan ? ` ${reportedScan}` : null}
+                  </p>
                 </Fragment>
               );
             })}
@@ -138,8 +148,9 @@ export default function App() {
 
         <section className="kpi" aria-label="本冊紀錄數目">
           <div className="kpi-total">
-            <strong>{RECORDS.length}</strong>
-            <span>總紀錄</span>
+            <strong>{total}</strong>
+            <span>本冊紀錄</span>
+            <span className="kpi-split">官方 {nOfficial} 筆 · 已報道 {nReported} 筆</span>
           </div>
           <div className="kpi-micro">
             {TYPE_ORDER.slice(0, 4).map((type) => (
