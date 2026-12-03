@@ -47,6 +47,10 @@ function chartMonths() {
 
 function commitSubject(result) {
   if (result.kind === "add") return `sync: add ${result.added.length} register records`;
+  if (result.kind === "append") {
+    const added = result.added.length ? ` and add ${result.added.length} records` : "";
+    return `sync: append dated updates to ${result.modified.length} records${added}`;
+  }
   if (result.kind === "scan-time") return "sync: update scan cutoff";
   if (result.kind === "mixed") {
     return `sync: review ${result.added.length} new and ${result.modified.length + result.removed.length} changed records`;
@@ -57,6 +61,10 @@ function commitSubject(result) {
 
 function prTitle(result) {
   if (result.kind === "add") return `資料同步：加入 ${result.added.length} 筆`;
+  if (result.kind === "append") {
+    if (result.added.length) return `資料同步：附加日期更新並加入 ${result.added.length} 筆`;
+    return `資料同步：附加 ${result.modified.length} 筆日期更新`;
+  }
   if (result.kind === "scan-time") return "資料同步：更新掃描截止時間";
   if (result.kind === "mixed") return "資料同步：覆核新增與改動";
   return "資料同步：覆核既有紀錄改動";

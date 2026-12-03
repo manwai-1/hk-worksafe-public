@@ -38,27 +38,47 @@ Line endings are normalized to LF before comparison. A CRLF copy of an unchanged
 
 ## Classification
 
-Records are compared by id. A dated update line on an existing record is a modification, not an add.
+Records are compared by id. A dated progress update on an existing record is not an add. It is auto-merged only when it is strictly append-only: every earlier line of that record stays byte-identical, and the only new record text is dated update lines. Rewriting or deleting any earlier line is a modification, including when the same snapshot also appends a new line.
 
 | Kind | Meaning | Plan |
 | --- | --- | --- |
 | `none` | Parsed snapshot matches `main` | Exit 0. No commit. |
-| `add` | New ids only. Existing bodies, relative order, pattern labels, and non-scan prose are unchanged. | Publish after CI. |
-| `scan-time` | Only scan metadata changed. | Publish after CI. |
-| `modify` | An existing record, its order, its links, its pattern, its follow thread, or non-scan prose changed, or a record was removed. | Draft pull request. No auto-merge. |
-| `mixed` | At least one new id and at least one modification or removal. | Draft pull request. The body lists both. No auto-merge. |
+| `add` | New ids only. Existing bodies, relative order, pattern labels, and non-scan prose are unchanged. Derived counts may change so they match the records. | Publish after CI. Auto-merge. |
+| `append` | Existing records changed only by appended dated update lines. The snapshot may also add new ids and may update derived counts, statistics, or scan-date metadata. | Publish after CI. Auto-merge. Not a draft. |
+| `scan-time` | Only scan-date metadata, derived counts, or statistics changed. No record body change. | Publish after CI. Auto-merge. |
+| `modify` | An existing record’s historical text was rewritten, a record was removed, or page structure changed, and no new id was added. | Draft pull request. No auto-merge. |
+| `mixed` | At least one new id and at least one real modification or removal. An append plus a new id is `append`, not `mixed`. | Draft pull request. The body lists both. No auto-merge. |
 | `invalid` | The snapshot cannot be assembled (count mismatch, missing id, title or type mismatch, source URL missing from `presentation.json`, record with no pattern group, bad JSON, missing cutoff). | Exit 1. No commit and no pull request. |
 
-Scan metadata, which is not an item modification:
+Auto-merge (a normal pull request, not a draft) when the snapshot only does any combination of these:
+
+- adds new official records
+- appends dated progress updates to existing records
+- updates derived counts, statistics, or scan-date metadata
+
+Open a draft for the owner’s manual approval when the snapshot does any of these, even if it also adds records, appends updates, or refreshes counts and scan dates:
+
+- deletes any record
+- rewrites or overwrites existing historical text
+- changes page structure or logic
+
+Append-only means the previous record text stays byte-identical. The new text is only dated update lines: a new field whose key starts with `Update`, is not `Updates`, and contains a `YYYY-MM-DD` date, or extra lines at the end of an existing update field where that field’s previous text is a byte-identical prefix and each added line contains a `YYYY-MM-DD` date. Those new lines come after every historical update line, or immediately before `Status` / `ZH source status` when that does not push a historical update line backward. `ZH source status` may change in the same record; that stamp is scan metadata. An undated update line, a line inserted before historical text, an edited or deleted earlier update, or any other change to an earlier line is not append-only.
+
+Scan metadata and derived counts, which are not an item modification:
 
 - the whole `**Coverage:**` line in `REGISTER.md` (coverage range, last routine scan, last initial scan, last backfill)
 - `**資料截止時間：**` and `**涵蓋範圍：**`
 - the preamble date in `並於YYYY-MM-DD 香港時間讀取核對`
 - each record’s `ZH source status` fetch stamp
+- the canonical total and each type count on `**紀錄數目：**`, when the numbers match the records and the non-numeric wording left after those numbers are removed is unchanged
+
+A derived-count or scan-date edit by itself is `scan-time` and is auto-merged. A count line that does not match the records is `invalid`. Unexpected wording on that line is `modify` or `mixed` and a draft.
 
 Inserting a new record while leaving the previous ids in the same order is `add`. Swapping two existing ids is `modify`. A new follow thread whose ids are all new can stay on the `add` path. Changing a thread that already contains an existing id is `modify`. A new pattern-group label is `modify`.
 
-Comparison uses the raw record text that would be written, not only the fields the parser keeps. Text before the first field, an earlier duplicate field, or any other raw change to an existing record is `modify` (or `mixed` when new records are also present), even if the parsed summary is unchanged and the cutoff also moved. The only record-local text that may change on the `scan-time` path is `ZH source status`.
+Page structure or logic, which stays a draft, is any of: existing-record order, pattern-group labels or the relative order of existing ids inside a group, a follow thread that already contains an existing id, non-scan preamble, or an incident, prosecution, or alert whose month is outside `CHART_MONTHS`.
+
+Comparison uses the raw record text that would be written, not only the fields the parser keeps. Text before the first field, an earlier duplicate field, or any other raw change to an existing record is `modify` (or `mixed` when new records are also present), even if the parsed summary is unchanged and the cutoff also moved. The only record-local text that may change on the `scan-time` path is `ZH source status`. On the `append` path the only additional record-local text is the new dated update lines.
 
 The `**紀錄數目：**` line is required. If it is missing, or it states a total without the per-type counts, the snapshot is `invalid`: exit 1 and no pull request. Unexpected text on a complete line is `modify` and a draft, not `scan-time`, `add`, or `none`. That includes a label rewritten directly against `（type）`, a second `N筆`, spaced trailing prose such as `QA count prose`, a repeated type token (a false count before the true count), and a literal mask such as `«TOTAL»`. The draft stands when that text is the only edit, when the cutoff also changes, and when a new in-range record is added in the same snapshot. Updating the single canonical total and each type’s single canonical count so the numbers match the records is not, by itself, a modification. A repeated token is not that update: the extra token stays in the comparison. If the last number for a type does not match the records, the snapshot is `invalid`.
 
@@ -82,7 +102,7 @@ The register caption uses `RECORDS.length`. `HEADER_LINE` and `CALLOUT` take `{N
 
 ## Merge rules
 
-Publish (`add` with no chart-month block, or `scan-time`):
+Publish (`add` or `append` with no chart-month block, or `scan-time`):
 
 1. Run `npm test` and `npm run build` on the snapshot branch.
 2. If either fails, do not push and exit 1.
@@ -100,7 +120,7 @@ Idempotency:
 
 - The snapshot digest is the SHA-256 of the three LF-normalized files. The pull request body contains `Snapshot-Digest: <hex>`.
 - Auto-merge and the Pages dispatch run only for a pull request that this repository opened from `sync/data-<first 12 hex>-…`, whose head is in this repository, and whose three source files hash to that same digest. A digest string in any other pull request, including another repository or an unrelated branch, is ignored.
-- For `modify`, `mixed`, and a chart-month block, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest.
+- For `modify`, `mixed`, and a chart-month block, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest. A delete, a rewrite of earlier text, or a page-structure change stays on that draft path even when the same snapshot also adds records or appends dated updates. `append` is a publish kind: it opens a normal pull request and is offered to auto-merge.
 - A non-draft publish pull request that passes the checks above is offered to auto-merge again on the next run. Drafts are updated in place and are not auto-merged.
 - After merge, the next run classifies `none`.
 - If `main` was merged and Pages was not dispatched, the next run sees a `sync:` commit with no Pages run for that SHA and dispatches `pages.yml` once.
@@ -133,6 +153,6 @@ No `.env.example`. There is no secret. `GITHUB_TOKEN` is the token Actions alrea
 The owner still has to set, after this pull request is merged:
 
 1. Settings → Actions → General → Workflow permissions → Read and write permissions. A repository locked to read-only ignores the write permissions in the workflow file.
-2. Settings → General → Pull Requests → Allow auto-merge. Without it, an add-only run opens the pull request, fails, and retries on the next schedule.
-3. Branch protection on `main` must not require a review for unattended add-only merges. This workflow does not use an admin bypass. A required review leaves the pull request open and fails the wait; the next run retries.
+2. Settings → General → Pull Requests → Allow auto-merge. Without it, a publish run (`add`, `append`, or `scan-time`) opens the pull request, fails, and retries on the next schedule.
+3. Branch protection on `main` must not require a review for unattended publish merges (`add`, `append`, or `scan-time`). This workflow does not use an admin bypass. A required review leaves the pull request open and fails the wait; the next run retries.
 4. Create nothing until a verifier is ready. The verifier needs permission to push `incoming/verified`, and that branch must contain this workflow file so a push starts the sync. This pull request does not create that branch and does not run the workflow. The schedule on `main` still exits 0 while the branch is absent.
