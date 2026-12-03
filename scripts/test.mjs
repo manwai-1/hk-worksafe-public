@@ -264,9 +264,13 @@ const joined = JSON.stringify(data) + ui;
 if (joined.includes("檨控") || joined.includes("此策") || ui.includes("已關連警示") || ui.includes("無相關警示") || ui.includes("條例／規則") || ui.includes("全部 official")) {
   fail("出現禁用字句");
 }
-for (const phrase of ["此冊不是政府刊物", "來源說明", "Legal reference（英文原文）", "（英文原文）", "已有安全提示（並非職安警示）", "不是政府官方統計", "2026-11-20 08:59 香港時間"]) {
+for (const phrase of ["此冊不是政府刊物", "來源說明", "Legal reference（英文原文）", "（英文原文）", "已有安全提示（並非職安警示）", "不是政府官方統計", "2026-12-01 09:06 香港時間"]) {
   if (!joined.includes(phrase)) fail("缺少字句：" + phrase);
 }
+if (!contentSource.includes("最近一次例行掃描截止於 2026-12-01 09:06 香港時間")) fail("範圍段例行掃描日期未更新");
+if (!contentSource.includes("至 2026-12-01 09:06 香港時間，官方 2026 年職安警示")) fail("範圍段職安警示查核日期未更新");
+if (contentSource.includes("2026-11-20 08:59")) fail("範圍段仍留有舊的例行掃描時間");
+if (!contentSource.includes("2026-11-19 16:51") || !contentSource.includes("2026-11-19 17:20")) fail("初次掃描或補錄截止時間被改寫");
 const { dateShort, dateFragments } = await import("../src/lib/period.ts");
 const { linkSegments } = await import("../src/lib/links.ts");
 const shortCases = [

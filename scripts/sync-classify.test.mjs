@@ -115,6 +115,17 @@ function toy(options = {}) {
       date: "2099-01-01 (HKT)",
       status: "fetched（2026-11-20 香港時間）",
     },
+    gamma: {
+      id: "2026-11-03-gamma",
+      type: "guidance",
+      titleEn: "Gamma title",
+      titleZh: "丙標題",
+      href: "https://example.com/gamma",
+      summary: "A third stated fact.",
+      zhSummary: "第三個已寫明的事實。",
+      date: "2026-11-03 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
   };
   const keys = options.keys || ["alpha"];
   const items = keys.map((key) => defs[key]);
@@ -164,7 +175,7 @@ ${items.map((item) => summaryMarkdown(item, options.update && item.id.endsWith("
       titleEn: item.titleEn,
       sources: [{ title: "Fixture", site: "example.com", href: item.href }],
     })),
-    patternGroups: [{ key: "other", label: "其他", ids: patternIds }],
+    patternGroups: [{ key: "other", label: options.patternLabel || "其他", ids: patternIds }],
     followThreads: options.threads || [],
     noParticulars: options.noParticulars || [],
   };
@@ -177,6 +188,25 @@ ${items.map((item) => summaryMarkdown(item, options.update && item.id.endsWith("
 
 function classifyToy(current, incoming, chartMonths) {
   return classify(current, incoming, { chartMonths: chartMonths === undefined ? months : chartMonths });
+}
+
+function withRestatedCount(texts) {
+  return {
+    ...texts,
+    summaries: texts.summaries.replace(/^(\*\*紀錄數目：\*\*\s*)(\d+)筆/m, "$1$2 筆"),
+  };
+}
+
+function expectPublish(result, kind) {
+  assertKind(result, kind);
+  if (plan(result) !== "publish") throw new Error(plan(result));
+  if (result.blocks.length) throw new Error(JSON.stringify(result.blocks));
+}
+
+function expectDraft(result) {
+  if (plan(result) !== "draft") throw new Error(result.kind + " " + plan(result));
+  const exit = syncExit(plan(result));
+  if (exit.exitCode !== null || !exit.openPr) throw new Error(JSON.stringify(exit));
 }
 
 const production = loadTexts(root);
@@ -295,14 +325,17 @@ check("add-only toy", () => {
   if (result.modified.length || result.removed.length) throw new Error("add path touched existing records");
 });
 
-check("dated update line is modify", () => {
+check("append-only dated update auto-merges", () => {
   const current = toy();
   const incoming = toy({ update: true });
   const result = classifyToy(current, incoming);
-  assertKind(result, "modify");
-  if (plan(result) !== "draft") throw new Error(plan(result));
-  if (result.added.length) throw new Error("update was treated as an add");
-  if (!result.modified[0].reasons.includes("update")) throw new Error(result.modified[0].reasons.join());
+  expectPublish(result, "append");
+  if (result.added.length || result.removed.length) throw new Error("update was treated as an add or a removal");
+  if (!result.modified[0].appendOnly || !result.modified[0].reasons.includes("update")) {
+    throw new Error(JSON.stringify(result.modified));
+  }
+  const body = publicCopy(incoming, result).body;
+  if (!body.includes("為 1 筆既有紀錄附加日期更新") || body.includes("尚待覆核")) throw new Error(body);
 });
 
 check("summary edit is modify", () => {
@@ -342,7 +375,187 @@ check("reorder is modify", () => {
 check("deletion is modify", () => {
   const result = classifyToy(toy({ keys: ["alpha", "beta"] }), toy({ keys: ["alpha"] }));
   assertKind(result, "modify");
+  expectDraft(result);
   if (result.removed.map((item) => item.id).join() !== "2026-11-02-beta") throw new Error(JSON.stringify(result.removed));
+});
+
+check("append-only dated update with new records, counts, and scan date auto-merges", () => {
+  const current = toy({ keys: ["alpha"] });
+  const incoming = withRestatedCount(toy({
+    keys: ["beta", "alpha"],
+    update: true,
+    scan: "2026-11-21 09:10",
+    status: "fetched（2026-11-21 香港時間）",
+  }));
+  const result = classifyToy(current, incoming);
+  expectPublish(result, "append");
+  if (result.added.map((item) => item.id).join() !== "2026-11-02-beta") throw new Error(JSON.stringify(result.added));
+  if (!result.modified.length || !result.modified.every((item) => item.appendOnly)) {
+    throw new Error(JSON.stringify(result.modified));
+  }
+  if (!result.scanChanged || result.preambleChanged || result.removed.length) throw new Error(JSON.stringify(result));
+  const body = publicCopy(incoming, result).body;
+  if (!body.includes("此次加入 1 筆") || !body.includes("附加日期更新") || body.includes("尚待覆核")) throw new Error(body);
+});
+
+check("a second dated update appended after an existing one auto-merges", () => {
+  const current = toy({ update: true });
+  const incoming = toy({ update: true });
+  incoming.register = incoming.register.replace(
+    "- **Status:** official",
+    "- **Update (2026-11-22 10:00 HKT):** A later dated line.\n- **Status:** official",
+  );
+  incoming.summaries = incoming.summaries.replace(
+    "- **ZH source status:**",
+    "- **Update（2026-11-22 10:00 香港時間）：** 較後的一則。\n- **ZH source status:**",
+  );
+  const result = classifyToy(current, incoming);
+  expectPublish(result, "append");
+  if (!result.modified.every((item) => item.appendOnly)) throw new Error(JSON.stringify(result.modified));
+});
+
+check("dated lines appended inside an existing update field auto-merge", () => {
+  const current = toy({ update: true });
+  const incoming = toy({ update: true });
+  incoming.register = incoming.register.replace(
+    "A dated line.",
+    "A dated line.\n  - 2026-11-22: a later dated bullet",
+  );
+  incoming.summaries = incoming.summaries.replace(
+    "一則有日期的更新。",
+    "一則有日期的更新。\n  - 2026-11-22：較後的日期更新",
+  );
+  const result = classifyToy(current, incoming);
+  expectPublish(result, "append");
+});
+
+check("metadata, counts, and scan-date only auto-merges", () => {
+  const countsOnly = classifyToy(toy(), withRestatedCount(toy()));
+  expectPublish(countsOnly, "scan-time");
+  if (countsOnly.modified.length || countsOnly.added.length || countsOnly.removed.length || countsOnly.preambleChanged) {
+    throw new Error(JSON.stringify(countsOnly));
+  }
+  if (!countsOnly.scanChanged) throw new Error("count restatement was not scan metadata");
+  const scanAndCounts = classifyToy(
+    toy(),
+    withRestatedCount(toy({ scan: "2026-11-21 09:10", status: "fetched（2026-11-21 香港時間）" })),
+  );
+  expectPublish(scanAndCounts, "scan-time");
+  if (scanAndCounts.preambleChanged || scanAndCounts.modified.length) throw new Error(JSON.stringify(scanAndCounts));
+});
+
+check("deleting any record is a draft even with adds, appends, and metadata", () => {
+  const incoming = withRestatedCount(toy({
+    keys: ["gamma", "alpha"],
+    update: true,
+    scan: "2026-11-21 09:10",
+    status: "fetched（2026-11-21 香港時間）",
+  }));
+  const result = classifyToy(toy({ keys: ["alpha", "beta"] }), incoming);
+  assertKind(result, "mixed");
+  expectDraft(result);
+  if (result.removed.map((item) => item.id).join() !== "2026-11-02-beta") throw new Error(JSON.stringify(result.removed));
+  if (!result.added.length || !result.scanChanged || !result.modified.some((item) => item.appendOnly)) {
+    throw new Error(JSON.stringify(result));
+  }
+});
+
+check("rewriting existing historical text is a draft even with an append, new records, and metadata", () => {
+  const rewritten = toy({ update: true });
+  rewritten.register = rewritten.register.replace("A dated line.", "A dated line, rewritten.");
+  rewritten.summaries = rewritten.summaries.replace("一則有日期的更新。", "一則有日期的更新，已改寫。");
+  const onlyRewrite = classifyToy(toy({ update: true }), rewritten);
+  assertKind(onlyRewrite, "modify");
+  expectDraft(onlyRewrite);
+  if (onlyRewrite.modified.some((item) => item.appendOnly)) throw new Error(JSON.stringify(onlyRewrite.modified));
+
+  const replaced = toy({ update: true });
+  replaced.register = replaced.register.replace(
+    "- **Update (2026-11-21 09:00 HKT):** A dated line.\n",
+    "- **Update (2026-11-22 10:00 HKT):** A replacement line.\n",
+  );
+  replaced.summaries = replaced.summaries.replace(
+    "- **Update（2026-11-21 09:00 香港時間）：** 一則有日期的更新。\n",
+    "- **Update（2026-11-22 10:00 香港時間）：** 取代舊更新。\n",
+  );
+  const droppedHistory = classifyToy(toy({ update: true }), replaced);
+  assertKind(droppedHistory, "modify");
+  expectDraft(droppedHistory);
+
+  const insertedBefore = toy({ update: true });
+  insertedBefore.register = insertedBefore.register.replace(
+    "- **Update (2026-11-21 09:00 HKT):**",
+    "- **Update (2026-11-22 10:00 HKT):** A later dated line.\n- **Update (2026-11-21 09:00 HKT):**",
+  );
+  insertedBefore.summaries = insertedBefore.summaries.replace(
+    "- **Update（2026-11-21 09:00 香港時間）：**",
+    "- **Update（2026-11-22 10:00 香港時間）：** 較後的一則。\n- **Update（2026-11-21 09:00 香港時間）：**",
+  );
+  const notAppended = classifyToy(toy({ update: true }), insertedBefore);
+  assertKind(notAppended, "modify");
+  expectDraft(notAppended);
+
+  const undated = toy();
+  undated.register = undated.register.replace(
+    "- **Status:** official",
+    "- **Update:** An undated line.\n- **Status:** official",
+  );
+  undated.summaries = undated.summaries.replace(
+    "- **ZH source status:**",
+    "- **Update：** 沒有日期。\n- **ZH source status:**",
+  );
+  const undatedResult = classifyToy(toy(), undated);
+  assertKind(undatedResult, "modify");
+  expectDraft(undatedResult);
+
+  const prose = toy({ update: true });
+  prose.register = prose.register.replace("A dated line.", "A dated line.\n  later prose without a date");
+  prose.summaries = prose.summaries.replace("一則有日期的更新。", "一則有日期的更新。\n  沒有日期的續句");
+  expectDraft(classifyToy(toy({ update: true }), prose));
+
+  const combined = toy({
+    keys: ["beta", "alpha"],
+    update: true,
+    summary: "A stated fact, revised.",
+    scan: "2026-11-21 09:10",
+    status: "fetched（2026-11-21 香港時間）",
+  });
+  const mixed = classifyToy(toy({ keys: ["alpha"] }), withRestatedCount(combined));
+  assertKind(mixed, "mixed");
+  expectDraft(mixed);
+  if (!mixed.added.length || !mixed.scanChanged || mixed.modified.some((item) => item.appendOnly)) {
+    throw new Error(JSON.stringify(mixed));
+  }
+});
+
+check("page structure or logic change is a draft even with appends and new records", () => {
+  const reordered = classifyToy(toy({ keys: ["alpha", "beta"] }), toy({ keys: ["beta", "alpha"], update: true }));
+  assertKind(reordered, "modify");
+  expectDraft(reordered);
+  if (!reordered.orderChanged) throw new Error("order not flagged");
+
+  const label = classifyToy(toy(), toy({ patternLabel: "其他改", update: true }));
+  assertKind(label, "modify");
+  expectDraft(label);
+  if (!label.taxonomy) throw new Error("pattern label not flagged");
+
+  const patternOrder = classifyToy(
+    toy({ keys: ["alpha", "beta"] }),
+    toy({ keys: ["alpha", "beta"], patternIds: ["2026-11-02-beta", "2026-11-01-alpha"] }),
+  );
+  assertKind(patternOrder, "modify");
+  expectDraft(patternOrder);
+  if (!patternOrder.patternOrder) throw new Error("pattern order not flagged");
+
+  const prose = classifyToy(toy(), toy({ update: true, preamble: "Scope note beta." }));
+  assertKind(prose, "modify");
+  expectDraft(prose);
+  if (!prose.preambleChanged) throw new Error("preamble not flagged");
+
+  const chart = classifyToy(toy(), toy({ keys: ["late", "alpha"], update: true }));
+  assertKind(chart, "append");
+  expectDraft(chart);
+  if (chart.blocks[0]?.reason !== "chart-month") throw new Error(JSON.stringify(chart.blocks));
 });
 
 check("chart month blocks publish", () => {
@@ -856,10 +1069,29 @@ check("production scan-time only", () => {
 });
 
 check("production dated update is not add", () => {
-  const result = classify(production, withUpdate(production), { chartMonths: months });
-  assertKind(result, "modify");
-  if (result.added.length) throw new Error("dated update counted as new");
-  if (!result.modified.some((item) => item.reasons.includes("update"))) throw new Error(JSON.stringify(result.modified));
+  const incoming = withUpdate(production);
+  const result = classify(production, incoming, { chartMonths: months });
+  expectPublish(result, "append");
+  if (result.added.length || result.removed.length) throw new Error("dated update counted as new or removed");
+  if (!result.modified.some((item) => item.appendOnly && item.reasons.includes("update"))) {
+    throw new Error(JSON.stringify(result.modified));
+  }
+});
+
+check("production append with a new record, counts, and scan date auto-merges", () => {
+  const incoming = shiftScan(withFixture(withUpdate(production)));
+  const result = classify(production, incoming, { chartMonths: months });
+  expectPublish(result, "append");
+  if (result.added.length !== 1 || !result.scanChanged || result.preambleChanged || result.removed.length) {
+    throw new Error(JSON.stringify({
+      added: result.added,
+      scan: result.scanChanged,
+      preamble: result.preambleChanged,
+      removed: result.removed,
+      errors: result.errors,
+    }));
+  }
+  if (!result.modified.every((item) => item.appendOnly)) throw new Error(JSON.stringify(result.modified));
 });
 
 check("production add-only", () => {
@@ -878,12 +1110,47 @@ check("production add without count line is invalid", () => {
   assertKind(result, "invalid");
 });
 
-check("production mixed add and update", () => {
-  const incoming = withFixture(withUpdate(production));
-  const result = classify(production, incoming, { chartMonths: months });
-  assertKind(result, "mixed");
-  if (plan(result) !== "draft") throw new Error(plan(result));
-  if (!result.added.length || !result.modified.length) throw new Error(JSON.stringify(result));
+check("production delete, rewrite, and page structure stay drafts", () => {
+  const appended = shiftScan(withUpdate(production));
+  const withExtra = withFixture(appended);
+  const removed = classify(withExtra, appended, { chartMonths: months });
+  assertKind(removed, "modify");
+  expectDraft(removed);
+  if (removed.removed.map((item) => item.id).join() !== withExtra.id) throw new Error(JSON.stringify(removed.removed));
+
+  const rewritten = {
+    ...production,
+    register: production.register.replace("no casualties were reported", "no casualties were reported — rewritten"),
+  };
+  const mixed = classify(production, shiftScan(withFixture(rewritten)), { chartMonths: months });
+  assertKind(mixed, "mixed");
+  expectDraft(mixed);
+  if (!mixed.added.length || !mixed.scanChanged || mixed.modified.some((item) => item.appendOnly)) {
+    throw new Error(JSON.stringify({ added: mixed.added.length, scan: mixed.scanChanged, modified: mixed.modified, errors: mixed.errors }));
+  }
+
+  const currentUpdate = withUpdate(production);
+  const overwritten = withUpdate(production);
+  overwritten.register = overwritten.register.replace(
+    "Fixture dated line, not an official fact.",
+    "Fixture dated line, rewritten.",
+  );
+  const history = classify(currentUpdate, shiftScan(withFixture(overwritten)), { chartMonths: months });
+  assertKind(history, "mixed");
+  expectDraft(history);
+  if (history.modified.some((item) => item.appendOnly)) throw new Error(JSON.stringify(history.modified));
+
+  const relabeled = JSON.parse(production.presentation);
+  relabeled.patternGroups = relabeled.patternGroups.map((group) =>
+    group.key === "other" ? { ...group, label: "其他改" } : group,
+  );
+  const structure = classify(production, {
+    ...production,
+    presentation: JSON.stringify(relabeled, null, 2) + "\n",
+  }, { chartMonths: months });
+  assertKind(structure, "modify");
+  expectDraft(structure);
+  if (!structure.taxonomy) throw new Error("pattern label not flagged");
 });
 
 if (process.env.SKIP_INTEGRATION !== "1") check("add-only fixture passes the data tests", () => {
@@ -957,7 +1224,7 @@ check("runner self-check and fixture plans", () => {
     fs.writeFileSync(path.join(dir, "sources/presentation.json"), texts.presentation);
   };
   write(currentDir, toy());
-  write(incomingDir, toy({ update: true }));
+  write(incomingDir, toy({ summary: "A stated fact, revised." }));
   const ran = spawnSync(
     "node",
     ["scripts/sync-run.mjs", "--current-dir", currentDir, "--incoming-dir", incomingDir],
@@ -965,6 +1232,16 @@ check("runner self-check and fixture plans", () => {
   );
   if (ran.status !== 0) throw new Error(ran.stdout + ran.stderr);
   if (!ran.stdout.includes('"plan":"draft"') || !ran.stdout.includes('"kind":"modify"')) throw new Error(ran.stdout);
+  write(incomingDir, toy({ update: true }));
+  const appended = spawnSync(
+    "node",
+    ["scripts/sync-run.mjs", "--current-dir", currentDir, "--incoming-dir", incomingDir],
+    { cwd: root, encoding: "utf8" },
+  );
+  if (appended.status !== 0) throw new Error(appended.stdout + appended.stderr);
+  if (!appended.stdout.includes('"plan":"publish"') || !appended.stdout.includes('"kind":"append"')) {
+    throw new Error(appended.stdout);
+  }
   fs.rmSync(currentDir, { recursive: true, force: true });
   fs.rmSync(incomingDir, { recursive: true, force: true });
 });
@@ -978,4 +1255,4 @@ if (failures.length) {
   console.error(failures.join("\n\n"));
   process.exit(1);
 }
-console.log("同步分類通過：無變、新增、改動、日期更新、混合、只更新掃描時間，以及新增紀錄可通過資料測試。");
+console.log("同步分類通過：無變、新增、只附加日期更新、改動、混合、只更新掃描時間或筆數，以及新增紀錄可通過資料測試。");

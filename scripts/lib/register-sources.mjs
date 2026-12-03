@@ -465,9 +465,111 @@ function fieldDiff(before, after, prefix) {
   return reasons;
 }
 
+function hideStatus(text) {
+  return String(text || "").replace(/^- \*\*ZH source status[:：]\*\*.*$/gm, "- **ZH source status:** «STATUS»");
+}
+
 function comparableRaw(record) {
-  const hideStatus = (text) => String(text || "").replace(/^- \*\*ZH source status[:：]\*\*.*$/gm, "- **ZH source status:** «STATUS»");
   return `${hideStatus(record.reg.raw)}\0${hideStatus(record.zh.raw)}`;
+}
+
+function splitFieldBlocks(raw) {
+  const text = String(raw || "").replace(/\s+$/, "");
+  if (!text) return [];
+  const blocks = [];
+  let key = null;
+  let buf = [];
+  const flush = () => {
+    if (!buf.length) return;
+    blocks.push({ key: key || "", text: buf.join("\n") });
+    key = null;
+    buf = [];
+  };
+  for (const line of text.split("\n")) {
+    const match = line.match(/^- \*\*(.+?)[:：]\*\*/);
+    if (match) {
+      flush();
+      key = match[1];
+      buf = [line];
+    } else {
+      buf.push(line);
+    }
+  }
+  flush();
+  return blocks;
+}
+
+function isDatedUpdateKey(key) {
+  return key.startsWith("Update") && !key.startsWith("Updates") && /\d{4}-\d{2}-\d{2}/.test(key);
+}
+
+function appendedDatedSuffix(before, after) {
+  if (after === before || !after.startsWith(before)) return false;
+  const extra = after.slice(before.length);
+  if (!extra.startsWith("\n")) return false;
+  const lines = extra.slice(1).split("\n");
+  if (!lines.some((line) => line.trim() !== "")) return false;
+  return lines.every((line) => line.trim() === "" || /\d{4}-\d{2}-\d{2}/.test(line));
+}
+
+// "append" when incoming only adds dated update lines and every earlier line stays
+// byte-identical. "same" when nothing changed. "rewrite" for any other edit.
+function rawRelation(currentRaw, incomingRaw) {
+  const left = splitFieldBlocks(hideStatus(currentRaw));
+  const right = splitFieldBlocks(hideStatus(incomingRaw));
+  let i = 0;
+  let j = 0;
+  let added = false;
+  let seenHistoricalUpdate = false;
+  let historicalUpdatesRemaining = left.filter((block) => isUpdateKey(block.key)).length;
+  while (i < left.length || j < right.length) {
+    const current = left[i];
+    const incoming = right[j];
+    if (current && incoming && current.key === incoming.key && current.text === incoming.text) {
+      if (isUpdateKey(current.key)) {
+        seenHistoricalUpdate = true;
+        historicalUpdatesRemaining -= 1;
+      }
+      i += 1;
+      j += 1;
+      continue;
+    }
+    if (
+      current &&
+      incoming &&
+      isUpdateKey(current.key) &&
+      current.key === incoming.key &&
+      historicalUpdatesRemaining === 1 &&
+      appendedDatedSuffix(current.text, incoming.text)
+    ) {
+      seenHistoricalUpdate = true;
+      historicalUpdatesRemaining -= 1;
+      added = true;
+      i += 1;
+      j += 1;
+      continue;
+    }
+    if (incoming && isDatedUpdateKey(incoming.key)) {
+      if (historicalUpdatesRemaining > 0) return "rewrite";
+      const atEnd = !current;
+      const beforeStamp = current && (current.key === "Status" || current.key === "ZH source status");
+      const afterUpdates = seenHistoricalUpdate && current;
+      if (!(atEnd || beforeStamp || afterUpdates)) return "rewrite";
+      added = true;
+      j += 1;
+      continue;
+    }
+    return "rewrite";
+  }
+  return added ? "append" : "same";
+}
+
+function isAppendOnlyUpdate(current, incoming, reasons) {
+  if (!reasons.length || reasons.some((reason) => reason !== "raw" && reason !== "update")) return false;
+  const reg = rawRelation(current.reg.raw, incoming.reg.raw);
+  const zh = rawRelation(current.zh.raw, incoming.zh.raw);
+  if (reg === "rewrite" || zh === "rewrite") return false;
+  return reg === "append" || zh === "append";
 }
 
 function recordReasons(current, incoming, currentBundle, incomingBundle) {
@@ -528,6 +630,7 @@ function scanChanged(current, incoming, sharedIds) {
   if (current.scan.cutoff !== incoming.scan.cutoff) return true;
   if (current.scan.coverage !== incoming.scan.coverage) return true;
   if (current.scan.regCoverage !== incoming.scan.regCoverage) return true;
+  if (current.scan.countLine !== incoming.scan.countLine) return true;
   for (const id of sharedIds) {
     const left = (current.byId.get(id).zh.fields["ZH source status"] || "").trim();
     const right = (incoming.byId.get(id).zh.fields["ZH source status"] || "").trim();
@@ -591,8 +694,15 @@ export function classify(currentTexts, incomingTexts, options = {}) {
   const modified = [];
   for (const id of currentIds) {
     if (!incomingSet.has(id)) continue;
-    const reasons = recordReasons(current.byId.get(id), incoming.byId.get(id), current, incoming);
-    if (reasons.length) modified.push({ id, reasons });
+    const currentRecord = current.byId.get(id);
+    const incomingRecord = incoming.byId.get(id);
+    const reasons = recordReasons(currentRecord, incomingRecord, current, incoming);
+    if (!reasons.length) continue;
+    modified.push({
+      id,
+      reasons,
+      appendOnly: isAppendOnlyUpdate(currentRecord, incomingRecord, reasons),
+    });
   }
   const orderChanged = sharedSequence(incomingIds, shared) !== sharedSequence(currentIds, shared);
   const preambleChanged =
@@ -601,11 +711,13 @@ export function classify(currentTexts, incomingTexts, options = {}) {
   const taxonomy = taxonomyChanged(current, incoming);
   const patternOrder = patternOrderChanged(current, incoming, shared);
   const scan = scanChanged(current, incoming, shared);
+  const realModified = modified.filter((item) => !item.appendOnly);
   const structural =
-    removed.length > 0 || modified.length > 0 || orderChanged || preambleChanged || taxonomy || patternOrder;
+    removed.length > 0 || realModified.length > 0 || orderChanged || preambleChanged || taxonomy || patternOrder;
   let kind = "none";
   if (structural && added.length) kind = "mixed";
   else if (structural) kind = "modify";
+  else if (modified.some((item) => item.appendOnly)) kind = "append";
   else if (added.length) kind = "add";
   else if (scan) kind = "scan-time";
 
@@ -628,7 +740,7 @@ export function plan(result) {
   if (result.kind === "invalid") return "fail";
   if (result.kind === "none") return "noop";
   if (result.blocks.length > 0) return "draft";
-  if (result.kind === "add" || result.kind === "scan-time") return "publish";
+  if (result.kind === "add" || result.kind === "scan-time" || result.kind === "append") return "publish";
   return "draft";
 }
 
@@ -641,6 +753,10 @@ export function syncExit(decision) {
 export function cutoffNote(result) {
   if (result.kind === "scan-time") return SCAN_NOTE;
   if (result.kind === "add") return `最近一次例行掃描；此次加入 ${result.added.length} 筆`;
+  if (result.kind === "append") {
+    const addedNote = result.added.length ? `此次加入 ${result.added.length} 筆，` : "";
+    return `最近一次例行掃描；${addedNote}為 ${result.modified.length} 筆既有紀錄附加日期更新`;
+  }
   return `最近一次例行掃描；加入 ${result.added.length} 筆，既有紀錄改動 ${result.modified.length} 筆，移除 ${result.removed.length} 筆，尚待覆核`;
 }
 
@@ -737,7 +853,7 @@ export function summarize(result) {
     line(
       "改動",
       result.modified,
-      (item) => `- \`${item.id}\`：${item.reasons.join("、")}`,
+      (item) => `- \`${item.id}\`：${item.reasons.join("、")}${item.appendOnly ? "（只附加日期更新）" : ""}`,
     ),
     "",
     line("移除", result.removed, (item) => `- \`${item.id}\` — ${item.titleEn}`),
