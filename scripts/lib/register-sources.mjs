@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { metaDescriptionFromHeader } from "../../src/lib/meta-description.mjs";
 
 export const SNAPSHOT_BRANCH = "incoming/verified";
 
@@ -938,6 +939,24 @@ function finish(text) {
   return normalized.endsWith("\n") ? normalized : normalized + "\n";
 }
 
+export function patchIndexDescription(html, headerLine) {
+  const description = metaDescriptionFromHeader(headerLine);
+  if (!description) throw new Error("index.html meta 無法由頁首截止組句");
+  if (!html.includes('name="description"')) throw new Error("index.html 缺少 description");
+  const next = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="description" content="${description}" />`,
+  );
+  if (!next.includes(description)) throw new Error("index.html meta 未寫入");
+  return next;
+}
+
+function headerLineFromContent(content) {
+  const match = content.match(/export const HEADER_LINE = ("(?:\\.|[^"\\])*");/);
+  if (!match) throw new Error("content.ts 頁首截止列缺失");
+  return JSON.parse(match[1]);
+}
+
 export function applySnapshot(repoRoot, texts, result) {
   const sources = path.join(repoRoot, "sources");
   fs.mkdirSync(sources, { recursive: true });
@@ -946,7 +965,12 @@ export function applySnapshot(repoRoot, texts, result) {
   fs.writeFileSync(path.join(sources, "presentation.json"), finish(texts.presentation));
   const contentPath = path.join(repoRoot, "src/content.ts");
   const content = fs.readFileSync(contentPath, "utf8");
-  fs.writeFileSync(contentPath, patchContent(content, texts, result));
+  const patched = patchContent(content, texts, result);
+  fs.writeFileSync(contentPath, patched);
+  const indexPath = path.join(repoRoot, "index.html");
+  if (!fs.existsSync(indexPath)) return;
+  const html = fs.readFileSync(indexPath, "utf8");
+  fs.writeFileSync(indexPath, patchIndexDescription(html, headerLineFromContent(patched)));
 }
 
 function line(label, items, render) {

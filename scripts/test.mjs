@@ -408,16 +408,29 @@ if (split.nOfficial !== nOfficial || split.nReported !== nReported || split.tota
 if (headerLineFor(contentModule.HEADER_LINE, split.nOfficial, split.nReported) !== contentModule.HEADER_LINE) {
   fail("頁首組句與 HEADER_LINE 不一致");
 }
-if (headerLineFor(contentModule.HEADER_LINE, 87, 1) !== "資料截止：2026-12-03 17:08 香港時間 · 收錄 88 筆（官方 87 筆、已報道 1 筆）") {
-  fail("頁首組句未跟上已報道筆數：" + headerLineFor(contentModule.HEADER_LINE, 87, 1));
+const fixtureHeader = "資料截止：2026-12-03 17:08 香港時間 · 收錄 1 筆（官方 1 筆、已報道 0 筆）";
+if (headerLineFor(fixtureHeader, 87, 1) !== "資料截止：2026-12-03 17:08 香港時間 · 收錄 88 筆（官方 87 筆、已報道 1 筆）") {
+  fail("頁首組句未跟上已報道筆數：" + headerLineFor(fixtureHeader, 87, 1));
 }
 const meta = metaDescriptionFromHeader(contentModule.HEADER_LINE);
-if (!read("index.html").includes(meta)) fail("meta description 未跟上頁首截止：" + meta);
-if (meta.includes("2026年11月20日") || !meta.includes("2026年12月3日 17:08")) fail("meta 截止形式不對：" + meta);
+if (!meta || meta.includes("2026年11月20日") || !read("index.html").includes(meta)) {
+  fail("meta description 未跟上頁首截止：" + meta);
+}
+const fixtureMeta = metaDescriptionFromHeader(fixtureHeader);
+if (fixtureMeta !== "獨立編列的香港職業安全及健康紀錄資料匯編，含官方紀錄及已報道新聞。資料截止：2026年12月3日 17:08（香港時間）。此冊不是政府刊物，亦不是法律意見。") {
+  fail("meta 截止形式不對：" + fixtureMeta);
+}
 if (reportedScanSentence(contentModule.CUTOFF, 0) !== "") fail("沒有已報道時仍附加收錄句");
-const scanSentence = reportedScanSentence(contentModule.CUTOFF, 1);
-if (scanSentence !== "2026-12-03 17:08 香港時間 起，本冊亦收錄已報道（新聞）紀錄；該等紀錄不是官方公報，來源以當筆已載明、註有日期的新聞連結為準。") {
-  fail("收錄經過新句不對：" + scanSentence);
+const cutoffHead = contentModule.CUTOFF.match(/^資料截止：(.+?)（/)?.[1] || "";
+const scanSentence = reportedScanSentence(contentModule.CUTOFF, split.nReported);
+const expectedScan = split.nReported > 0
+  ? `${cutoffHead} 起，本冊亦收錄已報道（新聞）紀錄；該等紀錄不是官方公報，來源以當筆已載明、註有日期的新聞連結為準。`
+  : "";
+if (scanSentence !== expectedScan) fail("收錄經過新句不對：" + scanSentence);
+const fixtureCutoff = "資料截止：2026-12-03 17:08 香港時間（最近一次例行掃描）。涵蓋範圍：2025年11月19日至2026年12月1日。";
+const fixtureScan = reportedScanSentence(fixtureCutoff, 1);
+if (fixtureScan !== "2026-12-03 17:08 香港時間 起，本冊亦收錄已報道（新聞）紀錄；該等紀錄不是官方公報，來源以當筆已載明、註有日期的新聞連結為準。") {
+  fail("收錄經過新句不對：" + fixtureScan);
 }
 for (const record of data.records) {
   if (record.status === "reported") continue;

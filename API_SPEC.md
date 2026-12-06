@@ -97,7 +97,7 @@ Scan-time snapshots are applied and published. They are not dropped.
 
 The public cutoff is `HEADER_LINE`, `CUTOFF`, and the count sentences in `CALLOUT` in `src/content.ts`. On `scan-time`, `add`, `modify`, and `mixed`, the workflow copies the three source files, regenerates `src/data/register.json`, and rewrites those strings from the snapshot:
 
-- `HEADER_LINE` is `資料截止：{資料截止時間} · 收錄 {total} 筆（官方 {nOfficial} 筆、已報道 {nReported} 筆）`. `{資料截止時間}` is the snapshot cutoff and already includes `香港時間`. The dot between the cutoff and `收錄` is U+00B7. `{total}` is `nOfficial + nReported`. Always write `已報道 0 筆` when there are no reported rows. Do not fold an unknown status into 官方.
+- `HEADER_LINE` is `資料截止：{資料截止時間} · 收錄 {total} 筆（官方 {nOfficial} 筆、已報道 {nReported} 筆）`. `{資料截止時間}` is the snapshot cutoff and already includes `香港時間`. The dot between the cutoff and `收錄` is U+00B7. `{total}` is `nOfficial + nReported`. Always write `已報道 0 筆` when there are no reported rows. Do not fold an unknown status into 官方. Apply also rewrites `index.html`’s meta description from that `HEADER_LINE` with `metaDescriptionFromHeader`, and the sync commit includes `index.html`.
 - For `scan-time`, `CUTOFF` keeps the sentence that the routine scan found no new incident, prosecution, alert, ordinance/regulation, code of practice, or guidance, and uses the snapshot’s coverage line.
 - For `add`, the sentence states how many records were added.
 - For `modify` and `mixed`, the sentence states the added, changed, and removed counts and that they await review.

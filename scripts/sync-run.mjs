@@ -299,7 +299,7 @@ function main() {
   must("git", ["checkout", "-B", branch]);
   applySnapshot(repoRoot, incoming, result);
   must("node", ["scripts/build-data.mjs"]);
-  must("git", ["add", "--", ...SNAPSHOT_FILES, "src/data/register.json", "src/content.ts"]);
+  must("git", ["add", "--", ...SNAPSHOT_FILES, "src/data/register.json", "src/content.ts", "index.html"]);
   const staged = must("git", ["diff", "--cached", "--name-only"]).trim();
   if (!staged) throw new Error("分類有變，但沒有可提交的檔案");
   must("git", ["commit", "-m", subject]);

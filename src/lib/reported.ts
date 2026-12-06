@@ -1,5 +1,7 @@
 import type { OshRecord, RecType } from "../types";
 
+export { metaDescriptionFromHeader } from "./meta-description.mjs";
+
 export function isOfficialRecord(record: { status: string }): boolean {
   return record.status === "official" || record.status === "updated";
 }
@@ -21,13 +23,6 @@ export function headerLineFor(headerLine: string, nOfficial: number, nReported: 
   const cutoff = match?.[1] ?? "";
   const total = nOfficial + nReported;
   return `資料截止：${cutoff} \u00b7 收錄 ${total} 筆（官方 ${nOfficial} 筆、已報道 ${nReported} 筆）`;
-}
-
-export function metaDescriptionFromHeader(headerLine: string): string {
-  const match = headerLine.match(/資料截止：(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/);
-  if (!match) return "";
-  const chinese = `${match[1]}年${Number(match[2])}月${Number(match[3])}日 ${match[4]}`;
-  return `獨立編列的香港職業安全及健康紀錄資料匯編，含官方紀錄及已報道新聞。資料截止：${chinese}（香港時間）。此冊不是政府刊物，亦不是法律意見。`;
 }
 
 /** Appended to 收錄經過 only when the candidate actually includes reported records. */
