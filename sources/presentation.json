@@ -1,6 +1,27 @@
 {
   "records": [
     {
+      "id": "2026-12-04-puio-cable-explosion",
+      "titleEn": "Cable damage and short-circuit explosions at a CEDD road improvement works site in Pui O",
+      "sources": [
+        {
+          "title": "HK01 report quoting CEDD reply (Chinese), published 22:20 HKT, updated 22:21 HKT, 5 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60418612/%E6%8C%96%E6%B3%A5%E6%A9%9F%E6%8E%98%E5%9C%B0%E7%88%86%E7%82%B8-%E5%9C%9F%E6%8B%93%E7%BD%B2-%E8%B2%9D%E6%BE%B3%E9%81%93%E8%B7%AF%E6%94%B9%E5%96%84%E5%B7%A5%E7%A8%8B-%E9%9B%BB%E7%BA%9C%E5%8F%97%E6%90%8D%E8%87%B4%E7%9F%AD%E8%B7%AF%E7%88%86%E7%82%B8"
+        },
+        {
+          "title": "Bastille Post report (Chinese), 5 December 2026, 23:05 HKT (updated 23:26 HKT)",
+          "site": "bastillepost.com",
+          "href": "https://www.bastillepost.com/hongkong/article/17333764-%e5%9c%9f%e6%8b%93%e7%bd%b2%e5%b6%bc%e5%8d%97%e8%b7%af%e5%9c%b0%e7%9b%a4%e6%8c%96%e6%b3%a5%e6%a9%9f%e4%bd%9c%e6%a5%ad%e5%85%a9%e5%ba%a6%e7%88%86%e7%82%b8%e5%86%92%e7%85%99%e7%81%ab-%e7%bd%b2%e6%96%b9"
+        },
+        {
+          "title": "Sing Tao Daily (Headline) report (Chinese), 5 December 2026, 23:16 HKT",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3644715/%E6%9C%89%E7%89%87%E5%9C%9F%E6%8B%93%E7%BD%B2%E8%B2%9D%E6%BE%B3%E5%9C%B0%E7%9B%A4%E6%90%8D%E6%AF%80%E9%9B%BB%E7%BA%9C%E9%80%A3%E7%88%86%E7%81%AB%E5%85%89-%E5%B7%A5%E4%BA%BA%E5%A4%A7%E9%A9%9A%E5%9B%9B%E6%95%A3"
+        }
+      ]
+    },
+    {
       "id": "2026-12-01-wahfu-swp-injury",
       "titleEn": "Work accident at Wah Fu Estate involving a suspended working platform",
       "sources": [
@@ -2190,6 +2211,7 @@
       "key": "other",
       "label": "其他",
       "ids": [
+        "2026-12-04-puio-cable-explosion",
         "2026-10-08-chunyuen",
         "2026-08-27-hsww",
         "2026-07-31-addenda-to-code-of-practice-for-bamboo-scaffoldi",
