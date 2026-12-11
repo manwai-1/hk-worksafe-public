@@ -1146,8 +1146,13 @@ check("apply scan-time rewrites a stale CALLOUT from the snapshot counts", () =>
     "本冊共 85 筆官方紀錄，狀態均為 official（官方）：意外 23、檢控 31、職安警示 25、指引 3、法例／規例 2、工作守則 1。" +
     original.slice(tailAt);
   fs.writeFileSync(path.join(dest, "src/content.ts"), stale);
+  fs.writeFileSync(
+    path.join(dest, "index.html"),
+    '<meta name="description" content="獨立編列的香港職業安全及健康紀錄資料匯編，含官方紀錄及已報道新聞。資料截止：2026年12月3日 17:08（香港時間）。此冊不是政府刊物，亦不是法律意見。" />\n',
+  );
   applySnapshot(dest, incoming, result);
   const patched = fs.readFileSync(path.join(dest, "src/content.ts"), "utf8");
+  const html = fs.readFileSync(path.join(dest, "index.html"), "utf8");
   const copy = publicCopy(incoming, result);
   if (!patched.includes("資料截止：2026-11-21 09:10 香港時間 · 收錄 1 筆（官方 1 筆、已報道 0 筆）")) {
     throw new Error("header not refreshed");
@@ -1162,9 +1167,13 @@ check("apply scan-time rewrites a stale CALLOUT from the snapshot counts", () =>
   if (!headerCount || !calloutCount || headerCount[1] !== "1" || calloutCount[1] !== "1" || !copy.callout.includes("指引 1")) {
     throw new Error(`${copy.header} / ${copy.callout}`);
   }
+  if (!html.includes("資料截止：2026年11月21日 09:10（香港時間）") || html.includes("2026年12月3日 17:08")) {
+    throw new Error("index.html meta was not generated from the snapshot header: " + html);
+  }
   applySnapshot(dest, incoming, result);
   const twice = fs.readFileSync(path.join(dest, "src/content.ts"), "utf8");
   if (twice !== patched) throw new Error("second apply changed CALLOUT");
+  if (fs.readFileSync(path.join(dest, "index.html"), "utf8") !== html) throw new Error("second apply changed index.html");
   const written = loadTexts(dest);
   const again = classifyToy(written, incoming);
   assertKind(again, "none");
