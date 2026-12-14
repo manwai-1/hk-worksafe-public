@@ -1,6 +1,131 @@
 {
   "records": [
     {
+      "id": "2026-12-13-yaumatei-restaurant-fall",
+      "titleEn": "Male restaurant employee fell and lost consciousness while working in Yau Ma Tei",
+      "sources": [
+        {
+          "title": "HK01 report by 凌逸德 (Chinese), published 00:21 HKT, updated 00:22 HKT, 14 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60421463/%E6%B2%B9%E9%BA%BB%E5%9C%B0%E9%A3%9F%E8%82%8662%E6%AD%B2%E7%94%B7%E5%93%A1%E5%B7%A5%E8%B7%8C%E5%80%92-%E6%98%8F%E8%BF%B7%E4%B8%8D%E9%86%92%E9%80%81%E9%99%A2%E6%B2%BB%E7%90%86"
+        },
+        {
+          "title": "Oriental Daily report (Chinese), 14 December 2026, 00:30 HKT",
+          "site": "on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261214/bkn-20261214003014799-1214_00822_001.html"
+        },
+        {
+          "title": "Sing Tao Headline report (Chinese), 14 December 2026, 03:39 HKT",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3647709/油麻地食肆62歲男員工意外跌倒昏迷送院治理"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-shamshuipo-water-tank",
+      "titleEn": "Labour Department investigates fatal work accident in Sham Shui Po",
+      "sources": [
+        {
+          "title": "Investigates release (English), issued 14:40 HKT on 13 December 2026",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/13/P2026121300466.htm"
+        },
+        {
+          "title": "調查新聞公報（中文），2026年12月13日14時40分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/13/P2026121300464.htm"
+        },
+        {
+          "title": "Highly concerned release (English), issued 20:45 HKT on 13 December 2026",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/13/P2026121300707.htm"
+        },
+        {
+          "title": "高度關注新聞公報（中文），2026年12月13日20時45分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/13/P2026121300704.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-oldpeak-tailgate",
+      "titleEn": "Left thumb severed by a goods-vehicle tailgate while working at Old Peak Road, Mid-Levels",
+      "sources": [
+        {
+          "title": "HK01 report by 凌逸德 (Chinese), published 13:42 HKT, updated 16:32 HKT (later 23:10 HKT), 10 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60420333/%E5%8D%8A%E5%B1%B1%E8%88%8A%E5%B1%B1%E9%A0%82%E9%81%93%E7%94%B7%E5%B7%A5%E5%B0%BE%E6%8C%87%E9%81%AD%E8%B2%A8%E8%BB%8A%E5%B0%BE%E6%9D%BF%E5%A4%BE%E6%96%B7-%E9%80%81%E9%99%A2%E6%B2%BB%E7%90%86"
+        },
+        {
+          "title": "Wen Wei Po report by 蕭景源 (Chinese), 10 December 2026, 16:29 HKT",
+          "site": "wenweipo.com",
+          "href": "https://www.wenweipo.com/a/202612/10/AP6b1a62ede4b028ec01978bd8.html"
+        },
+        {
+          "title": "Oriental Daily report (Chinese), 10 December 2026, 13:01 HKT (dateModified 21:34 HKT)",
+          "site": "on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261210/bkn-20261210130124457-1210_00822_001.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-suntak-extinguisher",
+      "titleEn": "Fire extinguisher suspected to have exploded while being replaced at Sun Tak Court, Kowloon Tong",
+      "sources": [
+        {
+          "title": "HK01 report (Chinese), published 17:48 HKT, updated 19:19 HKT, 8 December 2026 (later update 9 December 19:44 HKT)",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60419558/%E4%B9%9D%E9%BE%8D%E5%A1%98%E6%96%B0%E5%BE%B7%E5%9C%92%E6%BB%85%E7%81%AB%E7%AD%92%E7%96%91%E7%88%86%E7%82%B8-%E7%94%B7%E5%B7%A5%E5%A4%9A%E8%99%95%E5%8F%97%E5%82%B7%E4%B8%80%E5%BA%A6%E5%8D%8A%E6%98%8F%E8%BF%B7"
+        },
+        {
+          "title": "am730 report (Chinese), 8 December 2026, 18:24 HKT",
+          "site": "am730.com.hk",
+          "href": "https://www.am730.com.hk/article/1068040"
+        },
+        {
+          "title": "Sing Tao Daily (Headline) report (Chinese), published and updated 19:12 HKT, 8 December 2026",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3645750/%E4%B9%9D%E9%BE%8D%E5%A1%98%E5%B1%8B%E8%8B%91%E6%BB%85%E7%81%AB%E7%AD%92%E7%88%86%E9%96%8B-%E5%B7%A5%E4%BA%BA%E8%87%89%E6%89%8B%E5%8F%97%E5%82%B7%E9%80%81%E9%99%A2"
+        },
+        {
+          "title": "HK01 follow-up by 凌逸德 (Chinese), published 19:34 HKT, updated 19:35 HKT, 9 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60420100/%E6%96%B0%E5%BE%B7%E5%9C%92%E6%BB%85%E7%81%AB%E7%AD%92%E7%88%86%E7%82%B8-%E6%B6%88%E9%98%B2-%E6%BB%85%E7%81%AB%E7%AD%92%E4%BF%9D%E9%A4%8A%E9%80%BE%E6%9C%9F3%E6%9C%88-%E5%B7%A5%E4%BA%BA%E9%9D%9E%E8%A8%BB%E5%86%8A%E6%89%BF%E8%BE%A6%E5%95%86"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-route-twisk-ladder-fall",
+      "titleEn": "Fall from a ladder on Route Twisk, Tsuen Wan",
+      "sources": [
+        {
+          "title": "Oriental Daily report (Chinese), 7 December 2026, 11:10 HKT",
+          "site": "on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261207/bkn-20261207111039772-1207_00822_001.html"
+        },
+        {
+          "title": "HK01 report (Chinese), published 12:08 HKT, updated 12:40 HKT, 7 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60418914/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E4%B8%83%E6%97%AC%E7%BF%81%E7%96%91%E6%94%80%E6%A2%AF%E6%9C%9F%E9%96%93%E9%AB%98%E8%99%95%E5%A2%AE%E4%B8%8B-%E9%A0%AD%E5%82%B7%E6%98%8F%E8%BF%B7%E9%80%81%E9%99%A2%E6%90%B6%E6%95%91"
+        },
+        {
+          "title": "Sing Tao Daily (Headline) report (Chinese), 7 December 2026, 12:45 HKT",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3645142/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E7%94%B7%E5%AD%90%E7%88%AC%E6%A2%AF%E5%A2%AE%E4%B8%8B%E9%A0%AD%E9%87%8D%E5%89%B5-%E6%98%8F%E8%BF%B7%E9%80%81%E9%99%A2"
+        },
+        {
+          "title": "HK01 death report by 凌逸德 (Chinese), published 00:01 HKT, updated 00:20 HKT, 11 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60420604/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E4%B8%83%E6%97%AC%E7%BF%81%E6%87%89%E9%82%80%E8%A6%96%E5%AF%9F%E7%88%AC%E6%A2%AF-3%E7%B1%B3%E9%AB%98%E5%A4%B1%E8%B6%B3%E5%A2%AE%E4%B8%8B%E9%87%8D%E5%89%B5-%E7%95%99%E9%86%AB%E9%80%BE%E5%85%A9%E6%97%A5%E4%BA%A1"
+        },
+        {
+          "title": "Oriental Daily death report (Chinese), 11 December 2026, 00:03 HKT (modified 00:40 HKT)",
+          "site": "on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261211/bkn-20261211000352549-1211_00822_001.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-04-puio-cable-explosion",
       "titleEn": "Cable damage and short-circuit explosions at a CEDD road improvement works site in Pui O",
       "sources": [
@@ -2100,6 +2225,7 @@
       "key": "fall_scaffold",
       "label": "高處墮下／棚架",
       "ids": [
+        "2026-12-07-route-twisk-ladder-fall",
         "2026-11-11-urban",
         "2026-10-29-pauly",
         "2026-10-07-tungchung",
@@ -2160,6 +2286,7 @@
       "key": "vehicle",
       "label": "車輛或倒車",
       "ids": [
+        "2026-12-10-oldpeak-tailgate",
         "2026-11-05-shatin",
         "2026-07-wsa-crushed-by-minibus-during-inspection",
         "2026-06-26-highly-concerned-about-fatal-work-accident-that",
@@ -2211,6 +2338,9 @@
       "key": "other",
       "label": "其他",
       "ids": [
+        "2026-12-08-suntak-extinguisher",
+        "2026-12-13-shamshuipo-water-tank",
+        "2026-12-13-yaumatei-restaurant-fall",
         "2026-12-04-puio-cable-explosion",
         "2026-10-08-chunyuen",
         "2026-08-27-hsww",
