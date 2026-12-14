@@ -1,32 +1,6 @@
 {
   "records": [
     {
-      "id": "2026-12-14-kwaichung-sunfung-workshop-fire",
-      "titleEn": "Three female workers injured, two unconscious, in a fire at a food production workshop in Sun Fung Centre, Kwai Chung, suspected to have been caused by an induction-cooker explosion",
-      "sources": [
-        {
-          "title": "Sing Tao Headline report (Chinese), published 15:54 HKT, updated 16:32 HKT, 14 December 2026, no byline stated",
-          "site": "stheadline.com",
-          "href": "https://www.stheadline.com/breaking-news/3647859/葵涌食品製作工場起火釀3傷-2女工昏迷送院-疑電磁爐爆炸肇禍"
-        },
-        {
-          "title": "Oriental Daily (on.cc) report (Chinese), 14 December 2026, 15:23 HKT, no byline stated",
-          "site": "hk.on.cc",
-          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261214/bkn-20261214152301532-1214_00822_001.html"
-        },
-        {
-          "title": "RTHK Chinese report, 14 December 2026, 16:14 HKT",
-          "site": "news.rthk.hk",
-          "href": "https://news.rthk.hk/rthk/ch/component/k2/1881467-20261214.htm"
-        },
-        {
-          "title": "RTHK English report, 14 December 2026, 16:44 HKT",
-          "site": "news.rthk.hk",
-          "href": "https://news.rthk.hk/rthk/en/component/k2/1881470-20261214.htm"
-        }
-      ]
-    },
-    {
       "id": "2026-12-13-yaumatei-restaurant-fall",
       "titleEn": "Male restaurant employee fell and lost consciousness while working in Yau Ma Tei",
       "sources": [
@@ -2354,7 +2328,6 @@
       "key": "fire",
       "label": "火災",
       "ids": [
-        "2026-12-14-kwaichung-sunfung-workshop-fire",
         "2026-11-29-tsingyi-warehouse-fire",
         "2026-11-28-tuenmun-scaffold-fire",
         "2026-09-09-wangfuk",
