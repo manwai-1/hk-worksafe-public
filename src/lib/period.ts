@@ -42,6 +42,7 @@ export const CHART_MONTHS = [
   "2026-09",
   "2026-10",
   "2026-11",
+  "2026-12",
 ] as const;
 
 export function recordPeriod(datetime: string): { year: string; month: string } | null {
