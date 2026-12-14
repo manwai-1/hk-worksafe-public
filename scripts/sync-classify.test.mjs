@@ -269,11 +269,14 @@ function withFixture(texts) {
 }
 
 function withUpdate(texts) {
+  // Insert on the first record. Its status stamp is the last field. The first
+  // "- **Status:** official" in this snapshot is followed by a real Update, so
+  // a fixture line there is a rewrite rather than an append.
   return {
     ...texts,
     register: texts.register.replace(
-      "- **Status:** official",
-      "- **Update (2098-12-31 23:59 HKT):** Fixture dated line, not an official fact.\n- **Status:** official",
+      /- \*\*Status:\*\* \S+/,
+      "- **Update (2098-12-31 23:59 HKT):** Fixture dated line, not an official fact.\n$&",
     ),
     summaries: texts.summaries.replace(
       "- **ZH source status:**",
