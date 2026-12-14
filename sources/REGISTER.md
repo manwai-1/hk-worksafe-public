@@ -4,7 +4,7 @@ Independent factual register compiled from official Hong Kong sources. Newest fi
 
 Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | alert | ordinance/regulation | code of practice | guidance), title (English, plus official Chinese title), official source and URL, short factual summary, legal reference if stated, status (reported / official / updated). Never overwrite a record; add a dated update line instead.
 
-**Coverage:** 19 November 2025 to 4 December 2026. Last routine scan: 2026-12-06 11:07 HKT. Last initial scan (90-day window, 21 August–19 November 2026): 2026-11-19 16:51 HKT. Last backfill (19 November 2025 through 20 August 2026): 2026-11-19 17:20 HKT.
+**Coverage:** 19 November 2025 to 14 December 2026. Last routine scan: 2026-12-14 09:07 HKT. Last initial scan (90-day window, 21 August–19 November 2026): 2026-11-19 16:51 HKT. Last backfill (19 November 2025 through 20 August 2026): 2026-11-19 17:20 HKT.
 
 **Scope notes (not records):**
 
@@ -15,6 +15,53 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - Hong Kong e-Legislation statute pages for Cap. 59, Cap. 509 and related subsidiary legislation were requested but returned only a JavaScript client-configuration gate; the current text, Gazette legal-notice numbers, and amendment timeline could not be read from that site. The Government Gazette site’s PDF viewer was observed to require a captcha for some notices. Legislative findings therefore rest on Labour Department and Government Information Services official pages that were successfully opened.
 
 ## Records
+### 2026-12-13, about 22:00–22:06 HKT
+
+- **Type:** incident
+- **Title:** Male restaurant employee fell and lost consciousness while working in Yau Ma Tei / 油麻地食肆62歲男員工跌倒　昏迷不醒送院治理
+- **Official source:** No Labour Department press release or Work Safety Alert was found at this scan (2026-12-14 09:07 HKT). Named, dated news report: HK01, by 凌逸德, published 14 December 2026 at 00:21 HKT, updated 00:22 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60421463/%E6%B2%B9%E9%BA%BB%E5%9C%B0%E9%A3%9F%E8%82%8662%E6%AD%B2%E7%94%B7%E5%93%A1%E5%B7%A5%E8%B7%8C%E5%80%92-%E6%98%8F%E8%BF%B7%E4%B8%8D%E9%86%92%E9%80%81%E9%99%A2%E6%B2%BB%E7%90%86 Dated news reports with no byline stated: Oriental Daily (on.cc), 14 December 2026, 00:30 HKT: https://hk.on.cc/hk/bkn/cnt/news/20261214/bkn-20261214003014799-1214_00822_001.html Sing Tao Headline, 14 December 2026, 03:39 HKT: https://www.stheadline.com/breaking-news/3647709/油麻地食肆62歲男員工意外跌倒昏迷送院治理
+- **Summary:** On the evening of 13 December 2026, a 62-year-old male employee surnamed Sung (宋) was reported to have fallen and lost consciousness while working at a restaurant at 469 Nathan Road (彌敦道469號), Yau Ma Tei, and was sent to Queen Elizabeth Hospital (伊利沙伯醫院). A named, dated HK01 report by 凌逸德, published 14 December 2026 at 00:21 HKT and updated at 00:22 HKT, stated that, at about 10 pm on 13 December 2026, the Police received a report from a staff member of a restaurant at 469 Nathan Road, Yau Ma Tei, that a colleague was suspected to have fallen accidentally while working there and then lost consciousness; that rescuers found the 62-year-old male employee surnamed Sung unconscious; that he was taken by ambulance to Queen Elizabeth Hospital; and that the case was classified as 「有人意外受傷」. An Oriental Daily (on.cc) report, 14 December 2026 at 00:30 HKT, stated that, at 22:06 HKT on 13 December 2026, a staff member of a restaurant (酒樓) at 469 Nathan Road reported that a male employee was suspected to have fallen accidentally while working and then fainted; that rescuers sent the unconscious man surnamed Sung, aged 62, to Queen Elizabeth Hospital; and that the case was classified as 「有人意外受傷」. The Oriental Daily report did not state a byline. A Sing Tao Headline report, 14 December 2026 at 03:39 HKT, stated that, at about 10 pm on 13 December 2026, the Police received a report from a staff member of a restaurant at 469 Nathan Road that a male colleague was suspected to have fallen accidentally while working and then became unconscious; that rescuers found the 62-year-old male employee surnamed Sung unconscious and he was taken by ambulance to Queen Elizabeth Hospital; and that, after a preliminary investigation, the Police classified the case as 「有人意外受傷」 and were looking into the cause. The Sing Tao headline described the event as an industrial accident (工業意外). The Sing Tao report did not state a byline. The reports are not in agreement on the reported time (about 22:00 HKT in HK01 and Sing Tao; 22:06 HKT in Oriental Daily) or on whether the premises was described as a restaurant (食肆) or a restaurant/酒樓. No Labour Department press release on this incident had been found.
+- **Legal reference:** None stated in the news reports reviewed.
+- **Status:** reported
+### 2026-12-13, morning (HKT; Police report at about 08:40 HKT according to news reports)
+
+- **Type:** incident
+- **Title:** Labour Department investigates fatal work accident in Sham Shui Po / 勞工處調查深水埗致命工作意外
+- **Official source:** Government of the Hong Kong Special Administrative Region, press release (Labour Department), issued at 14:40 HKT on 13 December 2026. English: https://www.info.gov.hk/gia/general/202612/13/P2026121300466.htm Chinese: https://www.info.gov.hk/gia/general/202612/13/P2026121300464.htm
+- **Summary:** On the morning of 13 December 2026, a fatal work accident happened in Sham Shui Po, in which a man died and a man was injured. The Labour Department press release, issued at 14:40 HKT, stated that the Department immediately deployed staff to the scene upon receiving a report of the accident and was investigating its cause. The English release spells the district “Sham Sui Po”; the Chinese release gives 深水埗. The release did not state the street address, the time of the accident, the workers’ ages, or the cause. Named, dated news reports located the accident at a residential construction site on Cheung Sha Wan Road (長沙灣道), Sham Shui Po, and stated that the Police received the report at about 08:40 HKT. HK01, by 馬耀文, published 13 December 2026 at 09:34 HKT and updated at 16:53 HKT (https://www.hk01.com/%E7%AA%81%E7%99%BC/60421275/%E9%95%B7%E6%B2%99%E7%81%A3%E9%81%93%E5%9C%B0%E7%9B%A4%E5%85%A9%E7%94%B7%E5%B7%A5%E4%BA%BA%E8%B7%8C%E8%90%BD%E6%B7%B1%E5%9D%91-%E8%A2%AB%E5%9B%B02%E5%B0%8F%E6%99%82%E7%B5%82%E7%8D%B2%E6%95%91-%E4%B8%80%E4%BA%BA%E5%82%B7%E9%87%8D%E4%B8%8D%E6%B2%BB), and HK01, by 凌逸德, published 13 December 2026 at 15:27 HKT and updated at 16:31 HKT (https://www.hk01.com/%E7%AA%81%E7%99%BC/60421358/%E9%95%B7%E6%B2%99%E7%81%A3%E9%81%93%E5%9C%B0%E7%9B%A4%E5%B7%A5%E5%82%B7-58%E6%AD%B2%E7%94%B7%E5%B7%A5%E6%B0%B4%E7%BC%B8%E5%B7%A5%E4%BD%9C%E7%AA%81%E6%98%8F%E8%BF%B7-%E5%85%AD%E6%97%AC%E5%90%8C%E4%BA%8B%E6%95%91%E4%BA%BA%E4%BA%A6%E6%9A%88%E5%80%92), gave the address as 282–284 Cheung Sha Wan Road (長沙灣道282至284號). Radio Television Hong Kong, 13 December 2026 at 12:43 HKT (https://news.rthk.hk/rthk/ch/component/k2/1881338-20261213.htm), and Oriental Daily (on.cc), published 13 December 2026 at 09:15 HKT and modified at 14:43 HKT (https://hk.on.cc/hk/bkn/cnt/news/20261213/bkn-20261213091520282-1213_00822_001.html), gave the address as 280 Cheung Sha Wan Road (長沙灣道280號). HK01 stated that two workers were suspected to have been trapped unconscious in a water tank; that the deceased was a 58-year-old man surnamed Wong (王); that he was suspected to have entered the water tank while carrying out water-tank installation work and then lost consciousness; that a 69-year-old male colleague surnamed Yu (余) went down into the tank to rescue him and also lost consciousness; that fire and ambulance personnel took about two hours to bring the two men out; that Wong was certified dead at the scene; and that Yu was conscious but dizzy and was taken by ambulance to Caritas Medical Centre (明愛醫院). HK01 stated that rescuers were reported to have detected an unknown gas at the scene, and that it was not known whether this was related to the accident. HK01 also quoted the chairman of the Hong Kong Construction Industry Employees General Union (香港建造業總工會), 周思傑, as saying that the water tank was on the second-floor level, that the place was not a confined space, and that any odour might have come from welding or electric-arc welding. Radio Television Hong Kong, 13 December 2026 at 14:55 HKT (https://news.rthk.hk/rthk/ch/component/k2/1881347-20261213.htm), stated that the Fire Services Department said it received the report at 08:40 HKT that two workers were suspected to have fallen into a pit about 5 metres deep; that it deployed 12 fire appliances, 8 ambulances, one ambulance motorcycle and 85 personnel; that one worker was certified dead at the scene; and that the other worker was sent to Princess Margaret Hospital (瑪嘉烈醫院). RTHK stated that, according to information from the scene, the place where the two workers fell was a pit about 3 metres long, 3 metres wide and 5 metres deep, which was to become a water tank but was not yet completed, and that rain that morning made the ground slippery. RTHK, at 12:43 HKT, stated that the deceased was a worker aged about 60 and that the other worker, aged about 69, was conscious when sent to hospital. An English RTHK report, 13 December 2026 at 14:25 HKT, updated 15:11 HKT (https://news.rthk.hk/rthk/en/component/k2/1881343-20261213.htm), stated that a worker was found dead after falling into a pit along with his co-worker at a construction site in Cheung Sha Wan, that the other worker was rescued and was conscious when sent to hospital, and that Police were alerted at around 8 a.m. Oriental Daily (on.cc) stated that a male staff member at a works site at 280 Cheung Sha Wan Road reported that two male workers had fallen into a pit about 5 metres deep and were trapped and unconscious; that an unknown gas was detected; that at about 11:00 HKT a conscious male worker was rescued and sent to Caritas Medical Centre; that a man aged about 60 surnamed Wong was later rescued unconscious and was certified dead at the scene; and that Labour Department staff arrived at about noon. The report quoted the Association for the Rights of Industrial Accident Victims (香港工業傷亡權益會) as saying that three general workers were present and were laying insulation for a water tank, and quoted the Construction Industry Employees General Union as saying that the floor had water stains and that the workers were suspected to have slipped and fallen while walking beside the water tank or climbing a ladder. am730, published 13 December 2026 at 12:40 HKT and updated at 15:47 HKT (https://www.am730.com.hk/article/1068863), stated that two male workers fell into a pit about 3.3 metres deep, and that an unknown gas was reported to have leaked. The news reports are not in agreement on the street number (280, or 282–284, Cheung Sha Wan Road), on the depth (about 5 metres in RTHK and Oriental Daily; about 3.3 metres in am730), on the hospital to which the injured worker was taken (Caritas Medical Centre in HK01 and Oriental Daily; Princess Margaret Hospital in RTHK), or on whether the men fell into a pit or collapsed inside a water tank. The cause was under investigation. No later Labour Department “highly concerned” release and no Work Safety Alert on this accident had been found at this scan (2026-12-13 17:01 HKT).
+- **Legal reference:** None stated in the Labour Department press release.
+- **Status:** official
+- **Update (2026-12-13 20:45 HKT):** Official Labour Department press releases issued at 20:45 HKT on 13 December 2026, “Labour Department highly concerned about fatal work accident that happened in Sham Shui Po today” / 「勞工處高度關注今日在深水埗發生的致命工作意外」 (English: https://www.info.gov.hk/gia/general/202612/13/P2026121300707.htm ; Chinese: https://www.info.gov.hk/gia/general/202612/13/P2026121300704.htm), stated that the Labour Department is highly concerned about a fatal work accident that happened at a construction site in Sham Shui Po on 13 December 2026, in which a male worker, while working inside a water tank, became unconscious and was certified dead at the scene later, and another male worker was injured. The Department said it commenced an immediate on-site investigation as soon as it was notified of the accident and issued suspension notices to the contractors concerned, suspending the works inside water tanks at the construction site, and that the contractors cannot resume the work process until the Department is satisfied that measures to abate the relevant risks have been taken. The Department said it would complete the investigation as soon as possible to identify the cause of the accident, ascertain the liability of the duty holders and recommend improvement measures, and would take actions pursuant to the law if there is any violation of the work safety legislation. The releases referred to the general duty provisions of the Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》), requiring employers to provide safe working environments, plant and systems of work, and stated the maximum penalties on conviction. The Department said that, in regard to the accident, it would issue a Work Safety Alert through its mobile application “OSH 2.0”, website and email. The releases also referred to the employer’s liability for employees’ compensation under the Employees’ Compensation Ordinance (《僱員補償條例》). No section number was stated. The releases did not state the street address, the workers’ ages, or a confirmed cause. Later named or dated news reports, published after the previous routine scan at 2026-12-13 17:01 HKT, added attributed accounts. Radio Television Hong Kong, 13 December 2026 at 19:10 HKT (https://news.rthk.hk/rthk/ch/component/k2/1881365-20261213.htm), stated that the Fire Services Department said that, after arriving, it used gas detectors and found no harmful-gas leak. Radio Television Hong Kong, 13 December 2026 at 21:18 HKT (https://news.rthk.hk/rthk/ch/component/k2/1881372-20261213.htm), stated that the Police’s preliminary investigation believed the 58-year-old worker who died was suspected to have fainted while laying material in a pit about 5 metres deep, that the other worker, aged 69, was suspected to have fainted after entering the pit to assist, and that the case was classified as an industrial accident (「工業意外」). Sing Tao Headline, published and updated 13 December 2026 at 21:12 HKT (https://www.stheadline.com/breaking-news/3647592/長沙灣道奪命工傷勞工處向承建商發暫時停工通知書-正全速進行調查), reported the suspension notices and referred to the deceased as a 59-year-old man surnamed Wong. Oriental Daily (on.cc), 14 December 2026 at 03:30 HKT (https://hk.on.cc/hk/bkn/cnt/news/20261214/bkn-20261214033008232-1214_00822_001.html), gave the site as 282–284 Cheung Sha Wan Road and stated that firefighters used gas detectors and found no harmful-gas leak. At this scan (2026-12-14 09:07 HKT), no Work Safety Alert on this accident was listed on the official 2026 Work Safety Alert indexes in English or Chinese.
+### 2026-12-10, about 12:38–12:44 HKT
+
+- **Type:** incident
+- **Title:** Left thumb severed by a goods-vehicle tailgate while working at Old Peak Road, Mid-Levels / 半山舊山頂道工業意外　印度籍男工遭貨車尾板夾斷左手拇指
+- **Official source:** No Labour Department press release or Work Safety Alert was found at the time of this scan. Named, dated news reports: HK01, by 凌逸德, published 10 December 2026 at 13:42 HKT, updated 16:32 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60420333/%E5%8D%8A%E5%B1%B1%E8%88%8A%E5%B1%B1%E9%A0%82%E9%81%93%E7%94%B7%E5%B7%A5%E5%B0%BE%E6%8C%87%E9%81%AD%E8%B2%A8%E8%BB%8A%E5%B0%BE%E6%9D%BF%E5%A4%BE%E6%96%B7-%E9%80%81%E9%99%A2%E6%B2%BB%E7%90%86 Wen Wei Po (香港文匯報), by 蕭景源, 10 December 2026, 16:29 HKT: https://www.wenweipo.com/a/202612/10/AP6b1a62ede4b028ec01978bd8.html Oriental Daily (on.cc), 10 December 2026, 13:01 HKT (no byline stated): https://hk.on.cc/hk/bkn/cnt/news/20261210/bkn-20261210130124457-1210_00822_001.html
+- **Summary:** On 10 December 2026, at about midday, a 43-year-old male worker was injured while operating a goods-vehicle tailgate at 23 Old Peak Road (舊山頂道23號), Mid-Levels, and was taken conscious to Queen Mary Hospital (瑪麗醫院). A named, dated HK01 report by 凌逸德, published 10 December 2026 at 13:42 HKT and updated at 16:32 HKT, stated that, at 12:44 HKT, at 23 Old Peak Road, a male worker was suspected to have had a thumb severed by a goods-vehicle tailgate while working; that rescuers took the injured person to Queen Mary Hospital; that the injured person was 43 years old, Indian, and held a Hong Kong identity card; that, according to the report’s understanding, he was operating the tailgate alone, placed his left hand on the edge of the tailgate, and, when the tailgate closed, his left thumb was accidentally severed; that a colleague immediately called the Police; that the Police were investigating the cause of the accident; and that the case was classified as 「工業意外—有人受傷」. A named, dated Wen Wei Po report by 蕭景源, published 10 December 2026 at 16:29 HKT, stated that, at 12:38 HKT, a 43-year-old Indian male worker holding a Hong Kong identity card was carrying out renovation works at a residential estate at 23 Old Peak Road; that he placed construction waste in the cargo bed of a light goods vehicle and, while operating the tailgate, placed his left hand on the edge of the tailgate; that, when the tailgate closed, his left thumb was severed; that a colleague helped to call the Police; that he was conscious and was sent to Queen Mary Hospital; that the Police classified the case as an industrial accident (「工業意外」) and that the case would be followed up by the Labour Department; and that the worker had been employed in the previous month to carry out the works at that location. An Oriental Daily (on.cc) report, 10 December 2026 at 13:01 HKT, stated that, at 12:44 HKT, a 43-year-old male worker, while working outside 23 Old Peak Road, was accidentally caught by a goods-vehicle tailgate and injured a finger; that a colleague reported the case; that the injured person was conscious and was sent to Queen Mary Hospital; and that the case was classified as 「工業意外—有人意外受傷」. The Oriental Daily report did not state a byline. The reports are not in agreement on the time (12:38 HKT in Wen Wei Po; 12:44 HKT in HK01 and Oriental Daily) or on whether the injury was a severed left thumb (HK01 and Wen Wei Po) or an injured finger (Oriental Daily). At this scan (2026-12-10 17:05 HKT), no Labour Department press release or Work Safety Alert concerning the incident had been found on the official pages checked.
+- **Legal reference:** None stated in the news reports reviewed.
+- **Status:** reported
+
+- **Update (2026-12-11 09:08 HKT):** After the previous routine scan at 2026-12-10 17:05 HKT, two news reports on this incident were revised. HK01, by 凌逸德, published 10 December 2026 at 13:42 HKT, now shows an update time of 23:10 HKT on 10 December 2026: https://www.hk01.com/%E7%AA%81%E7%99%BC/60420333/%E5%8D%8A%E5%B1%B1%E8%88%8A%E5%B1%B1%E9%A0%82%E9%81%93%E7%94%B7%E5%B7%A5%E5%B0%BE%E6%8C%87%E9%81%AD%E8%B2%A8%E8%BB%8A%E5%B0%BE%E6%9D%BF%E5%A4%BE%E6%96%B7-%E9%80%81%E9%99%A2%E6%B2%BB%E7%90%86 . The revised report adds that the Labour Department, in reply, said it was aware of the accident and had commenced an investigation (勞工處回覆指，勞工處已知悉該宗意外事件，並已展開調查). The remainder of the HK01 account is consistent with the text recorded above. Oriental Daily (on.cc), published 10 December 2026 at 13:01 HKT, shows dateModified 10 December 2026 at 21:34 HKT: https://hk.on.cc/hk/bkn/cnt/news/20261210/bkn-20261210130124457-1210_00822_001.html . The text now states that the 43-year-old Indian male worker, while working outside 23 Old Peak Road, was accidentally caught by the goods-vehicle tailgate and had his left thumb severed (意外被貨車尾板夾斷左手拇指), that a colleague reported the case, that the injured person was conscious and was sent to Queen Mary Hospital, and that the case was classified as 「工業意外—有人意外受傷」. This record, as entered at the 2026-12-10 17:05 HKT scan, stated that the Oriental Daily report then reviewed described an injured finger. No Labour Department press release or Work Safety Alert concerning the incident was found on this scan. The status remains reported.
+### 2026-12-08, 15:28 HKT
+
+- **Type:** incident
+- **Title:** Fire extinguisher suspected to have exploded while being replaced at Sun Tak Court, Kowloon Tong / 九龍塘新德園滅火筒疑爆炸　男工多處受傷一度半昏迷
+- **Official source:** No Labour Department press release or Work Safety Alert was found at the time of this scan. Named, dated news reports: HK01, published 8 December 2026 at 17:48 HKT, updated 19:19 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60419558/%E4%B9%9D%E9%BE%8D%E5%A1%98%E6%96%B0%E5%BE%B7%E5%9C%92%E6%BB%85%E7%81%AB%E7%AD%92%E7%96%91%E7%88%86%E7%82%B8-%E7%94%B7%E5%B7%A5%E5%A4%9A%E8%99%95%E5%8F%97%E5%82%B7%E4%B8%80%E5%BA%A6%E5%8D%8A%E6%98%8F%E8%BF%B7 am730, 8 December 2026, 18:24 HKT: https://www.am730.com.hk/article/1068040 Sing Tao Daily (Headline), published and updated 8 December 2026 at 19:12 HKT: https://www.stheadline.com/breaking-news/3645750/%E4%B9%9D%E9%BE%8D%E5%A1%98%E5%B1%8B%E8%8B%91%E6%BB%85%E7%81%AB%E7%AD%92%E7%88%86%E9%96%8B-%E5%B7%A5%E4%BA%BA%E8%87%89%E6%89%8B%E5%8F%97%E5%82%B7%E9%80%81%E9%99%A2
+- **Summary:** On the afternoon of 8 December 2026, a male worker was injured while replacing fire extinguishers at Sun Tak Court (新德園), 1 Hereford Road (禧福道1號), Kowloon Tong, and was sent to Queen Elizabeth Hospital (伊利沙伯醫院). Named, dated reports by HK01 (published 17:48 HKT, updated 19:19 HKT) and am730 (18:24 HKT) stated that, at 15:28 HKT, the Police received a report from a security guard at Sun Tak Court that a 53-year-old male worker was replacing about 50 fire extinguishers and that, while replacing the last one, a fire extinguisher was suspected to have exploded, after which he was injured and was semi-conscious or unclear in consciousness. HK01 stated that the injured person was a staff member of a fire-engineering contractor (消防工程承辦商職員). Both reports stated that rescuers found that he had a nosebleed and injuries to his lips, face and left arm; that he regained consciousness after initial treatment; and that he was taken by ambulance to Queen Elizabeth Hospital. HK01 stated that the Labour Department said it was aware of the accident and had commenced an investigation, and that HK01 was seeking comment from the Fire Services Department. am730 stated that the case was provisionally classified as an industrial accident (案件暫列「工業意外」跟進) and that the cause remained to be investigated. A Sing Tao Daily (Headline) report, published and updated at 19:12 HKT on 8 December 2026, located the incident at a private residential estate at 1 Hereford Road, Kowloon Tong, gave the time as about 3 p.m., described the worker as in his 50s, and stated that, while he was replacing fire extinguishers, a fire extinguisher suddenly burst open and fragments struck him, causing bleeding on his face and abrasions on his hand; it stated that a security guard reported the case and that ambulance personnel took him to Queen Elizabeth Hospital, and that the cause remained under investigation. Those reports are not fully in agreement on the worker's exact age or on whether the extinguisher was described as having exploded or burst open. At the time of this scan (2026-12-09 09:08 HKT), no Labour Department press release or Work Safety Alert concerning the incident had been found on the official pages checked.
+- **Legal reference:** None stated in the news reports reviewed.
+- **Status:** reported
+- **Update (2026-12-10 09:05 HKT):** After the previous routine scan at 2026-12-09 17:04 HKT, HK01 published a further named, dated report by 凌逸德, published 9 December 2026 at 19:34 HKT and updated at 19:35 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60420100/%E6%96%B0%E5%BE%B7%E5%9C%92%E6%BB%85%E7%81%AB%E7%AD%92%E7%88%86%E7%82%B8-%E6%B6%88%E9%98%B2-%E6%BB%85%E7%81%AB%E7%AD%92%E4%BF%9D%E9%A4%8A%E9%80%BE%E6%9C%9F3%E6%9C%88-%E5%B7%A5%E4%BA%BA%E9%9D%9E%E8%A8%BB%E5%86%8A%E6%89%BF%E8%BE%A6%E5%95%86. The earlier HK01 report on this incident, published 8 December 2026 at 17:48 HKT, now shows an update time of 9 December 2026 at 19:44 HKT and includes the same Fire Services Department reply. HK01 reported that the Fire Services Department, in a reply to an HK01 enquiry on 9 December 2026, stated that the incident was caused by the rupture of the bottom of a cartridge-operated water-type fire extinguisher (氣芯式水劑滅火筒); that the extinguisher’s related maintenance was overdue by more than three months; that the bottom showed severe rust; and that the impact force produced when the bottom ruptured injured the worker. HK01 stated that the maintenance label on the extinguisher showed a last annual inspection date of 2 September 2025 and validity until 1 September 2026, so that, at the time of the incident, the related maintenance was overdue by more than three months. HK01 further reported that the investigation found that the workers replacing the fire extinguishers, including the injured man, were not registered fire service installation contractors, and that they were suspected of contravening the Fire Service (Installations and Equipment) Regulations (《消防（裝置及設備）規例》) (Cap. 95B). The HK01 report cited regulation 8 of those Regulations as requiring the owner of fire service installations or equipment, including portable fire extinguishers, to keep them in efficient working order at all times and to arrange for a registered fire service installation contractor to inspect them at least once every 12 months, and cited regulation 7 as providing that a person who is not a registered contractor shall not maintain, inspect or repair any fire service installation or equipment installed in any premises, with a contravention being an offence punishable on conviction by a fine at level 5 ($50,000). HK01 stated that the Fire Services Department said it was conducting a further investigation, including whether the extinguisher had been inspected annually as required, whether it had been stored improperly or had been struck, and whether the work had been carried out by a registered person, and that, if a contravention was found, the Department would take appropriate action under the law. HK01 stated that the Fire Services Department received the report at 3:26 p.m. on 8 December 2026; the earlier reports recorded that the Police received the security guard’s report at 15:28 HKT. HK01 again stated that the Labour Department said it was aware of the accident and had commenced an investigation. No Labour Department press release or Work Safety Alert concerning the incident was found on this scan. The status remains reported.
+### 2026-12-07, 10:37 HKT
+
+- **Type:** incident
+- **Title:** Fall from a ladder on Route Twisk, Tsuen Wan / 荃灣荃錦公路有人從梯墮下受傷昏迷送院
+- **Official source:** No Labour Department press release or Work Safety Alert was found at the time of this scan. Named, dated news reports: Oriental Daily, 7 December 2026, 11:10 HKT: https://hk.on.cc/hk/bkn/cnt/news/20261207/bkn-20261207111039772-1207_00822_001.html HK01, published 7 December 2026 at 12:08 HKT, updated 12:40 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60418914/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E4%B8%83%E6%97%AC%E7%BF%81%E7%96%91%E6%94%80%E6%A2%AF%E6%9C%9F%E9%96%93%E9%AB%98%E8%99%95%E5%A2%AE%E4%B8%8B-%E9%A0%AD%E5%82%B7%E6%98%8F%E8%BF%B7%E9%80%81%E9%99%A2%E6%90%B6%E6%95%91 Sing Tao Daily (Headline), 7 December 2026, 12:45 HKT: https://www.stheadline.com/breaking-news/3645142/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E7%94%B7%E5%AD%90%E7%88%AC%E6%A2%AF%E5%A2%AE%E4%B8%8B%E9%A0%AD%E9%87%8D%E5%89%B5-%E6%98%8F%E8%BF%B7%E9%80%81%E9%99%A2
+- **Summary:** On the morning of 7 December 2026, a man fell from a ladder on Route Twisk (荃錦公路), Tsuen Wan, was reported to be unconscious, and was sent to hospital. Named, dated reports by Oriental Daily (11:10 HKT), HK01 (published 12:08 HKT, updated 12:40 HKT) and Sing Tao Daily (Headline) (12:45 HKT) stated that the incident occurred at 10:37 HKT and that the person was suspected to have fallen while climbing a 5-metre ladder, was unconscious, and was sent for emergency treatment. Those reports are not in agreement on the precise place, the person's identity, the hospital, or how the Police classified the case. Oriental Daily described a male worker falling from a 5-metre ladder at a worksite on Route Twisk and called the case an industrial accident (工業意外); it did not name a more precise location, an age, or a hospital. Sing Tao Daily (Headline) located the incident near Yee Hop Yuen (義合園), described a man about 70 years old who fell while climbing a 5-metre ladder, with a serious bleeding head injury, unconscious; stated that he was sent to Yan Chai Hospital (仁濟醫院); and stated that the Police classified the case as an industrial accident (列工業意外跟進調查). HK01 located the incident near Sin Ha Tong (仙霞洞) on Route Twisk, described a man about 70 years old (年約七旬老翁) who was suspected to have fallen while climbing a 5-metre ladder, with a bleeding head injury, unconscious; stated that he was first sent to Yan Chai Hospital and later transferred to Princess Margaret Hospital (瑪嘉烈醫院) (the published HK01 text read 「瑪嘉烈醫理」); and stated that the Police classified the case as “a person injured” (「有人受傷」). Those identifications of the place and the Police classification are not in agreement. HK01, attributing the account to unnamed sources (消息指), further reported that the injured person was about 70 years old, was a proprietor (東主), had been invited by a friend to the location that day to inspect the site and provide a quotation for works (視察環境及進行工程報價), and had slipped and fallen from the ladder. That account was not stated in the Oriental Daily or Sing Tao Daily (Headline) reports reviewed. HK01 also stated that the Labour Department said it was aware of the accident and had commenced an investigation. At the time of this scan (2026-12-07 17:04 HKT), no Labour Department press release or Work Safety Alert concerning the incident had been found on the official pages checked, and no report of the incident was listed on the Radio Television Hong Kong latest-news page.
+- **Legal reference:** None stated in the news reports reviewed.
+- **Status:** reported
+- **Update (2026-12-08 09:05 HKT):** After the previous routine scan at 2026-12-07 17:04 HKT, the Oriental Daily and HK01 reports on this incident were revised. Oriental Daily (published 7 December 2026 at 11:10 HKT; dateModified 7 December 2026 at 17:28 HKT): https://hk.on.cc/hk/bkn/cnt/news/20261207/bkn-20261207111039772-1207_00822_001.html now states that, at 10:37 HKT, a man surnamed 楊, aged 76, who had gone to the location in connection with works he was to undertake (因承接工程而到場視察環境), climbed a 3-metre wooden ladder (3米高木梯) near a service reservoir at Tso Kung Tam (曹公潭) on Route Twisk, was suspected to have slipped and fallen, sustained a head injury and lost consciousness, was taken to Yan Chai Hospital (仁濟醫院) and later transferred to Princess Margaret Hospital (瑪嘉烈醫院), and that the case was classified as 「有人意外受傷」. HK01 (published 7 December 2026 at 12:08 HKT; dateModified 7 December 2026 at 17:17 HKT): https://www.hk01.com/%E7%AA%81%E7%99%BC/60418914/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E4%B8%83%E6%97%AC%E7%BF%81%E6%87%89%E5%8F%8B%E9%82%80%E8%A6%96%E5%AF%9F%E7%92%B0%E5%A2%83%E5%B7%A5%E7%A8%8B%E5%A0%B1%E5%83%B9-%E6%9C%9F%E9%96%93%E7%96%91%E5%A4%B1%E8%B6%B3%E5%A2%AE%E6%A2%AF%E9%87%8D%E5%89%B5%E6%98%8F%E8%BF%B7 now states that, near a village house near Sin Ha Tong (仙霞洞) on Route Twisk, a man aged about 70 was suspected to have fallen while climbing a 3-metre ladder (3米高的梯); that unnamed sources said the injured person was about 76, surnamed 楊, a proprietor (東主), invited by a friend to inspect the site to quote for leak-proofing works (防漏工程報價), and was wearing a safety helmet; and that the Labour Department said it was aware of the accident and had commenced an investigation. The HK01 statement of the Police classification remains 「有人受傷」. A Sing Tao Daily (Headline) text reviewed on this scan, with publication and update time shown as 12:45 HKT on 7 December 2026: https://www.stheadline.com/breaking-news/3645142/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E7%94%B7%E5%AD%90%E7%88%AC%E6%A2%AF%E5%A2%AE%E4%B8%8B%E9%A0%AD%E9%87%8D%E5%89%B5-%E6%98%8F%E8%BF%B7%E9%80%81%E9%99%A2 stated that, at about 10:30 HKT, at a village house at Yee Hop Yuen (義合園), 11 miles on Route Twisk (荃錦公路十一咪義合園), a 76-year-old man surnamed 楊 fell while climbing a wooden ladder, and later regained breathing and pulse (其後恢復呼吸脈搏); unnamed sources said he was self-employed (自僱人士), had gone to inspect the site in preparation for taking on roof leak-proofing works, was wearing a helmet, and suddenly lost his footing at about 3 metres above the ground (離地約3米高處). These texts describe a 3-metre wooden ladder, or a fall from about 3 metres above the ground, whereas this record, as entered at the 2026-12-07 17:04 HKT scan, stated that the reports then reviewed described a 5-metre ladder. No Labour Department press release or Work Safety Alert concerning the incident was found on this scan. The status remains reported.
+
+- **Update (2026-12-11 09:08 HKT):** After the previous routine scan at 2026-12-10 17:05 HKT, named, dated news reports stated that the man injured in this incident later died. HK01, by 凌逸德, published 11 December 2026 at 00:01 HKT and updated at 00:20 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60420604/%E8%8D%83%E9%8C%A6%E5%85%AC%E8%B7%AF%E4%B8%83%E6%97%AC%E7%BF%81%E6%87%89%E9%82%80%E8%A6%96%E5%AF%9F%E7%88%AC%E6%A2%AF-3%E7%B1%B3%E9%AB%98%E5%A4%B1%E8%B6%B3%E5%A2%AE%E4%B8%8B%E9%87%8D%E5%89%B5-%E7%95%99%E9%86%AB%E9%80%BE%E5%85%A9%E6%97%A5%E4%BA%A1 . The report, titled 荃錦公路七旬翁應邀視察爬梯　3米高失足墮下重創　留醫逾兩日亡, stated that an industrial accident occurred on Route Twisk on Monday 7 December; that, at 10:37 HKT, a 76-year-old male proprietor surnamed 楊, invited by a friend, went to a village house near Sin Ha Tong (仙霞洞) to inspect the site in order to quote for leak-proofing works; that, wearing a safety helmet, he was suspected to have climbed a ladder and slipped and fallen from a height of 3 metres and was injured; that he sustained a bleeding head injury and lost consciousness, was taken by ambulance to Yan Chai Hospital (仁濟醫院) and later transferred to Princess Margaret Hospital (瑪嘉烈醫院); and that he died while in hospital at 11 p.m. on 9 December. Oriental Daily (on.cc), published 11 December 2026 at 00:03 HKT and modified at 00:40 HKT, with no byline stated: https://hk.on.cc/hk/bkn/cnt/news/20261211/bkn-20261211000352549-1211_00822_001.html . The report, titled 荃錦公路七旬翁3米高木梯墮下　留醫逾兩日不治, stated that, at 10:37 HKT on Monday 7 December, a man surnamed 楊, aged 76, who had gone to the location in connection with works he was to undertake (因承接工程而到場視察環境), climbed a wooden ladder about 3 metres high near a service reservoir at Tso Kung Tam (曹公潭) on Route Twisk, was suspected to have slipped and fallen, sustained a bleeding head injury and lost consciousness, was sent to Yan Chai Hospital and later transferred to Princess Margaret Hospital, and died at 11 p.m. on Wednesday 9 December. No Labour Department press release or Work Safety Alert concerning the death was found on this scan. The status remains reported.
 ### 2026-12-04, about 14:00 HKT
 
 - **Type:** incident
@@ -23,7 +70,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 4 December 2026, at a Civil Engineering and Development Department (土木工程拓展署) road improvement works site on South Lantau Road (嶼南路) near Pui O Public Car Park (貝澳公眾停車場), trench excavation damaged a cable, causing a short circuit and explosions. In a reply quoted by named, dated reports by HK01 (published 22:20 HKT, updated 22:21 HKT on 5 December 2026), Bastille Post (23:05 HKT, updated 23:26 HKT) and Sing Tao Daily (23:16 HKT), CEDD stated that the incident occurred at about 2 p.m. on 4 December; that during trench excavation (壕坑挖掘) a cable was damaged, causing a short circuit and a minor explosion (短路及輕微爆炸); that the contractor immediately suspended the works, inspected the site and notified CLP Power; that CLP personnel completed the cable repair on the evening of 4 December; that no one was injured and electricity supply in the area was not affected; and that the Department had suspended the relevant work process, required the contractor to submit a report, and required a comprehensive review of construction procedures to ensure construction safety and to provide definite protection for public utilities on the site during construction. Those reports did not name the contractor. The same HK01 and Bastille Post reports, and Sing Tao Daily, described circulating closed-circuit television footage of the incident. HK01 and Bastille Post stated that the time shown on the footage was 13:53 HKT on 4 December; that a small excavator was working in a roadside trench, with a worker in a reflective vest and safety helmet assisting; that CEDD signage and an uneven-road-surface warning were visible at the site perimeter; that a large piece of mud or rock was suspected to have fallen to the bottom of the trench, followed by a first explosion with a fireball and thick smoke, after which the assisting worker fled while the operator remained in the cab; and that a second explosion occurred about ten or more seconds later, after which the operator left the cab and walked to safety. Sing Tao Daily likewise described the footage as showing mud falling from the excavator bucket into the trench, followed by flashes of fire and white smoke and a second flash, with workers scattering and the operator later leaving the cab. CEDD’s quoted account gave the time as about 2 p.m. and described a minor explosion; the news accounts of the footage gave 13:53 HKT (HK01 and Bastille Post) and described two explosions or flashes. Those time and description details are close but not identical. The 13:53 HKT figure is from the news accounts of the footage and is not stated as an official CEDD time. At the time of this scan (2026-12-06 11:07 HKT), no Labour Department press release or Work Safety Alert concerning the incident had been found, and no CEDD press release was listed on the official pages checked.
 - **Legal reference:** None stated in the news reports reviewed.
 - **Status:** reported
-
 ### 2026-12-01, 10:51 HKT
 
 - **Type:** incident
@@ -32,7 +78,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the morning of 1 December 2026, a male worker was injured in the thigh in an industrial accident at Wah Fu Estate (華富邨), Aberdeen, involving a suspended working platform (吊船), and was sent to Queen Mary Hospital. Named, dated reports by Oriental Daily (11:14 HKT), HK01 (published 11:27 HKT, updated 12:53 HKT), am730 (11:50 HKT) and Wen Wei Po (16:02 HKT) stated that the accident occurred at 10:51 HKT at a redevelopment works site; HK01, am730 and Oriental Daily located the site on Wah King Street (華景街). A named, dated Radio Television Hong Kong report at 14:37 HKT described the time as about 11 a.m. and the place as the ground floor of Wah Chui House (華翠樓). Those reports are not in agreement on the exact location. Oriental Daily, HK01, am730 and Wen Wei Po stated that the worker was injured in the left thigh by an iron pipe or rod (鐵通 / 鐵枝) of a suspended working platform while working on the ground, was trapped, was freed after about half an hour, and was conscious when sent to hospital. Radio Television Hong Kong, and a Bastille Post report at 15:00 HKT, stated that the iron rod was suspected to have fallen from a suspended working platform above. Oriental Daily stated that the platform suddenly lost balance and tipped while it was being removed. Wen Wei Po, citing information it did not attribute to a named official source, reported a similar tipping account during dismantling of the platform's steel cables after it had been lowered from the 2nd floor to the ground, and stated that the left leg was pierced and fractured and that the worker's condition was later stable. Wen Wei Po and Oriental Daily identified the worker as a 32-year-old man surnamed 劉; HK01 described him as in his 30s; am730 described him as about 50 years old. Those identifications are not in agreement. Radio Television Hong Kong stated that Police and Labour Department personnel attended the scene. Oriental Daily stated that the case was classified as “industrial accident with a person injured” (「工業意外有人受傷」); Wen Wei Po stated that the Police's preliminary view was that the case had no criminal element and was classified as an “industrial accident” (「工業意外」). At the time of this scan, no Labour Department press release or Work Safety Alert concerning the accident had been found.
 - **Legal reference:** None stated in the news reports reviewed.
 - **Status:** reported
-
 ### 2026-11-29, 17:36 HKT
 
 - **Type:** incident
@@ -41,7 +86,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 29 November 2026, a fire broke out at a tin-sheeted warehouse (鐵皮貨倉) at the junction of Tsing Nam Street (青南街) and Tsing Yi Road (青衣路), Tsing Yi South. Official Fire Services Department press releases stated that the fire broke out at 5.36 pm and was upgraded to No. 3 alarm at 5.53 pm; that it was surrounded at 7.09 pm, put under control at 8.49 pm and largely put out at 9.26 pm; that firemen used 13 jets and mobilised nine breathing apparatus teams; that 10 persons were self-evacuated to places of safety; and that no casualties were reported. Those official releases did not state a cause, a company name, or any Labour Department action. A named, dated Radio Television Hong Kong report at 21:52 HKT on 29 November 2026 stated the same times and that, to prevent the fire spreading to a nearby oil depot, the Fire Services Department had specially dispatched 19 fire engines to spray water to cool the depot and had activated the depot's water curtain system and water cannons. The same report, quoting the Police, said that multiple reports were received during the fire and that about 10 people had self-evacuated. It did not state a cause. Named, dated news reports by Wen Wei Po (30 November 2026), am730 (updated 29 November 2026 at 22:20 HKT) and Television Broadcasts (29 November 2026 at 23:43 HKT) reported, citing unnamed sources or preliminary accounts, that a warehouse worker or staff member had been welding and that sparks ignited nearby cardboard boxes and other debris. Wen Wei Po also reported that the Fire Services Department said the cause of the fire still needed further investigation. Those welding accounts were not stated in the official press releases. At the time of this scan, no Labour Department press release or Work Safety Alert concerning the fire had been found.
 - **Legal reference:** None stated in the official press releases.
 - **Status:** official
-
 ### 2026-11-28, afternoon (HKT)
 
 - **Type:** incident
@@ -51,7 +95,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Legal reference:** The Secretary referred to the territory-wide construction site smoking ban that took effect on 17 July 2026. A reporter at the media session referred to the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section number was stated in the official press release.
 - **Status:** official
 - **Update (2026-11-30 19:59 HKT):** Official Labour Department press releases issued on 30 November 2026 (Chinese, issued at 19:59 HKT: https://www.info.gov.hk/gia/general/202611/30/P2026113000649.htm English, issued at 21:24 HKT: https://www.info.gov.hk/gia/general/202611/30/P2026113000687.htm) stated that the Department is highly concerned about the fire incident that happened on 28 November 2026 at a maintenance site in an industrial building in Tuen Mun; that after the fire the Department immediately commenced an on-site investigation to identify the cause of the incident and issued suspension notices to the contractors concerned, suspending all work at the scaffold on the external walls at the site until the Department is satisfied that adequate safety measures to abate the relevant risks have been taken; that the Department intends to initiate prosecutions against the contractors concerned for failing to take all reasonable steps to ensure that no one smoked on the site; and that on 30 November 2026 the Department launched a special enforcement operation targeting work sites with high fire risks, including inspections of fire prevention measures, smoking ban management measures and fire emergency arrangements at building maintenance sites where large-scale scaffolding has been erected, which will last for a certain period of time. The releases reiterated that the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》) and other related anti-smoking legislation prohibit any persons from smoking on construction sites, with offenders liable to a fixed penalty of $3,000, and that principal contractors and subcontractors of construction sites shall take all reasonable measures to implement a site smoking ban, with those in breach liable to a maximum fine of $400,000. The official releases did not name the building or the contractors, and did not state a casualty figure or a confirmed cause.
-
 ### 2026-11-11 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -60,7 +103,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** Urban Property Management Limited (富城物業管理有限公司) was fined $30,000 at the Eastern Magistrates' Courts on 11 November 2026. The Labour Department launched the prosecution. The case involved a fatal accident on 3 July 2024 at a residential building in Wan Chai. A worker, while inspecting the lighting facilities inside the toilet of a residential unit, was suspected to have fallen from a metal ladder, sustained serious head injuries, and died two days later.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section number was stated in the press release.
 - **Status:** official
-
 ### 2026-11-10 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -69,7 +111,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** Cin Fung Engineering Limited (展鋒工程有限公司), a contractor (一名承建商; not named in the press release), and Kwan Wai Machinery Engineering Limited (鈞威機械工程有限公司) were fined $155,000, $155,000 and $130,000 respectively at the Fanling Magistrates' Courts on 10 November 2026. The Labour Department launched the prosecutions. The case involved a fatal accident on 5 November 2025 at a village house under demolition in Yuen Long. While a female worker was conducting manual clearing work outside the brick perimeter wall of the village house, the wall suddenly collapsed and pressed against her. She was certified dead in hospital the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》). No chapter or section number was stated in the press release.
 - **Status:** official
-
 ### 2026-11-05, morning (HKT)
 
 - **Type:** incident
@@ -79,7 +120,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
 - **Update (2026-11-19 17:48 HKT):** Rechecked the official Labour Department Work Safety Alert (Text Version) 2026 indexes in English and Chinese: https://www.labour.gov.hk/eng/news/work_safety_alert_2026.htm and https://www.labour.gov.hk/tc/news/work_safety_alert_2026.htm. The latest listed alert remains September 2026, “Fall from a Truss-out Bamboo Scaffold” / 「從懸空式竹棚架墮下」. No October or November 2026 Work Safety Alert (職安警示) is listed. No Safety Hints page for this Sha Tin accident is listed on Part G : Safety Hints / Messages (庚部：安全提示 / 訊息). The URL pattern used for other 2026 Safety Hints pages, https://www.labour.gov.hk/eng/public/safety_hints_20261105.htm, returned not found.
-
 ### 2026-11-05 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -88,7 +128,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** Fine Point Transportation Co., Limited (友邦物流運輸有限公司) was fined $140,000 at the West Kowloon Magistrates' Courts on 5 November 2026. The Labour Department launched the prosecution. The case involved a fatal accident on 14 November 2025 at a carpark in Kwai Chung. While a worker was handling a pile of upright gypsum boards at an open-air car park, the boards toppled suddenly and pressed against him. He was rushed to hospital in an unconscious state and died the same day.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section number was stated in the press release.
 - **Status:** official
-
 ### 2026-10-29 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -97,7 +136,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** Paul Y. Construction Company, Limited (保華建築有限公司) was fined $140,000 at the West Kowloon Magistrates' Courts on 29 October 2026. The Labour Department launched the prosecutions. The case involved a fatal accident on 31 January 2023 on a construction site at the Hong Kong Boundary Crossing Facilities Island of the Hong Kong-Zhuhai-Macao Bridge. While a worker was giving signals on a metal platform of a metal formwork to a tower crane operator for lifting work, the platform suddenly collapsed. The worker fell with the collapsed platform to the ground, was seriously injured, and died two days later.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》) and the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-10-08 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -106,7 +144,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** Chun Yuen Engineer (HK) Company Limited (浚源工程有限公司) was fined $60,000 at the Tuen Mun Magistrates' Courts on 8 October 2026. The Labour Department launched the prosecution. The case involved a fatal accident on 1 August 2025 at a residential building in Tuen Mun. A worker, while draining dyed water alone on the roof for a seepage test of waterproofing works, got his left arm trapped in a drainage opening and drowned after his face had been submerged in the water. He was taken to hospital unconscious and died 13 days later.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section number was stated in the press release.
 - **Status:** official
-
 ### 2026-10-07, afternoon (HKT)
 
 - **Type:** incident
@@ -116,7 +153,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
 - **Update (2026-11-19 17:48 HKT):** Rechecked the official Labour Department Work Safety Alert (Text Version) 2026 indexes in English and Chinese: https://www.labour.gov.hk/eng/news/work_safety_alert_2026.htm and https://www.labour.gov.hk/tc/news/work_safety_alert_2026.htm. The latest listed alert remains September 2026, “Fall from a Truss-out Bamboo Scaffold” / 「從懸空式竹棚架墮下」. No October or November 2026 Work Safety Alert (職安警示) is listed. The Labour Department has published a separate official item, Safety hints about the fatal work accident that happened in Tung Chung on 7 October 2026 / 《二〇二六年十月七日在東涌發生的致命工作意外的安全提示》, English: https://www.labour.gov.hk/eng/public/safety_hints_20261007.htm Chinese: https://www.labour.gov.hk/tc/public/safety_hints_20261007.htm, listed as new on Part G : Safety Hints / Messages (庚部：安全提示 / 訊息). Publication date is not stated on the pages. This is not a Work Safety Alert.
-
 ### 2026-10-05 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -125,7 +161,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The Incorporated Owners of Kingsfield Garden (康輝園業主立案法團) was fined $149,000 at the Eastern Magistrates' Courts on 5 October 2026. The Labour Department launched the prosecution. The case involved a fatal accident on 22 July 2025 at a car park of a residential building in North Point. A worker, while performing tree pruning, fell about 1.2 metres from the top of a parapet wall at the car park to the floor and sustained a head injury. He was sent to hospital in a conscious state and died two weeks later.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section number was stated in the press release.
 - **Status:** official
-
 ### 2026-09-21 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -134,7 +169,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** Union Construction (Group) Limited (聯合建築（集團）有限公司) and On Kit Scaffold Engineering Limited (安傑棚業工程有限公司) were fined $157,000 and $171,000 respectively at the Kowloon City Magistrates' Courts on 21 September 2026. The Labour Department launched the prosecutions. The case involved a fatal accident on 13 October 2024 at a school in Ho Man Tin. A scaffolder, while dismantling a bamboo scaffold at the external walls of the school, was suspected to have fallen from height to the ground and died the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》) and the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-09-17 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -143,7 +177,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** China Power International Development Limited (中國電力國際發展有限公司), Towngas - China Power (HK) Integrated Energy Company Limited (港華中國電力（香港）綜合智慧能源有限公司), A. Kourage Limited (去也有限公司) and Skynet Engineering Company Limited (天揚工程有限公司) were fined $908,000, $908,000, $904,250 and $417,000 respectively at the Shatin Magistrates' Courts on 17 September 2026. The Labour Department launched the prosecutions. The case involved a fatal accident on 10 September 2023 at Hong Kong Science Park in Sha Tin. A worker received an electric shock while carrying out electrical work and died the same day.
 - **Legal reference:** Factories and Industrial Undertakings Regulations (《工廠及工業經營規例》), the Factories and Industrial Undertakings (Electricity) Regulations (《工廠及工業經營（電力）規例》) and the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### September 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -152,7 +185,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as September 2026 and the place as the external wall of a residential building. While erecting a truss-out bamboo scaffold on the external wall of the 7/F of a residential building, a scaffolder fell to the 1/F flat roof, was admitted to hospital, and died the same day. The source gives no calendar day, district, or further identifying particulars.
 - **Legal reference:** None stated on the alert beyond reference materials including the Code of Practice for Bamboo Scaffolding Safety (《竹棚架工作安全守則》).
 - **Status:** official
-
 ### 2026-09-11, morning (HKT)
 
 - **Type:** incident
@@ -161,7 +193,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the morning of 11 September 2026, at the external wall of a building in Sham Shui Po, a male worker fell from height while erecting a truss-out scaffold on the external wall. He was certified dead later in hospital. The Labour Department stated that it had commenced an on-site investigation and had issued suspension notices to the contractors concerned, suspending the erection, alteration, dismantling and use of scaffolds on the external wall of the building until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-09-09 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -170,7 +201,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** A Labour Department spokesman said on 9 September 2026 that, regarding the fire on 26 November 2025 on the construction site for building repair works of Wang Fuk Court (宏福苑) in Tai Po, which caused the death of five personnel of construction contractors, the Department, in consultation with the Department of Justice, had initiated at that stage a total of 25 prosecutions against the relevant duty holders (including a contractor, a project consultant and an individual), by way of indictment under the Factories and Industrial Undertakings Ordinance, for contraventions of the general duty provisions under the Ordinance. The press release did not name the defendants or report a verdict.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (Cap. 59) (《工廠及工業經營條例》（第59章）), general duty provisions (「一般責任」條文), prosecutions by way of indictment (循公訴程序). No section number was stated.
 - **Status:** official
-
 ### 2026-09-04 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -179,7 +209,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** In Construction Limited (現恆建築有限公司) was fined $640,000 at the Shatin Magistrates' Courts on 4 September 2026. The Labour Department launched the prosecutions. The case involved a fatal accident on 30 September 2025 at a foundation construction site in Tai Po. While a crawler-mounted crane was slewing on a steel platform, a female worker who stayed near the crane was suddenly trapped between the rear end of the crane and the metal railing of the steel platform. She was certified dead in hospital later that day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》), the Factories and Industrial Undertakings (Lifting Appliances and Lifting Gear) Regulations (《工廠及工業經營（起重機械及起重裝置）規例》) and the Factories and Industrial Undertakings (Safety Management) Regulation (《工廠及工業經營（安全管理）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-09-03 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -188,7 +217,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** Pilot Building Services Limited (柏力樓宇服務有限公司) and Wang Fung International Engineering Limited (宏豐國際工程有限公司) were each fined $152,000 at the Kwun Tong Magistrates' Courts on 3 September 2026. The Labour Department launched the prosecutions. The case involved a fatal accident on 13 September 2025 at a residential building in Tseung Kwan O. A worker, while supervising the erection of a bamboo scaffold, was suspected to have been struck by falling concrete and was found lying unconscious with head injuries in the lightwell. He was sent to hospital for treatment and died on 27 November 2025.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》) and the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### August 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -197,7 +225,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as August 2026 and the place as an alteration site (一個翻新工程地盤). While conducting a safety inspection on the rooftop of a building undergoing alteration works, a manager fell about 30 metres from an unprotected floor edge to the 4/F flat roof. He was rushed to hospital in an unconscious state and died later that day. The source gives no calendar day, district, or further identifying particulars. The 90-day scan cutoff is 21 August 2026; because the alert states only the month, it is recorded as a currently posted official alert whose exact issue date is not stated.
 - **Legal reference:** None stated on the first pages of the alert that were read.
 - **Status:** official
-
 ### 2026-08-27 (announced); enhancement effective 2026-08-28 (HKT; time of day not stated)
 
 - **Type:** guidance
@@ -206,7 +233,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 27 August 2026 the Labour Department announced that, with effect from 28 August 2026, the Heat Stress at Work Warning (「工作暑熱警告」) system would be further enhanced. The release stated two new triggering conditions: when the Hong Kong Observatory’s “Extremely Hot Weather” Special Alert is in effect, the monitoring threshold for triggering a higher warning level would be lowered; and when measured temperatures generally over Hong Kong reach 35 degrees Celsius or above, the monitoring threshold would be lowered and the warning level would be raised automatically by one level (Amber to Red, or Red to Black). The release also stated that from April 2026 the Department had added heat-index readings from nine locations besides King’s Park as issuing criteria, and referred to the Guidance Notes on Prevention of Heat Stroke at Work (《預防工作時中暑指引》). The release did not announce a new ordinance or regulation.
 - **Legal reference:** The press release referred to the Guidance Notes on Prevention of Heat Stroke at Work (《預防工作時中暑指引》). No ordinance chapter or section was cited as being amended.
 - **Status:** official
-
 ### 2026-08-03, afternoon (HKT)
 
 - **Type:** incident
@@ -215,7 +241,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 3 August 2026, at a construction site in Kowloon City, a male employee fell from an edge of a roof of a building under alteration during his work. He was certified dead later in hospital. The Labour Department stated that it had commenced an on-site investigation and had issued suspension notices to the contractors concerned, suspending the use of the roof of the building under alteration until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-07-31, 09:00 HKT (issued time stated on the press release)
 
 - **Type:** code of practice
@@ -224,7 +249,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 31 July 2026 the Labour Department published in the Gazette addenda to the Code of Practice for Bamboo Scaffolding Safety (《竹棚架工作安全守則》) and the Code of Practice for Metal Scaffolding Safety (《金屬棚架工作安全守則》), to take immediate effect. The official Codes of Practice pages name the instruments as Addendum No. 1/2026 (第 1/2026 號增編), effective on 31 July 2026. The press release stated that the major revisions were: material requirements for scaffolding toe-boards so that their strength is sufficient to prevent workers and objects from falling and that the materials used do not increase the fire risk; a requirement that protective screens (including protective nets, tarpaulins, plastic sheeting and canvas) fulfil the requirements in the Buildings Department’s Practice Note for Registered Contractors 85 (《註冊承建商作業備考85》) on fire-retardant performance; and a requirement that the design and installation of catch-fans fulfil the Buildings Department’s Guidelines on the Design and Construction of Bamboo Scaffolds (《竹棚架設計及搭建指引》).
 - **Legal reference:** The press release stated that the codes provide practical guidance on complying with occupational safety and health legislation regarding scaffolding work, and that in criminal proceedings a failure to observe any provision of the codes may be taken by the court as a relevant factor in determining whether a person has breached the relevant safety and health legislation. No ordinance chapter or section was cited as being amended.
 - **Status:** official
-
 ### 2026-07-27, morning (HKT)
 
 - **Type:** incident
@@ -233,7 +257,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the morning of 27 July 2026, at an aircraft hangar in Chek Lap Kok, a male worker fell from the working platform of a fuselage dock while repairing an aircraft hull in the hangar. He was certified dead later in hospital. The Labour Department stated that it had commenced an on-site investigation and had issued a suspension notice to the employer concerned, suspending the use of the fuselage dock concerned for aircraft maintenance work at the hangar until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### July 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -242,7 +265,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as July 2026 and the place as an aircraft maintenance workshop (一個飛機維修工場). While working on the working platform of an aircraft docking system in an aircraft hangar, a mechanic fell about 5 metres to the ground through a void on the platform, sustained a serious head injury, was rushed to hospital unconscious, and died later that day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### July 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -251,7 +273,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as July 2026 and the place as a vehicle repair workshop (一個車輛維修工場). While inspecting a minibus from underneath, a mechanic was crushed after the rear air bellow in a suspension system suddenly ruptured, causing the chassis to fall onto him. He was rushed to hospital and died the following day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2026-07-17 (HKT; time of day not stated on the commencement announcement)
 
 - **Type:** ordinance/regulation
@@ -262,7 +283,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Status:** official
 - **Update (2026-11-29 12:23 HKT):** In an official press release issued at 12:23 HKT on 29 November 2026 (Chinese only: https://www.info.gov.hk/gia/general/202611/29/P2026112900298.htm), the Secretary for Labour and Welfare said the construction site smoking ban had been in force for four months, that the Labour Department had inspected more than 7,000 construction sites in that period and had taken enforcement action against individuals and against contractors considered not to have taken reasonable smoking-control measures, and that from 30 November 2026 the Department would carry out a special inspection operation targeting repair works with large scaffolding throughout Hong Kong. The same remarks were made in connection with a scaffolding fire in Tuen Mun on 28 November 2026, which is entered as a separate incident record.
 - **Update (2026-11-30 19:59 HKT):** Official Labour Department press releases issued on 30 November 2026 (Chinese, issued at 19:59 HKT: https://www.info.gov.hk/gia/general/202611/30/P2026113000649.htm English, issued at 21:24 HKT: https://www.info.gov.hk/gia/general/202611/30/P2026113000687.htm) stated that the Department launched on that day a special enforcement operation targeting work sites with high fire risks, including inspections of fire prevention measures, smoking ban management measures and fire emergency arrangements at building maintenance sites where large-scale scaffolding has been erected, and that the operation will last for a certain period of time. The releases reiterated that the Construction Sites (Safety) Regulations (《建築地盤（安全）規例》) and other related anti-smoking legislation prohibit any persons from smoking on construction sites, with offenders liable to a fixed penalty of $3,000, and that principal contractors and subcontractors of construction sites shall take all reasonable measures to implement a site smoking ban, with those in breach liable to a maximum fine of $400,000. Site-specific follow-up on the 28 November 2026 Tuen Mun scaffolding fire is recorded as a dated update on that incident record.
-
 ### 2026-06-29, morning (HKT)
 
 - **Type:** incident
@@ -271,7 +291,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the morning of 29 June 2026, on a construction site in Ho Man Tin, an excavator toppled while lifting a bundle of metal pipes, causing a male worker working nearby to be struck by the falling pipes. He was certified dead later in hospital. The Labour Department stated that it had issued suspension notices to the contractors concerned, suspending the use of the excavator and lifting operations at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-06-26, morning (HKT)
 
 - **Type:** incident
@@ -280,7 +299,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the morning of 26 June 2026, on a construction site in Kowloon Bay, a male worker was run over by a reversing compactor and died. The Labour Department stated that it had issued suspension notices to the contractors concerned, suspending the operation of all loadshifting machines at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### June 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -289,7 +307,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as June 2026 and the place as a foundation site (一個地基地盤). While lifting a bundle of metal pipes, an excavator suddenly overturned, striking a nearby assisting worker with its bucket. The worker was rushed to hospital unconscious and died later that day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### June 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -298,7 +315,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as June 2026 and the place as a sports ground under resurfacing (一個重鋪中的運動場). While supervising asphalt rolling and compaction works on a sports ground, a project manager was struck and run over by a reversing compactor and sustained fatal injuries. The Chinese alert states that he was certified dead at the scene (當場證實死亡). The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### June 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -307,7 +323,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as June 2026 and the place as a metal waste recycling plant (一個金屬廢料回收場). While an excavator was undergoing testing, a nearby worker was suspected to have been struck by a moving part of the excavator. He was rushed to hospital in a semi-conscious state and died later that day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### June 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -316,7 +331,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as June 2026 and the place as a building site (一個建築地盤). While conducting sealant application work on the external wall of a building under construction, a worker fell from a maintenance platform at a height of 30 metres to the ground, was rushed to hospital unconscious, and died later that day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2026-06-17, afternoon (HKT)
 
 - **Type:** incident
@@ -325,7 +339,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The Labour Department stated that it was investigating a fatal work accident that happened in Tuen Mun on the afternoon of 17 June 2026, in which a man died. The Department said it had deployed staff to the scene and was investigating the cause. No further official particulars were given in this press release, and no later “highly concerned” release about this accident was found on the 2026 Labour Department press-release index.
 - **Legal reference:** None stated in the press release.
 - **Status:** official
-
 ### 2026-06-12, morning (HKT)
 
 - **Type:** incident
@@ -334,7 +347,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The Labour Department stated that it was investigating a fatal work accident that happened in Wong Chuk Hang on the morning of 12 June 2026, in which a man died. The Department said it had deployed staff to the scene and was investigating the cause. No further official particulars were given in this press release, and no later “highly concerned” release about this accident was found on the 2026 Labour Department press-release index.
 - **Legal reference:** None stated in the press release.
 - **Status:** official
-
 ### 2026-06-10, morning (HKT)
 
 - **Type:** incident
@@ -343,7 +355,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The Labour Department stated that it was investigating a fatal work accident that happened in Mong Kok on the morning of 10 June 2026, in which a man died. The Department said it had deployed staff to the scene and was investigating the cause. No further official particulars were given in this press release, and no later “highly concerned” release about this accident was found on the 2026 Labour Department press-release index.
 - **Legal reference:** None stated in the press release.
 - **Status:** official
-
 ### 2026-06-08, afternoon (HKT)
 
 - **Type:** incident
@@ -352,7 +363,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 8 June 2026, at a construction site in Tuen Mun, a male worker fell from height while applying sealant on the external wall of a building under construction. He was certified dead later in hospital. The Labour Department stated that it had issued suspension notices to the contractors concerned, suspending all work on external walls at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-05-27, morning (HKT; press releases issued 28 May 2026)
 
 - **Type:** incident
@@ -361,7 +371,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the morning of 27 May 2026, at a construction site in Sham Shui Po, a male worker was struck by a hoist block and trolley that fell from an I-beam during work. He was certified dead later in hospital. The Labour Department stated that it had issued a suspension notice to the contractor concerned, suspending the use of the hoisting appliance concerned until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-05-22 (HKT; Gazette date as stated on later official pages; no same-day Government press release was found)
 
 - **Type:** ordinance/regulation
@@ -370,7 +379,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 19 May 2026 the Labour Department announced that two pieces of subsidiary legislation would be published in the Gazette on 22 May 2026: the Smoking (Public Health) Ordinance (Amendment of Schedule 2) Order 2026 (《2026年吸煙（公眾衞生）條例（修訂附表2）令》) and the Fixed Penalty (Smoking Offences) (Specification of Authorities and Public Officers) (Amendment) Notice 2026 (《2026年定額罰款（吸煙罪行）（指明主管當局及公職人員）（修訂）公告》). The 17 July 2026 official commencement pages later confirmed that those two instruments were published in the Gazette on 22 May 2026 and took effect on 17 July 2026, together with the Construction Sites (Safety) (Amendment) Regulation 2026 (《2026年建築地盤（安全）（修訂）規例》). The official announcement of 19 May also described the intended no-smoking designation of construction sites, a $3,000 fixed penalty, and a maximum fine of $400,000 for contractors and subcontractors. The Gazette texts themselves could not be read during this backfill.
 - **Legal reference:** Smoking (Public Health) Ordinance (Cap. 371) (《吸煙（公眾衞生）條例》（第371章）); Fixed Penalty (Smoking Offences) Ordinance (Cap. 600) (《定額罰款（吸煙罪行）條例》（第600章）). No Gazette legal-notice number (L.N.) was stated on the official pages that were read.
 - **Status:** official
-
 ### 2026-05-19, afternoon (HKT)
 
 - **Type:** incident
@@ -379,7 +387,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The Labour Department stated that it was investigating a fatal work accident that happened in Kowloon City on the afternoon of 19 May 2026, in which a man died. The Department said it had deployed staff to the scene and was investigating the cause. No further official particulars were given in this press release, and no later “highly concerned” release about this accident was found on the 2026 Labour Department press-release index.
 - **Legal reference:** None stated in the press release.
 - **Status:** official
-
 ### 2026-05-18 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -388,7 +395,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 18 May 2026 at Kwun Tong Magistrates’ Courts, Dragages Hong Kong Limited (香港寶嘉建築有限公司) was fined $154,800 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance, the Factories and Industrial Undertakings (Lifting Appliances and Lifting Gear) Regulations, the Construction Sites (Safety) Regulations, and the Factories and Industrial Undertakings (Safety Management) Regulation. The case concerned a fatal accident on 10 November 2023 at a construction site in Tung Chung, Lantau, in which a metal fin fell during a lifting operation for facade installation and struck an employee walking underneath the lifting area. The employee was seriously injured and passed away on the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Factories and Industrial Undertakings (Lifting Appliances and Lifting Gear) Regulations (《工廠及工業經營（起重機械及起重裝置）規例》); Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings (Safety Management) Regulation (《工廠及工業經營（安全管理）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### May 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -397,7 +403,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as May 2026 and the place as a sewerage improvement works site (一個污水收集系統改善工程地盤). While a worker was connecting a hook to a hoisting trolley parked on an I-beam, the trolley rolled along the I-beam, causing the hoisting hook and block assembly to fall and strike the worker, who died later that day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### May 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -406,7 +411,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as May 2026 and the place as an office under reinstallation (一個重新安裝中的辦公室). While installing thermal insulation on a wall near a ventilation duct, a worker fell about 1.8 metres from a metal ladder to the ground, was sent to hospital, and died six days later. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### May 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -415,7 +419,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as May 2026 and the place as a lift shaft of a residential building (一幢住宅樓宇的升降機槽). While working on a working platform inside a lift shaft, a worker was struck by a falling metal cover, was certified dead at the scene, and the body was later sent to hospital. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2026-05-04, afternoon (HKT)
 
 - **Type:** incident
@@ -424,7 +427,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 4 May 2026, at a construction site in Stanley, a male worker was struck by a falling object inside a lift shaft during work. He was certified dead later in hospital. The Labour Department stated that it had issued suspension notices to the contractors concerned, suspending lift works at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-04-23 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -433,7 +435,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 23 April 2026 at Eastern Magistrates’ Courts, Yat Ming Construction & Engineering Limited (一鳴建築機械工程有限公司) was fined $120,000 after being prosecuted by the Labour Department for breaching the Construction Sites (Safety) Regulations. The case concerned a fatal accident on 23 November 2023 at a construction site on the Peak, in which a worker checking the concrete breaker of an excavator was crushed by another excavator moving backward and was trapped between the concrete breaker and the moving excavator. The worker was seriously injured and passed away on the same day.
 - **Legal reference:** Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-04-22, afternoon (HKT; “highly concerned” press release issued 23 April 2026)
 
 - **Type:** incident
@@ -442,7 +443,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 22 April 2026, at a construction site in Kai Tak, a male worker was pressed by a toppled precast concrete block while assisting a fork-lift truck in rearranging supports of precast concrete blocks. He was certified dead later in hospital. The Labour Department stated that it had issued a suspension notice to the contractor concerned, suspending the operation of fork-lift trucks and transportation of precast concrete blocks at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-04-16 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -451,7 +451,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 16 April 2026 at West Kowloon Magistrates’ Courts, Hong Kong Airport Services Limited (香港機場地勤服務有限公司) was fined $90,000 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance and the Factories and Industrial Undertakings Regulations. The case concerned a fatal accident on 6 October 2024 on the apron of Hong Kong International Airport, in which a worker fell about three metres from an unprotected edge at the upper end of a belt-loader conveyor to the ground, sustained serious head and neck injuries, and passed away four days later.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Factories and Industrial Undertakings Regulations (《工廠及工業經營規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-04-14 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -460,7 +459,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 14 April 2026 at Fanling Magistrates’ Courts, Sun Shine Decoration Limited (陽光裝修有限公司) was fined $500,000 and Wai Tat Aluminium & Glass Engineering Company Limited (威達鋁質玻璃工程有限公司) was fined $230,000 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance and the Construction Sites (Safety) Regulations. The case concerned a fatal accident on 16 May 2025 at a residential house in Kwu Tung, in which a worker fell from height into the swimming pool of an adjacent house while mounting insulation boards on a metal canopy, and was certified dead in hospital on the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-04-10 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -469,7 +467,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 10 April 2026 at Shatin Magistrates’ Courts, MS (HK) Engineering Limited (明成（香港）工程有限公司) was fined $210,000 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance, the Construction Sites (Safety) Regulations, and the Factories and Industrial Undertakings (Safety Management) Regulation. The case concerned a fatal accident on 9 November 2024 at a construction site in Sha Tin, in which a worker loading boxes of tiles onto the platform of a material hoist on an upper floor of a building under construction was trapped between the hoist cage and the landing when the platform suddenly descended, and was certified dead on the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings (Safety Management) Regulation (《工廠及工業經營（安全管理）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### April 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -478,7 +475,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as April 2026 and the place as a construction site (一個建築地盤). While assisting a fork-lift truck operator in rearranging supports of precast concrete blocks, a worker was pressed by a toppled precast concrete block, rushed to hospital, and died later that day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2026-03-19, afternoon (HKT; “highly concerned” press release issued 20 March 2026)
 
 - **Type:** incident
@@ -487,7 +483,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 19 March 2026, at a construction site in Kwai Chung, a tower crane toppled during operation. The operator cabin and parts of the crane fell to a nearby slope. The crane operator was certified dead later in hospital. The Labour Department stated that it had issued a suspension notice to the contractor concerned, suspending lifting operations of tower cranes at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-03-06 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -496,7 +491,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 6 March 2026 at Eastern Magistrates’ Courts, Citysearch Technology (HK) Company Limited (城覓科技（香港）有限公司) was fined $180,000 after being prosecuted by the Labour Department for breaching the Occupational Safety and Health Ordinance. The case concerned a fatal accident on 17 March 2025 at a car park in Wan Chai, in which a worker walking in reverse while pushing a loaded trolley down a vehicular ramp lost balance, fell backward, and struck the back of his head on the floor. He was unconscious when sent to hospital and passed away nine days later.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### March 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -505,7 +499,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as March 2026 and the place as a construction site (一個建築地盤). While a tower crane was being used to lift a metal working platform from a lift shaft, the crane suddenly collapsed, the operator cabin and parts of the crane fell to a nearby slope, and the crane operator was certified dead at the scene. The official English PDF filename uses the spelling “Collaspe.” The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### March 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -514,7 +507,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as March 2026 and the place as a commercial building (一幢商業樓宇). While dismantling a metal louver on the external wall of a commercial building, a worker fell from a folding ladder to the ground, was rushed to hospital unconscious, and died the following day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2026-02-24, afternoon (HKT)
 
 - **Type:** incident
@@ -523,7 +515,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 24 February 2026, at an industrial building in Tai Po, a male worker fell from height while erecting a bamboo scaffold on the external wall. He was certified dead later in hospital. The Labour Department stated that it had issued a suspension notice to the contractor concerned, suspending bamboo scaffold work on the external wall of the industrial building until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-02-24 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -532,7 +523,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 24 February 2026 at Fanling Magistrates’ Courts, ES Nature International Trading Company Limited (東方明秀國際貿易有限公司) was fined $440,000 after being prosecuted by the Labour Department for breaching the Occupational Safety and Health Ordinance. The case concerned a fatal accident on 5 April 2025 at a warehouse in Fanling, in which a worker fell from a foldable wooden ladder while demolishing a full-height wooden partition, sustained a head injury, was sent to hospital, and passed away 18 days later.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-02-13 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -541,7 +531,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 13 February 2026 at Eastern Magistrates’ Courts, Hitachi Elevator Engineering Company (Hong Kong) Limited (日立電梯工程（香港）有限公司) was fined $200,000 after being prosecuted by the Labour Department for breaching the Occupational Safety and Health Ordinance. The case concerned a fatal accident on 22 November 2024 at a commercial building in Central, in which a worker fell into an uncovered opening of an escalator truss while replacing an escalator handrail, was trapped by moving mechanical parts inside the escalator, and was certified dead on the same day.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-02-05 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -550,7 +539,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 5 February 2026 at West Kowloon Magistrates’ Courts, Maxfaith Engineering Limited (明暉工程有限公司) was fined $152,000 after being prosecuted by the Labour Department for breaches of the Construction Sites (Safety) Regulations and the Factories and Industrial Undertakings (Electricity) Regulations. The case concerned a fatal accident on 19 August 2023 at a construction site in Chek Lap Kok, Lantau, in which a worker received an electric shock while carrying out electrical installation work inside the false ceiling of a building under construction, lost consciousness, and passed away on the same day.
 - **Legal reference:** Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings (Electricity) Regulations (《工廠及工業經營（電力）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-02-04, 10:30 HKT (issued time stated on the press release)
 
 - **Type:** guidance
@@ -559,7 +547,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 4 February 2026 the Labour Department launched the revised Guidance Notes on Safe Use of Mobile Elevating Work Platforms (《安全使用移動式升降工作平台指引》). The official pages state that the document was revised and renamed from the Guidance Notes on Safe Use of Power-operated Elevating Work Platforms (《安全使用動力操作升降工作台指引》). The press release stated that the revisions included risk control measures such as regular non-destructive tests for critical load-bearing components of MEWPs and the formulation of emergency rescue plans; recommendations on the application of secondary guarding devices; and a recommendation that operators of boom-type and scissor-type MEWPs receive recognised training and obtain relevant certificates. A grace period for the training recommendation and the application of secondary guarding devices was stated to last until 31 December 2026, with those recommendations taking effect on 1 January 2027.
 - **Legal reference:** None stated as an amendment of an ordinance or regulation on the official pages that were read.
 - **Status:** official
-
 ### 2026-02-02 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -568,7 +555,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 2 February 2026 at Kwun Tong Magistrates’ Courts, Unistress Building Construction Limited (聯力建築有限公司) was fined $26,000 and Lei Gwai Fung Engineering Co., Limited (利貴灃工程有限公司) was fined $102,000 after being prosecuted by the Labour Department. The official press release stated that Unistress had contravened the Construction Sites (Safety) Regulations, and Lei Gwai Fung had contravened the Construction Sites (Safety) Regulations and the Factories and Industrial Undertakings Ordinance. The case concerned a fatal accident on 8 December 2023 at a construction site in Yau Tong, in which a worker fell from height to the ground while erecting a temporary metal structure, lost consciousness, and passed away the following day.
 - **Legal reference:** Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### February 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -577,7 +563,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as February 2026 and the place as an industrial building (一幢工業樓宇). While erecting a truss-out bamboo scaffold at the external wall of an industrial building, a worker fell from the 3rd floor to the ground, was rushed to hospital unconscious, and died later that day. The source gives no calendar day or district. This February 2026 alert is a separate official document from the September 2026 alert of the same title already entered in the later 90-day portion of this register.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2026-01-28 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -586,7 +571,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 28 January 2026 at West Kowloon Magistrates’ Courts, China Aircraft Services Limited (中國飛機服務有限公司) was fined $440,000 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance and the Factories and Industrial Undertakings (Safety Management) Regulation. The case concerned a fatal accident on 6 February 2024 at Hong Kong International Airport, in which a worker on a tractor towing an aircraft on a taxiway fell to the ground and was hit by the aircraft being towed, was seriously injured, and passed away on the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Factories and Industrial Undertakings (Safety Management) Regulation (《工廠及工業經營（安全管理）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-01-26 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -595,7 +579,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 26 January 2026 at Kowloon City Magistrates’ Courts, Hai Shun (Fung) Engineering Company Limited (凱順（灃）工程有限公司) was fined $125,000 after being prosecuted by the Labour Department for breaching the Construction Sites (Safety) Regulations. The case concerned a fatal accident on 5 November 2024 at an industrial building in To Kwa Wan, in which a scaffolder dismantling a truss-out bamboo scaffold and its metal bracket on the external wall fell, together with a detached metal bracket and a safety harness attached to the bracket, from the 11th floor to the 1st floor, and was certified dead on the same day.
 - **Legal reference:** Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-01-21 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -604,7 +587,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 21 January 2026 at West Kowloon Magistrates’ Courts, the court delivered a review decision and allowed the prosecution’s application to review an earlier sentence, increasing the fine on Hip Seng Builders Limited (協盛建造有限公司). The company had been prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance, the Construction Sites (Safety) Regulations, and the Factories and Industrial Undertakings (Electricity) Regulations, and had been fined $261,000 on 23 January 2025 at the same court. The fine was increased to $521,000. The case concerned a fatal accident on 19 August 2023 at a construction site in Chek Lap Kok, Lantau, in which a worker received an electric shock while carrying out electrical installation work inside the false ceiling of a building under construction, lost consciousness, and passed away on the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings (Electricity) Regulations (《工廠及工業經營（電力）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2026-01-14, afternoon (HKT; “highly concerned” press release for the Kai Tak accident issued 15 January 2026)
 
 - **Type:** incident
@@ -613,7 +595,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 14 January 2026, at a construction site in Kai Tak, a male worker operating a power-operated elevating work platform for plastering work was trapped between the top of a door frame and the guardrail of the work platform. He was certified dead later in hospital. The Labour Department stated that it had issued a suspension notice to the contractor concerned, suspending the use of elevating work platforms at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-01-14, afternoon (HKT)
 
 - **Type:** incident
@@ -622,7 +603,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 14 January 2026, at a construction site in Tsuen Wan, several oxy-acetylene cylinders fell from a container during a lifting operation. One male worker died and two other workers were injured. The Labour Department stated that it had issued a suspension notice to the contractor concerned, suspending lifting operations at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2026-01-12, afternoon (HKT)
 
 - **Type:** incident
@@ -631,7 +611,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 12 January 2026, at a construction site in Kai Tak, a male worker detaching lifting gear from a water tank was trapped between the tank and a bored pile casing after the tank was displaced. He was certified dead later in hospital. The Labour Department stated that it had issued a suspension notice to the contractor concerned, suspending the use of mobile cranes for lifting operations at the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### January 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -640,7 +619,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as January 2026 and the place as a construction site (一個建築地盤). While a worker was operating a scissor-type mobile elevating work platform to carry out plastering work in a door-opening, the platform suddenly ascended and the worker was trapped between the top guardrail of the platform and the upper frame of the door-opening. He was certified dead later in hospital. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### January 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -649,7 +627,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as January 2026 and the place as a foundation site (一個地基地盤). During a lifting operation, several oxy-acetylene cylinders fell from a container being lifted, causing one death and two injuries. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### January 2026 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -658,7 +635,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as January 2026 and the place as a foundation site (一個地基地盤). While a rigger was detaching lifting gear from a water tank that had been lifted into position, the tank was displaced and the rigger was trapped between the tank and a bored pile casing, was rushed to hospital, and died later that day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2025-12-22 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -667,7 +643,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 22 December 2025 at Shatin Magistrates’ Courts, Hip Seng Construction Company Limited (協盛建築有限公司) was fined $210,000 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance, the Construction Sites (Safety) Regulations, and the Factories and Industrial Undertakings (Safety Management) Regulation. The case concerned a fatal accident on 9 November 2024 at a construction site in Sha Tin, in which a worker loading boxes of tiles onto the platform of a material hoist on an upper floor of a building under construction was trapped between the hoist cage and the landing when the platform suddenly descended, and was certified dead on the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings (Safety Management) Regulation (《工廠及工業經營（安全管理）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2025-12-19 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -676,7 +651,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 19 December 2025 at Fanling Magistrates’ Courts, the court delivered a review decision and allowed the prosecution’s application to review an earlier sentence, increasing the fine on Kinform Timber Company Limited (健豐木行有限公司). The company, being the employer of a fork-lift truck operator, had been prosecuted by the Labour Department for breaching the Occupational Safety and Health Ordinance and had been fined $120,000 on 21 January 2025 at the same court. The fine was increased to $160,000. The case concerned a fatal accident on 14 March 2024 at a warehouse in Sandy Ridge, New Territories, in which a bundle of wooden battens fell from a trailer during fork-lift unloading and struck another worker, who was injured and passed away on the same day.
 - **Legal reference:** Occupational Safety and Health Ordinance (《職業安全及健康條例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2025-12-17, 12:00 HKT (issued time stated on the press release)
 
 - **Type:** guidance
@@ -685,7 +659,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 17 December 2025 the Labour Department launched the Guidance Notes on Prevention of Carbon Monoxide Poisoning in Workplaces (《預防工作場所一氧化碳中毒指引》) to provide practical information for employers, employees and relevant duty holders on preventing carbon monoxide poisoning in workplaces. The press release stated that the notes cover the sources and hazards of carbon monoxide in workplaces, preventive measures, and a safe system of work including risk assessment, monitoring and measurement of carbon monoxide, emergency procedures and training. The Department said it would jointly organise an online seminar with the Occupational Safety and Health Council in January 2026 to introduce the guidance notes to stakeholders in the construction, catering, property management, logistics and freight, and cleansing and environmental hygiene industries.
 - **Legal reference:** None stated as an amendment of an ordinance or regulation in the press release.
 - **Status:** official
-
 ### 2025-12-09 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -694,7 +667,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 9 December 2025 at Fanling Magistrates’ Courts, Ben's Tak China H.K. Machinery Transportation Limited (賓仕德中港重型機械搬運有限公司) was fined $170,000 and a proprietor (一名東主) was fined $130,000 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance and the Factories and Industrial Undertakings (Lifting Appliances and Lifting Gear) Regulations. The case concerned a fatal accident on 23 December 2024 at an open storage yard in Sheung Shui, in which a worker standing beside a lorry-mounted crane was struck by metal pipes that suddenly rolled off the deck of the crane after the tightening straps securing the pipes were unfastened, and was certified dead on the same day.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Factories and Industrial Undertakings (Lifting Appliances and Lifting Gear) Regulations (《工廠及工業經營（起重機械及起重裝置）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2025-12-08 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -703,7 +675,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 8 December 2025 at Kwun Tong Magistrates’ Courts, the court delivered a review decision and allowed the prosecution’s application to review an earlier sentence on a contractor (一名承建商), who was not named in the official press release. The contractor had been prosecuted by the Labour Department for breaching the Construction Sites (Safety) Regulations and had been fined $90,000 on 8 November 2024 at the same court, with payment allowed in 90 instalments of $1,000 per month. The fine was increased to $160,000 and, after deducting $12,000 already paid, was to be paid in 74 instalments of $2,000 per month. The case concerned a fatal accident on 7 May 2022 at a residential unit under renovation in Jordan, in which a scaffolder fell to the ground and died while preparing to erect a truss-out bamboo scaffold on an external wall.
 - **Legal reference:** Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2025-12-05 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -712,7 +683,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 5 December 2025 at Shatin Magistrates’ Courts, Chiu Hing Construction & Transportation Company Limited (昭興建築運輸有限公司) was fined $256,000, Dixie Engineering Company Limited (仁利工程有限公司) was fined $216,000, and Wah Fung Building & Engineering Limited (華丰建設工程有限公司) was fined $217,000 after being prosecuted by the Labour Department for breaches of the Factories and Industrial Undertakings Ordinance, the Construction Sites (Safety) Regulations, and the Factories and Industrial Undertakings (Safety Management) Regulation. The official Chinese name of the third company uses the character 丰. The case concerned a fatal accident on 22 April 2024 at a sewer-pipe clearing work site in Sha Tin, in which two workers lost consciousness and died inside a manhole while conducting clearing work, and two more workers were injured when they tried to rescue the two deceased workers.
 - **Legal reference:** Factories and Industrial Undertakings Ordinance (《工廠及工業經營條例》); Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings (Safety Management) Regulation (《工廠及工業經營（安全管理）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2025-12-01, afternoon (HKT; “highly concerned” press release issued 2 December 2025)
 
 - **Type:** incident
@@ -721,7 +691,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the afternoon of 1 December 2025, at a construction site in Tuen Mun, a male worker was suspected to have been struck by a hard object ejected from a moving excavator. He was certified dead later in hospital. The Labour Department stated that it had issued suspension notices to the contractors concerned, suspending the use of the excavator involved until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### 2025-12-01 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -730,7 +699,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 1 December 2025 at Kowloon City Magistrates’ Courts, a contractor (一名承建商), who was not named in the official press release, was fined $220,000 after being prosecuted by the Labour Department for breaching the Construction Sites (Safety) Regulations. The case concerned a fatal accident on 5 November 2024 at an industrial building in To Kwa Wan, in which a scaffolder dismantling a truss-out bamboo scaffold and its metal brackets on the external wall fell, together with a detached metal bracket to which the scaffolder’s safety harness was attached, from the 11th floor to the 1st floor, and was certified dead on the same day.
 - **Legal reference:** Construction Sites (Safety) Regulations (《建築地盤（安全）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### December 2025 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -739,7 +707,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as December 2025 and the place as a vehicle repair workshop (一個車輛維修工場). While walking on the deck of a steel car ramp during vehicle cleaning work, a worker fell from a height of 1 metre to the ground, was rushed to hospital, and passed away later the same day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### December 2025 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -748,7 +715,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official English alert and the 2025 index state the date of accident as December 2025 and the place as a lift shaft of a commercial building (一幢商業大廈的升降機槽). While working on a metal scaffold at the 1st-floor level inside a lift shaft during wire-rope replacement work, a lift worker’s head was struck by a falling metal wire rope clamp that had detached from a lifting chain block in the 32nd-floor machine room. He sustained serious head injuries and passed away the following day. The Chinese PDF extract that was read did not include a separate date line, but the official 2025 Chinese index lists this alert under December 2025 (2025年12月). The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### December 2025 (month only, as stated on the official alert)
 
 - **Type:** alert
@@ -757,7 +723,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as December 2025 and the place as a construction site (一個建築地盤). While waiting for an excavator to pass along a vehicle access road, a rigger was suspected to have been struck on the neck by a small hard object ejected from the crawler track of the moving excavator, was rushed to hospital, and passed away later the same day. The source gives no calendar day or district.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### 2025-11-26 (HKT; time of day not stated on the official Labour Department statements)
 
 - **Type:** incident
@@ -768,7 +733,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
   - 2025-12-12 (issued at 18:59 HKT): The Labour Department stated that it had completed the two-week special enforcement operation. From 28 November 2025 it had inspected 467 construction sites, issued 249 written warnings and 112 improvement notices, and initiated 25 prosecutions, which the Department said mainly involved the prohibition of smoking at sites, as well as failure to maintain fire escapes and fire-fighting appliances in good condition, unsafe working at height, and failure to provide personal protective equipment. The Department said it would continue to follow up on sites with detected violations and to inspect work sites where scaffold nets had been removed from external walls of buildings.
 - **Legal reference:** The 12 December 2025 press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated. A later prosecution arising from this fire is recorded separately in the 90-day portion of this register (9 September 2026) and was not overwritten.
 - **Status:** official
-
 ### 2025-11-24 (HKT; time of day not stated)
 
 - **Type:** prosecution
@@ -777,7 +741,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On 24 November 2025 at Kowloon City Magistrates’ Courts, China Overseas Building Construction Limited (中國海外房屋工程有限公司) was fined $170,000, World Pacific Scaffolding Systems Limited (滙寶棚業系統有限公司) was fined $150,000, and Kam Yep Engineering Company Limited (錦恩工程有限公司) was fined $190,000 after being prosecuted by the Labour Department. The official press release stated that China Overseas Building Construction Limited had violated the Construction Sites (Safety) Regulations and the Factories and Industrial Undertakings (Safety Management) Regulation, and that the other two companies had violated the Construction Sites (Safety) Regulations. The case concerned a fatal accident on 18 April 2021 at a construction site at the Kai Tak area, in which it was believed that a worker fell from height to the podium while conducting scaffolding work at a building under construction. The worker was sent to hospital and passed away on the same day.
 - **Legal reference:** Construction Sites (Safety) Regulations (《建築地盤（安全）規例》); Factories and Industrial Undertakings (Safety Management) Regulation (《工廠及工業經營（安全管理）規例》). No chapter or section numbers were stated in the press release.
 - **Status:** official
-
 ### 2025-11-22, morning (HKT; “highly concerned” press release issued 23 November 2025 at 08:59 HKT)
 
 - **Type:** incident
@@ -786,7 +749,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** On the morning of 22 November 2025, a fatal work accident occurred which the official English press release described as happening “at a construction in Sai Kung.” The official Chinese press release stated that it occurred at a construction site in Sai Kung (西貢一建築地盤). A male worker operating a concrete core drilling machine had his clothing entangled by the cutting drill of the machine, causing his neck to be strangled by his clothing. He was certified dead later in hospital. The Labour Department stated that it had issued suspension notices to the contractors concerned, suspending the use of concrete core drilling machines for concrete coring work on the site until the Department was satisfied that suitable measures to abate the relevant risks had been taken.
 - **Legal reference:** The press release cited the general duty provisions of the Occupational Safety and Health Ordinance (《職業安全及健康條例》的一般責任條款). No section number was stated.
 - **Status:** official
-
 ### November 2025 (month only, as stated on the official alert; the official date does not show whether the accident fell on or after 19 November 2025)
 
 - **Type:** alert
@@ -795,7 +757,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as November 2025 and the place as a construction site (一個建築地盤). While operating a pedestal-type concrete coring machine to drill a hole in a wall, a worker’s clothing became entangled with the revolving drill bit, resulting in strangulation. He was rushed to hospital and passed away later the same day. The source gives no calendar day or district. Because the official date is month-only, it is not possible from the alert alone to confirm that the accident occurred on or after 19 November 2025.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### November 2025 (month only, as stated on the official alert; the official date does not show whether the accident fell on or after 19 November 2025)
 
 - **Type:** alert
@@ -804,7 +765,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as November 2025 and the place as an open-air car park (一個露天停車場). While handling a stack of gypsum boards stored vertically in a car park, a male worker was crushed when the boards suddenly toppled onto him. He was rushed to hospital and passed away later the same day. The source gives no calendar day or district. Because the official date is month-only, it is not possible from the alert alone to confirm that the accident occurred on or after 19 November 2025.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### November 2025 (month only, as stated on the official alert; the official date does not show whether the accident fell on or after 19 November 2025)
 
 - **Type:** alert
@@ -813,7 +773,6 @@ Each record: datetime (Hong Kong time / HKT), type (incident | prosecution | ale
 - **Summary:** The official alert states the date of accident as November 2025 and the place as a village house under demolition (一棟拆卸中的村屋). While a female worker was conducting manual clearing work outside the brick perimeter wall of a village house under demolition, the perimeter wall suddenly collapsed and crushed her. She was pronounced dead at the hospital on the same day. The source gives no calendar day or district. Because the official date is month-only, it is not possible from the alert alone to confirm that the accident occurred on or after 19 November 2025.
 - **Legal reference:** None stated on the summary pages of the alert that were read.
 - **Status:** official
-
 ### November 2025 (month only, as stated on the official alert; the official date does not show whether the accident fell on or after 19 November 2025)
 
 - **Type:** alert
