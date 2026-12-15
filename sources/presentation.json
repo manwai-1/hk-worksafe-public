@@ -1,6 +1,53 @@
 {
   "records": [
     {
+      "id": "2026-12-15-tokwawan-lokshan-collapse",
+      "titleEn": "57-year-old man collapsed while moving goods in an industrial building on Lok Shan Road, To Kwa Wan, and died after being sent to hospital",
+      "sources": [
+        {
+          "title": "HK01 report (Chinese), by 凌逸德, published 14:29 HKT, updated 14:34 HKT, 15 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60422031/%E5%9C%9F%E7%93%9C%E7%81%A3%E5%B7%A5%E5%BB%8857%E6%AD%B2%E7%94%B7%E5%AD%90%E6%90%AC%E8%B2%A8%E6%9C%9F%E9%96%93%E6%9A%88%E5%80%92-%E6%98%8F%E8%BF%B7%E9%80%81%E9%99%A2%E5%BE%8C%E8%BA%AB%E4%BA%A1"
+        },
+        {
+          "title": "Oriental Daily (on.cc) report (Chinese), 15 December 2026, 14:20 HKT, no byline stated",
+          "site": "hk.on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261215/bkn-20261215142054004-1215_00822_001.html"
+        },
+        {
+          "title": "Sing Tao Headline report (Chinese), published and updated 15:19 HKT, 15 December 2026, no byline stated",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3648256/土瓜灣工廈57歲男工搬貨暈倒-送院不治"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-kwaichung-sunfung-workshop-fire",
+      "titleEn": "Three female workers injured, two unconscious, in a fire at a food production workshop in Sun Fung Centre, Kwai Chung, suspected to have been caused by an induction-cooker explosion",
+      "sources": [
+        {
+          "title": "Sing Tao Headline report (Chinese), published 15:54 HKT, updated 16:32 HKT, 14 December 2026, no byline stated",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3647859/葵涌食品製作工場起火釀3傷-2女工昏迷送院-疑電磁爐爆炸肇禍"
+        },
+        {
+          "title": "Oriental Daily (on.cc) report (Chinese), 14 December 2026, 15:23 HKT, no byline stated",
+          "site": "hk.on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261214/bkn-20261214152301532-1214_00822_001.html"
+        },
+        {
+          "title": "RTHK Chinese report, 14 December 2026, 16:14 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1881467-20261214.htm"
+        },
+        {
+          "title": "RTHK English report, 14 December 2026, 16:44 HKT",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/en/component/k2/1881470-20261214.htm"
+        }
+      ]
+    },
+    {
       "id": "2026-12-13-yaumatei-restaurant-fall",
       "titleEn": "Male restaurant employee fell and lost consciousness while working in Yau Ma Tei",
       "sources": [
@@ -2328,6 +2375,7 @@
       "key": "fire",
       "label": "火災",
       "ids": [
+        "2026-12-14-kwaichung-sunfung-workshop-fire",
         "2026-11-29-tsingyi-warehouse-fire",
         "2026-11-28-tuenmun-scaffold-fire",
         "2026-09-09-wangfuk",
@@ -2338,6 +2386,7 @@
       "key": "other",
       "label": "其他",
       "ids": [
+        "2026-12-15-tokwawan-lokshan-collapse",
         "2026-12-08-suntak-extinguisher",
         "2026-12-13-shamshuipo-water-tank",
         "2026-12-13-yaumatei-restaurant-fall",
