@@ -348,6 +348,22 @@
       ]
     },
     {
+      "id": "2026-11-10-lungkwutan-tugboat-cable",
+      "titleEn": "53-year-old boat worker surnamed Kwok died after being struck on the head by a cable with an iron hook while working on a tugboat off Lung Kwu Tan, Tuen Mun",
+      "sources": [
+        {
+          "title": "HK01 report (Chinese), by 凌逸德, published 19:23 HKT, updated 19:58 HKT, 15 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60422236/%E5%B1%AF%E9%96%80%E8%88%B9%E5%B7%A5%E7%96%91%E8%A2%AB%E5%B8%B6%E9%90%B5%E9%88%8E%E7%BA%9C%E7%B9%A9%E6%93%8A%E4%B8%AD%E9%A0%AD%E9%87%8D%E5%89%B5-%E6%AD%B7%E5%85%A9%E6%AC%A1%E9%96%8B%E8%85%A6%E6%89%8B%E8%A1%93%E7%95%99%E9%86%AB17%E6%97%A5%E4%B8%8D%E6%B2%BB"
+        },
+        {
+          "title": "Sing Tao Headline report (Chinese), published and updated 20:16 HKT, 15 December 2026, no byline stated",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3648366/工權會指龍鼓灘有中年男船工遭纜繩擊中-頭傷留醫17日後不治"
+        }
+      ]
+    },
+    {
       "id": "2026-11-10-cinfung",
       "titleEn": "Contractors fined for violation of safety legislation",
       "sources": [
@@ -2354,6 +2370,7 @@
       "key": "struck",
       "label": "物體倒塌或擊中",
       "ids": [
+        "2026-11-10-lungkwutan-tugboat-cable",
         "2026-12-01-wahfu-swp-injury",
         "2026-11-10-cinfung",
         "2026-11-05-finepoint",
