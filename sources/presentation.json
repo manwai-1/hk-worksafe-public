@@ -1,6 +1,27 @@
 {
   "records": [
     {
+      "id": "2026-12-16-tsing-yi-maritime-square-extinguisher",
+      "titleEn": "Fire extinguisher rolled down an escalator while a fire-service contractor’s staff member was transporting it at Maritime Square 2, Tsing Yi, and injured two male passers-by",
+      "sources": [
+        {
+          "title": "Oriental Daily (on.cc) report (Chinese), 16 December 2026, 11:59 HKT, no byline stated",
+          "site": "hk.on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261216/bkn-20261216115916341-1216_00822_001.html"
+        },
+        {
+          "title": "Sing Tao Headline report (Chinese), published and updated 13:24 HKT, 16 December 2026, no byline stated",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3648603/青衣城二期滅火筒運送意外滾下-撼爆扶手梯玻璃擊傷2途人"
+        },
+        {
+          "title": "HK01 video report (Chinese), by 凌逸德, published and updated 16:11 HKT, 16 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/01TV/60422562/青衣城二期滅火筒運送時疑滾下-撞爆扶手梯玻璃擊中兩途人"
+        }
+      ]
+    },
+    {
       "id": "2026-12-15-tokwawan-lokshan-collapse",
       "titleEn": "57-year-old man collapsed while moving goods in an industrial building on Lok Shan Road, To Kwa Wan, and died after being sent to hospital",
       "sources": [
@@ -2370,6 +2391,7 @@
       "key": "struck",
       "label": "物體倒塌或擊中",
       "ids": [
+        "2026-12-16-tsing-yi-maritime-square-extinguisher",
         "2026-11-10-lungkwutan-tugboat-cable",
         "2026-12-01-wahfu-swp-injury",
         "2026-11-10-cinfung",
