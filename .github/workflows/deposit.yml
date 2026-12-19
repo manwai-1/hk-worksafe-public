@@ -1,0 +1,46 @@
+name: 存放已核對快照
+
+on:
+  schedule:
+    # GitHub cron is UTC. Hong Kong is UTC+8 all year.
+    # osh scans at 09:00 and 17:00 HKT. Deposit twenty minutes later,
+    # before 資料同步 at 10:00 and 18:00 HKT.
+    - cron: "20 1 * * *"
+    - cron: "20 9 * * *"
+  push:
+    branches:
+      - incoming/osh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: deposit-snapshot
+  cancel-in-progress: false
+
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 取出 main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: 設定 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 安裝依賴
+        run: npm ci
+
+      - name: 把 living 三檔收成可同步快照
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/deposit-run.mjs --push

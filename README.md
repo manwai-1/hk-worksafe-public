@@ -46,3 +46,5 @@ npm run preview
 ## 資料同步
 
 已核對的快照由 `.github/workflows/data-sync.yml` 讀取並分類，不經網頁 API，也不取代 `.github/workflows/pages.yml`。推送到 `incoming/verified` 會啟動它；另外於香港時間 10:00 與 18:00 排程，亦可手動執行。輸入、分類與合併規則見 [API_SPEC.md](API_SPEC.md)。
+
+osh 的活頁登記冊不在本倉庫。GitHub Actions 讀不到該檔案庫。osh 每次掃描後要把已核對的 `sources/REGISTER.md`、`sources/ZH_OFFICIAL_SUMMARIES.md` 與 `sources/presentation.json` 寫入分支 `incoming/osh`。`.github/workflows/deposit.yml` 再以已刊出正文為準，只把可安全同步的內容存放到 `incoming/verified`：不改寫已刊出歷史文字、不丟已刊出日期更新、不刪紀錄。living 檔若改寫舊句、調亂欄位次序，或中文／presentation 落後，存放步驟不會把該 living 檔整份覆蓋上去。

@@ -4,6 +4,34 @@ This repository has no HTTP API. The contract is a GitHub Actions workflow that 
 
 Official-source checking stays outside this repo. The workflow does not fetch government sites, does not invent titles, summaries, ids, or pattern groups, and does not replace `.github/workflows/pages.yml`.
 
+## Living register deposit
+
+osh’s living register is stored in osh’s own file store, not in this GitHub repository. GitHub Actions 不能讀取 that store. A later bot copy is not part of this contract.
+
+After each osh scan, osh must write the three checked files to branch `incoming/osh` in this repository:
+
+| Path on `incoming/osh` | Content |
+| --- | --- |
+| `sources/REGISTER.md` | The checked English register after that scan |
+| `sources/ZH_OFFICIAL_SUMMARIES.md` | The checked Chinese summaries for the same records, same order |
+| `sources/presentation.json` | Ids, titles, source links, and pattern groups for the same records |
+
+Those three files must describe the same records in the same order. A new id must appear in exactly one **existing** `patternGroups` entry. osh must not write these files onto `incoming/verified` or `main`. `incoming/osh` should be created from `main` after the deposit workflow is on `main`, and it must keep `.github/workflows/deposit.yml` so a push to `incoming/osh` starts the deposit. The scheduled deposit on `main` still runs if that branch exists.
+
+`.github/workflows/deposit.yml` reads `incoming/osh`, compares it with the already deposited snapshot (`incoming/verified`, or `main` if that branch is missing a published id), and writes a safe snapshot to `incoming/verified`. It does not copy a living file wholesale.
+
+Deposit rules:
+
+- Published historical text stays byte-identical. A living rewrite, including a rewritten Pui O sentence, is ignored.
+- A dated update that is already published is kept even if the living file drops it or moves it to another field order.
+- A published record is kept even if the living file deletes it.
+- A new record is deposited only when the same id is present in all three living files and appears in exactly one existing pattern group. The deposit step does not invent an id or a group.
+- If living `ZH_OFFICIAL_SUMMARIES.md` or `presentation.json` lags `REGISTER.md`, the incomplete new record is not deposited, and the written snapshot stays assemblable.
+- Append-only dated updates, ordinary new official records, and newer scan-time metadata are deposited so the existing sync can publish them.
+- The deposit job then starts `資料同步` with `workflow_dispatch`. A push made with `GITHUB_TOKEN` does not start `資料同步` by itself.
+
+If `incoming/osh` is absent, the scheduled deposit exits 0 and publication continues from the last `incoming/verified` snapshot.
+
 ## Input
 
 A verifier pushes a commit to the branch `incoming/verified`. These three files are read together; any other files on the branch are ignored:
@@ -142,6 +170,8 @@ Failure notification is the failed Actions run. The workflow does not send mail,
 node scripts/sync-run.mjs --self-check
 node scripts/sync-run.mjs --current-dir <repo> --incoming-dir <repo>
 node scripts/sync-classify.test.mjs
+node scripts/deposit-run.mjs --baseline-dir <repo> --living-dir <living> --out-dir <out>
+node scripts/deposit.test.mjs
 ```
 
 `node scripts/sync-run.mjs --push` exits immediately unless `GITHUB_ACTIONS=true`. It is the entrypoint of the workflow, not a local publish command.
@@ -153,7 +183,8 @@ node scripts/sync-classify.test.mjs
 Implemented in this repository:
 
 - `.github/workflows/data-sync.yml` (10:00 and 18:00 HKT schedule, push to `incoming/verified`, manual dispatch, permissions `contents: write`, `pull-requests: write`, `actions: write`)
-- classification, apply, and tests in `scripts/lib/register-sources.mjs`, `scripts/sync-run.mjs`, and `scripts/sync-classify.test.mjs`
+- `.github/workflows/deposit.yml` (09:20 and 17:20 HKT schedule, push to `incoming/osh`, manual dispatch, permissions `contents: write`, `actions: write`)
+- classification, apply, deposit guards, and tests in `scripts/lib/register-sources.mjs`, `scripts/lib/deposit.mjs`, `scripts/sync-run.mjs`, `scripts/deposit-run.mjs`, `scripts/sync-classify.test.mjs`, and `scripts/deposit.test.mjs`
 - data-build checks that follow the source files instead of a fixed total of 85, fixed type counts, or 39 source notes
 - `.github/workflows/pages.yml` left unchanged
 
@@ -165,3 +196,4 @@ The owner still has to set, after this pull request is merged:
 2. Settings → General → Pull Requests → Allow auto-merge. Without it, a publish run (`add`, `append`, or `scan-time`) opens the pull request, fails, and retries on the next schedule.
 3. Branch protection on `main` must not require a review for unattended publish merges (`add`, `append`, or `scan-time`). This workflow does not use an admin bypass. A required review leaves the pull request open and fails the wait; the next run retries.
 4. Create nothing until a verifier is ready. The verifier needs permission to push `incoming/verified`, and that branch must contain this workflow file so a push starts the sync. This pull request does not create that branch and does not run the workflow. The schedule on `main` still exits 0 while the branch is absent.
+5. After the deposit workflow is on `main`, osh (or the owner) must create `incoming/osh` from `main` and, after each scan, push the three checked source files to that branch. osh needs permission to push `incoming/osh`. This pull request does not create `incoming/osh` and does not write a living snapshot.
