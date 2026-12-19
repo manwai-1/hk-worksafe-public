@@ -1,6 +1,45 @@
 {
   "records": [
     {
+      "id": "2026-12-wsa-suspected-chemical-poisoning-adhesive",
+      "datetime": "December 2026 (month only, as stated on the official alert)",
+      "type": "alert",
+      "titleEn": "Work Safety Alert — Suspected Chemical Poisoning Caused by the Use of an Organic Solvent-based Adhesive",
+      "titleZh": "職安警示 — 懷疑因使用含有機溶劑的黏合劑引致化學品中毒",
+      "summaryEn": "The official alert states the date of accident as December 2026 and the place as a water tank under construction at a construction site (建築地盤內正在施工中的水缸). It states that a worker was likely to have lost consciousness while using an organic solvent-based adhesive containing certain organic solvents, including dichloromethane and other chemicals, inside a water tank under construction without adequate ventilation and without proper personal protective equipment; that the worker was subsequently certified dead at the scene; and that a second worker also lost consciousness while attempting a rescue and was transferred to hospital for treatment. The alert gives no calendar day, district, or street. The alert is general guidance to proprietors and employers on control measures for organic solvents, including dichloromethane. It is not an ordinance, regulation, or code of practice.",
+      "summaryZh": "勞工處官方職安警示列意外日期為2026年12月，意外地點為建築地盤內正在施工中的水缸。一名工人很可能在沒有足夠通風而施工中的水缸內及沒有適當的個人防護裝備的情況下，使用含有某些有機溶劑（包括二氯甲烷及其他化學品）的黏合劑時失去知覺，其後證實當場死亡；另有一名工人在嘗試救援時亦失去知覺，被送往醫院治理。警示沒有列出日子、地區或街道。2026年12月18日09:06香港時間的例行掃描時，官方2026年職安警示索引仍以2026年9月為最新警示；其後該警示列於索引最前。中英文索引頁最後修改時間為2026年12月18日香港時間11時37分。PDF檔案資料所示建立時間：英文版為2026年12月18日香港時間10時31分，中文版為同日香港時間10時27分。",
+      "legalEn": "None stated on the alert as a cap or section. The alert lists reference materials, including Chemical Safety in the Workplace — Guidance Notes on Risk Assessment and Fundamentals of Establishing Safety Measures (《工作地點的化學安全 ─ 風險評估指引及制訂安全措施的基本原則》).",
+      "legalZh": "官方警示未列明章次或條次。警示列出參考資料，包括《工作地點的化學安全 ─ 風險評估指引及制訂安全措施的基本原則》。",
+      "sourceNote": "",
+      "status": "official",
+      "officialSource": "Labour Department, Work Safety Alert (2026 index and PDFs). The alert was not on the official 2026 index at the routine scan of 2026-12-18 09:06 HKT, which still listed September 2026 as the latest alert. It was listed at the top of both indexes at this scan. The English and Chinese index pages were last modified at 11:37 HKT on 18 December 2026. PDF metadata gives a creation time of 10:31 HKT on 18 December 2026 for the English PDF and 10:27 HKT on 18 December 2026 for the Chinese PDF. Index (English): https://www.labour.gov.hk/eng/news/work_safety_alert_2026.htm Index (Chinese): https://www.labour.gov.hk/tc/news/work_safety_alert_2026.htm English PDF: https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-EN.pdf Chinese PDF: https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-TC.pdf",
+      "updatesEn": [],
+      "updatesZh": [],
+      "sources": [
+        {
+          "title": "2026 Work Safety Alert index (English)",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/eng/news/work_safety_alert_2026.htm"
+        },
+        {
+          "title": "2026年職安警示索引（中文）",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/tc/news/work_safety_alert_2026.htm"
+        },
+        {
+          "title": "Alert PDF (English)",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-EN.pdf"
+        },
+        {
+          "title": "警示 PDF（中文）",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-TC.pdf"
+        }
+      ],
+      "patternKey": "other"
+    },
+    {
       "id": "2026-12-16-tsing-yi-maritime-square-extinguisher",
       "datetime": "2026-12-16, about 11:37 HKT (Sing Tao Headline; Oriental Daily stated about 11 am)",
       "type": "incident",
@@ -196,6 +235,10 @@
         {
           "key": "Update (2026-12-14 17:05 HKT)",
           "value": "After the previous routine scan at 2026-12-14 09:07 HKT, dated news reports published on 14 December 2026 added attributed accounts of this accident. Oriental Daily (on.cc), 14 December 2026 at 10:33 HKT (https://hk.on.cc/hk/bkn/cnt/news/20261214/bkn-20261214103317114-1214_00822_001.html), and Sing Tao Headline, published and updated 14 December 2026 at 11:46 HKT (https://www.stheadline.com/society/3647767/長沙灣道奪命工傷工會引承建商稱死者非由高處墮下-或因環境翳焗導致不適暈倒), reported remarks by 周思傑, chairman (理事長) of the Hong Kong Construction Industry Employees General Union (建造業總工會), on a radio programme that day. He said the bottom of the water tank, about 5 metres deep, had poor air circulation and was stuffy, which might cause workers to feel unwell; that ventilation fans are customarily placed to keep air circulating, and it was not known whether fans had been placed at this site; and that, according to the principal contractor, the worker who died had not fallen from height but was believed to have fainted while laying material at the bottom of the tank, and the other worker tripped and injured his head when going to help. Sing Tao Headline gave the site as 282–284 Cheung Sha Wan Road. A separate Sing Tao Headline report, published and updated 14 December 2026 at 11:41 HKT (https://www.stheadline.com/breaking-news/3647765/長沙灣道奪命工傷疑鋪物料所用膠水揮發不明氣體-死者暈倒命喪-身上無表面傷), stated that sources said the Police, after a preliminary investigation, believed that an unknown gas given off by glue used in laying the material had caused the two workers to faint, and that the case was being followed up by the Sham Shui Po District crime squad; it gave the site as a residential construction site at 280 Cheung Sha Wan Road, and stated that the deceased, a 58-year-old man surnamed Wong, was found on examination to have no fracture, although it also stated that he was bleeding from the corner of an eye. These are attributed news accounts, not official findings. At this scan (2026-12-14 17:05 HKT), no further Labour Department press release on this accident was found, and no Work Safety Alert on this accident was listed on the official 2026 Work Safety Alert indexes in English or Chinese. The status remains official."
+        },
+        {
+          "key": "Update (2026-12-18 17:05 HKT)",
+          "value": "After the previous routine scan at 2026-12-18 09:06 HKT, the Labour Department posted a December 2026 Work Safety Alert, “Suspected Chemical Poisoning Caused by the Use of an Organic Solvent-based Adhesive” / 「懷疑因使用含有機溶劑的黏合劑引致化學品中毒」 (English PDF: https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-EN.pdf ; Chinese PDF: https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-TC.pdf). The alert states the date of accident as December 2026 and the place as a water tank under construction at a construction site, and describes a worker who was likely to have lost consciousness while using an organic solvent-based adhesive containing certain organic solvents, including dichloromethane, and who was certified dead at the scene, and a second worker who lost consciousness while attempting a rescue and was transferred to hospital. The alert does not name the district, the street, or the calendar day. The Labour Department release issued at 20:45 HKT on 13 December 2026 on this accident had stated that the Department would issue a Work Safety Alert. This update records the newly posted alert and does not treat the alert as naming this accident. The status remains official."
         }
       ],
       "updatesZh": [
@@ -206,6 +249,10 @@
         {
           "key": "Update（2026-12-14 17:05 香港時間）",
           "value": "上次例行掃描（2026年12月14日09時07分香港時間）之後，2026年12月14日刊登的新聞報道補充了對這宗意外的轉述說法。東方日報（on.cc，2026年12月14日10時33分）及星島頭條（2026年12月14日11時46分刊登及更新）報道建造業總工會理事長周思傑當日在電台節目上的談話。他表示，深約5米的水缸底部空氣不流通及較翳焗，可能引發工人不適；按慣例應擺設「打風機」保持空氣流通，未知該地盤是否有擺設；並引述總承建商稱，死亡工人並非從高處墮下，相信是在水缸底鋪設材料時暈倒，另一名工人前往協助時絆倒，弄傷頭部。星島頭條寫事發地點為長沙灣道282至284號。另一篇星島頭條報道（2026年12月14日11時41分刊登及更新）指，消息稱警方經初步調查，相信是鋪設物料時所用的膠水有不明氣體揮發，導致兩名工人暈倒，案件交由深水埗警區刑事支援隊跟進；該篇寫事發地點為長沙灣道280號住宅地盤，並指死者58歲姓王男子經檢查沒有骨折，但亦指其眼角流血。以上為新聞報道的轉述，並非官方結論。本次掃描（2026年12月14日17時05分香港時間）未見勞工處就這宗意外發出進一步新聞公報，2026年職安警示索引中英文版本亦未列出這宗意外的職安警示。狀態維持官方。"
+        },
+        {
+          "key": "Update（2026-12-18 17:05 香港時間）",
+          "value": "2026年12月18日09:06香港時間上一次例行掃描之後，勞工處刊登2026年12月職安警示「懷疑因使用含有機溶劑的黏合劑引致化學品中毒」／“Suspected Chemical Poisoning Caused by the Use of an Organic Solvent-based Adhesive”（英文PDF：https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-EN.pdf ；中文PDF：https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-TC.pdf）。警示列意外日期為2026年12月，意外地點為建築地盤內正在施工中的水缸，並指一名工人很可能在沒有足夠通風及沒有適當個人防護裝備的情況下，使用含有某些有機溶劑（包括二氯甲烷）的黏合劑時失去知覺，其後證實當場死亡；另有一名工人在嘗試救援時亦失去知覺，被送往醫院治理。警示沒有寫出地區、街道或日子。勞工處於2026年12月13日香港時間20時45分就這宗意外發出的新聞公報曾表示會發出職安警示。本更新記錄新刊登的警示，並不把該警示當作已點名這宗意外。狀態維持官方。"
         }
       ],
       "sources": [
@@ -3857,6 +3904,7 @@
       "key": "other",
       "label": "其他",
       "ids": [
+        "2026-12-wsa-suspected-chemical-poisoning-adhesive",
         "2026-12-15-tokwawan-lokshan-collapse",
         "2026-12-08-suntak-extinguisher",
         "2026-12-13-shamshuipo-water-tank",

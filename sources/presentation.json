@@ -1,6 +1,32 @@
 {
   "records": [
     {
+      "id": "2026-12-wsa-suspected-chemical-poisoning-adhesive",
+      "titleEn": "Work Safety Alert — Suspected Chemical Poisoning Caused by the Use of an Organic Solvent-based Adhesive",
+      "sources": [
+        {
+          "title": "2026 Work Safety Alert index (English)",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/eng/news/work_safety_alert_2026.htm"
+        },
+        {
+          "title": "2026年職安警示索引（中文）",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/tc/news/work_safety_alert_2026.htm"
+        },
+        {
+          "title": "Alert PDF (English)",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-EN.pdf"
+        },
+        {
+          "title": "警示 PDF（中文）",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/common/osh/pdf/wsa/WSA-Suspected_Chemical_Poisoning_Caused_by_the_Use_of_an_Organic_Solvent-based_Adhesive-TC.pdf"
+        }
+      ]
+    },
+    {
       "id": "2026-12-16-tsing-yi-maritime-square-extinguisher",
       "titleEn": "Fire extinguisher rolled down an escalator while a fire-service contractor’s staff member was transporting it at Maritime Square 2, Tsing Yi, and injured two male passers-by",
       "sources": [
@@ -2425,6 +2451,7 @@
       "key": "other",
       "label": "其他",
       "ids": [
+        "2026-12-wsa-suspected-chemical-poisoning-adhesive",
         "2026-12-15-tokwawan-lokshan-collapse",
         "2026-12-08-suntak-extinguisher",
         "2026-12-13-shamshuipo-water-tank",
