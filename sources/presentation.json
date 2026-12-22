@@ -1,6 +1,47 @@
 {
   "records": [
     {
+      "id": "2026-12-21-kaitak-sports-park-led-screen",
+      "titleEn": "Male worker injured when an LED screen struck him during dismantling work in the main stadium of Kai Tak Sports Park",
+      "sources": [
+        {
+          "title": "Oriental Daily (on.cc) report (Chinese), published 18:00 HKT, updated 21:04 HKT, 21 December 2026, no byline stated",
+          "site": "hk.on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261221/bkn-20261221180029547-1221_00822_001.html"
+        },
+        {
+          "title": "Sing Tao Headline report (Chinese), published 18:48 HKT, updated 21:00 HKT, 21 December 2026, no byline stated",
+          "site": "stheadline.com",
+          "href": "https://www.stheadline.com/breaking-news/3650490/啟德主場館冧LED螢幕-男職員被擊中-昏迷送院搶救後回復知覺"
+        },
+        {
+          "title": "RTHK Chinese report, 19:17 HKT, 21 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882356-20261221.htm"
+        },
+        {
+          "title": "HK01 report (Chinese), published 20:39 HKT, updated 21:16 HKT, 21 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/突發/60424420/啟德墮螢幕意外-演唱會後運送每塊7公斤led-突滑落擊中工人頭部"
+        },
+        {
+          "title": "RTHK Chinese report, 21:00 HKT, 21 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882366-20261221.htm"
+        },
+        {
+          "title": "RTHK English report, 21:43 HKT, 21 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/en/component/k2/1882369-20261221.htm"
+        },
+        {
+          "title": "Dot News report (Chinese), published 23:14 HKT, updated 23:25 HKT, 21 December 2026",
+          "site": "dotdotnews.com",
+          "href": "https://www.dotdotnews.com/a/202612/21/AP6b294245e4b076e7d573838d.html"
+        }
+      ]
+    },
+    {
       "id": "2026-12-wsa-suspected-chemical-poisoning-adhesive",
       "titleEn": "Work Safety Alert — Suspected Chemical Poisoning Caused by the Use of an Organic Solvent-based Adhesive",
       "sources": [
@@ -2417,6 +2458,7 @@
       "key": "struck",
       "label": "物體倒塌或擊中",
       "ids": [
+        "2026-12-21-kaitak-sports-park-led-screen",
         "2026-12-16-tsing-yi-maritime-square-extinguisher",
         "2026-11-10-lungkwutan-tugboat-cable",
         "2026-12-01-wahfu-swp-injury",
