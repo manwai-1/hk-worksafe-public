@@ -1,6 +1,12 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import {
+  chartMonthForRecord,
+  chartMonthsFromRecords,
+  isChartMonth,
+  periodKey as chartPeriodKey,
+} from "../../src/lib/chart-months.mjs";
 import { metaDescriptionFromHeader } from "../../src/lib/meta-description.mjs";
 
 export const SNAPSHOT_BRANCH = "incoming/verified";
@@ -94,21 +100,6 @@ export const KNOWN_TYPES = new Set([
   "code of practice",
 ]);
 
-const MONTH_FROM_NAME = {
-  january: "01",
-  february: "02",
-  march: "03",
-  april: "04",
-  may: "05",
-  june: "06",
-  july: "07",
-  august: "08",
-  september: "09",
-  october: "10",
-  november: "11",
-  december: "12",
-};
-
 const SCAN_NOTE =
   "最近一次例行掃描；該次掃描未發現新的意外、檢控、職安警示、法例／規例、工作守則或指引";
 
@@ -151,23 +142,10 @@ export function normalizeNewlines(text) {
 }
 
 export function periodKey(datetime) {
-  const iso = String(datetime).match(/^(\d{4})-(\d{2})/);
-  if (iso) return `${iso[1]}-${iso[2]}`;
-  const named = String(datetime).match(
-    /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})/i,
-  );
-  if (!named) return null;
-  const month = MONTH_FROM_NAME[named[1].toLowerCase()];
-  return month ? `${named[2]}-${month}` : null;
+  return chartPeriodKey(datetime);
 }
 
-export function chartMonthsFrom(source) {
-  const start = source.indexOf("export const CHART_MONTHS");
-  if (start < 0) return [];
-  const end = source.indexOf("] as const", start);
-  const slice = source.slice(start, end < 0 ? start : end);
-  return [...slice.matchAll(/"(\d{4}-\d{2})"/g)].map((match) => match[1]);
-}
+export { chartMonthForRecord, chartMonthsFromRecords, isChartMonth };
 
 export function isSafeRef(ref) {
   return (
@@ -753,21 +731,21 @@ function scanChanged(current, incoming, sharedIds) {
   return false;
 }
 
-function chartBlocks(incoming, chartMonths) {
-  if (!chartMonths) return [];
+function chartBlocks(incoming) {
+  const chartMonths = chartMonthsFromRecords(incoming.records);
   const blocks = [];
   for (const record of incoming.records) {
     if (record.status === "reported") continue;
     if (!["incident", "prosecution", "alert"].includes(record.type)) continue;
-    const period = periodKey(record.heading);
+    const period = chartMonthForRecord(record);
     if (!period || !chartMonths.includes(period)) {
-      blocks.push({ id: record.id, reason: "chart-month", period: period || "" });
+      blocks.push({ id: record.id, reason: "chart-month", period: periodKey(record.heading) || "" });
     }
   }
   return blocks;
 }
 
-export function classify(currentTexts, incomingTexts, options = {}) {
+export function classify(currentTexts, incomingTexts) {
   const digest = snapshotDigest(incomingTexts);
   const current = assemble(currentTexts);
   const incoming = assemble(incomingTexts);
@@ -847,7 +825,7 @@ export function classify(currentTexts, incomingTexts, options = {}) {
     taxonomy,
     patternOrder,
     scanChanged: scan,
-    blocks: chartBlocks(incoming, options.chartMonths),
+    blocks: chartBlocks(incoming),
   };
 }
 
@@ -1012,7 +990,7 @@ export function summarize(result) {
       "",
       ...result.blocks.map(
         (block) =>
-          `- \`${block.id}\` ${block.reason} ${block.period}。事故、檢控或職安警示的月份不在 src/lib/period.ts 的 CHART_MONTHS 內。`,
+          `- \`${block.id}\` ${block.reason} ${block.period}。事故、檢控或職安警示的月份無法歸入按月分布。`,
       ),
     );
   }

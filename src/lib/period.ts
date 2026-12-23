@@ -1,3 +1,12 @@
+export {
+  CHART_MONTH_START,
+  MAX_CHART_MONTHS,
+  MAX_CHART_YEAR,
+  MIN_CHART_YEAR,
+  chartMonthForRecord,
+  chartMonthsFromRecords,
+} from "./chart-months.mjs";
+
 const MONTH_FROM_NAME: Record<string, string> = {
   january: "01",
   february: "02",
@@ -27,23 +36,6 @@ export const MONTH_FILTER_OPTIONS: { value: string; label: string }[] = [
   { value: "11", label: "11" },
   { value: "12", label: "12" },
 ];
-
-export const CHART_MONTHS = [
-  "2025-11",
-  "2025-12",
-  "2026-01",
-  "2026-02",
-  "2026-03",
-  "2026-04",
-  "2026-05",
-  "2026-06",
-  "2026-07",
-  "2026-08",
-  "2026-09",
-  "2026-10",
-  "2026-11",
-  "2026-12",
-] as const;
 
 export function recordPeriod(datetime: string): { year: string; month: string } | null {
   const iso = datetime.match(/^(\d{4})-(\d{2})/);

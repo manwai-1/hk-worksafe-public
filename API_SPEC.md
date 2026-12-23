@@ -106,7 +106,7 @@ A derived-count or scan-date edit by itself is `scan-time` and is auto-merged. A
 
 Inserting a new record while leaving the previous ids in the same order is `add`. Swapping two existing ids is `modify`. A new follow thread whose ids are all new can stay on the `add` path. Changing a thread that already contains an existing id is `modify`. A new pattern-group label is `modify`.
 
-Page structure or logic, which stays a draft, is any of: existing-record order, pattern-group labels or the relative order of existing ids inside a group, a follow thread that already contains an existing id, non-scan preamble, or an incident, prosecution, or alert whose month is outside `CHART_MONTHS`.
+Page structure or logic, which stays a draft, is any of: existing-record order, pattern-group labels or the relative order of existing ids inside a group, a follow thread that already contains an existing id, non-scan preamble, or an official incident, prosecution, or alert whose month cannot be placed on the monthly chart.
 
 Comparison uses the raw record text that would be written, not only the fields the parser keeps. Text before the first field, an earlier duplicate field, or any other raw change to an existing record is `modify` (or `mixed` when new records are also present), even if the parsed summary is unchanged and the cutoff also moved. The only record-local text that may change on the `scan-time` path is `ZH source status`. On the `append` path the only additional record-local text is the new dated update lines.
 
@@ -116,7 +116,7 @@ The `**紀錄數目：**` line is required. Its canonical wording, including whe
 
 `{total}` is `nOfficial + nReported`. The `官方分為` counts are official-only (`official` and `updated`). A `reported` row is not included in those type counts, even when its type is `incident`. If the line is missing, or it states a total without the official / 已報道 split or without the per-type counts, the snapshot is `invalid`: exit 1 and no pull request. Unexpected text on a complete line is `modify` and a draft, not `scan-time`, `add`, or `none`. That includes a label rewritten directly against `（type）`, a second `N筆`, spaced trailing prose such as `QA count prose`, a repeated type token (a false count before the true count), and a literal mask such as `«TOTAL»`. The draft stands when that text is the only edit, when the cutoff also changes, and when a new in-range record is added in the same snapshot. Updating the single canonical total, the single `其中官方` count, the single `已報道` count, and each type’s single canonical count so the numbers match the records is not, by itself, a modification. Comparison removes the first `{total}筆`, the first `官方 {nOfficial}`, the first `已報道 {nReported}`, and the first count of each official type. A repeated token is not that update: the extra token stays in the comparison. If the last number for a type does not match the official records, or the stated official / 已報道 numbers do not match, the snapshot is `invalid`. The first change from the previous `分為：` line to this wording is page structure. After this wording is on `main`, later number-only updates are derived counts.
 
-An official or updated incident, prosecution, or alert whose month is outside `CHART_MONTHS` in `src/lib/period.ts` is not auto-merged. The kind may still be `add`, but the plan is a draft. Extending the chart is a code change on that draft; this workflow does not edit `period.ts`. A `reported` record is not a chart-month block: the charts count official records only, so a reported incident outside `CHART_MONTHS` does not by itself stop a later official-only snapshot from auto-merging.
+The monthly chart sequence is derived from the register records: a continuous `YYYY-MM` list from the earliest chart or register month through the latest in-range record month. The published start stays `2025-11` unless a record is earlier. Valid chart years are `2000` through `2100`, and the generated sequence is capped at 1200 months. A new calendar month such as `2027-01` extends that sequence. An add-only or append-only snapshot that adds a valid record in a new in-range month is auto-merged; the workflow does not require a code change in `period.ts`. An official or updated incident, prosecution, or alert whose heading has no parseable `YYYY-MM` month, or whose year is outside `2000`–`2100`, is not auto-merged. The kind may still be `add`, but the plan is a draft. A `reported` record is not a chart-month block: the charts count official records only.
 
 ## Scan-time choice
 
@@ -138,7 +138,7 @@ The register caption uses `RECORDS.length`. `HEADER_LINE` and `CALLOUT` take `{t
 
 ## Merge rules
 
-Publish (`add` or `append` with no chart-month block, or `scan-time`):
+Publish (`add` or `append` with no unparseable chart-month block, or `scan-time`):
 
 1. Run `npm test` and `npm run build` on the snapshot branch.
 2. If either fails, do not push and exit 1.
@@ -147,7 +147,7 @@ Publish (`add` or `append` with no chart-month block, or `scan-time`):
 
 A push made with the default `GITHUB_TOKEN` does not trigger `pages.yml`’s `on: push`. The dispatch uses the workflow file that is already on `main`. This repository’s Pages deploy steps are not edited.
 
-Draft (`modify`, `mixed`, or a chart-month block):
+Draft (`modify`, `mixed`, or an unparseable chart-month block):
 
 1. Run the same CI commands and record the result in the pull request body.
 2. Open a draft pull request. Do not enable auto-merge, do not request reviewers, and do not mention anyone.
@@ -156,7 +156,7 @@ Idempotency:
 
 - The snapshot digest is the SHA-256 of the three LF-normalized files. The pull request body contains `Snapshot-Digest: <hex>`.
 - Auto-merge and the Pages dispatch run only for a pull request that this repository opened from `sync/data-<first 12 hex>-…`, whose head is in this repository, and whose three source files hash to that same digest. A digest string in any other pull request, including another repository or an unrelated branch, is ignored.
-- For `modify`, `mixed`, and a chart-month block, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest. A delete, a rewrite of earlier text, or a page-structure change stays on that draft path even when the same snapshot also adds records or appends dated updates. `append` is a publish kind: it opens a normal pull request and is offered to auto-merge.
+- For `modify`, `mixed`, and an unparseable chart-month block, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest. A delete, a rewrite of earlier text, or a page-structure change stays on that draft path even when the same snapshot also adds records or appends dated updates. `append` is a publish kind: it opens a normal pull request and is offered to auto-merge.
 - A non-draft publish pull request that passes the checks above is offered to auto-merge again on the next run. Drafts are updated in place and are not auto-merged.
 - After merge, the next run classifies `none`.
 - If `main` was merged and Pages was not dispatched, the next run sees a `sync:` commit with no Pages run for that SHA and dispatches `pages.yml` once.

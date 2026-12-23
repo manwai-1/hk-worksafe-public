@@ -7,8 +7,10 @@ import { fileURLToPath } from "node:url";
 import {
   applySnapshot,
   assemble,
-  chartMonthsFrom,
+  chartMonthForRecord,
+  chartMonthsFromRecords,
   classify,
+  isChartMonth,
   formatCountLine,
   isSafeRef,
   loadTexts,
@@ -35,7 +37,6 @@ const hashes = new Map(
 );
 const failures = [];
 const fail = (message) => failures.push(message);
-const months = chartMonthsFrom(fs.readFileSync(path.join(root, "src/lib/period.ts"), "utf8"));
 
 function check(name, fn) {
   try {
@@ -106,15 +107,81 @@ function toy(options = {}) {
       date: "2026-11-02 (HKT)",
       status: "fetched（2026-11-20 香港時間）",
     },
-    late: {
-      id: "2099-01-01-late",
+    january2027: {
+      id: "2027-01-15-fixture",
       type: "incident",
-      titleEn: "Late title",
-      titleZh: "遠期標題",
-      href: "https://example.com/late",
-      summary: "A later fact.",
-      zhSummary: "一宗較後的測試事實。",
-      date: "2099-01-01 (HKT)",
+      titleEn: "January 2027 fixture",
+      titleZh: "二零二七年一月測試",
+      href: "https://example.com/january-2027",
+      summary: "A January 2027 fixture fact.",
+      zhSummary: "一宗二零二七年一月的測試事實。",
+      date: "2027-01-15 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    undated: {
+      id: "undated-incident",
+      type: "incident",
+      titleEn: "Undated fixture",
+      titleZh: "無日期測試",
+      href: "https://example.com/undated",
+      summary: "An undated fixture fact.",
+      zhSummary: "一宗沒有可歸入月份的測試事實。",
+      date: "Date not stated (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year9999: {
+      id: "9999-12-01-fixture",
+      type: "incident",
+      titleEn: "Year 9999 fixture",
+      titleZh: "九九九九年測試",
+      href: "https://example.com/year-9999",
+      summary: "A year 9999 fixture fact.",
+      zhSummary: "一宗九九九九年的測試事實。",
+      date: "9999-12-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year9998: {
+      id: "9998-12-01-fixture",
+      type: "incident",
+      titleEn: "Year 9998 fixture",
+      titleZh: "九九九八年測試",
+      href: "https://example.com/year-9998",
+      summary: "A year 9998 fixture fact.",
+      zhSummary: "一宗九九九八年的測試事實。",
+      date: "9998-12-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year0001: {
+      id: "0001-01-01-fixture",
+      type: "incident",
+      titleEn: "Year 0001 fixture",
+      titleZh: "元年測試",
+      href: "https://example.com/year-0001",
+      summary: "A year 0001 fixture fact.",
+      zhSummary: "一宗元年的測試事實。",
+      date: "0001-01-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year0000: {
+      id: "0000-01-01-fixture",
+      type: "incident",
+      titleEn: "Year 0000 fixture",
+      titleZh: "零年測試",
+      href: "https://example.com/year-0000",
+      summary: "A year 0000 fixture fact.",
+      zhSummary: "一宗零年的測試事實。",
+      date: "0000-01-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    march2028: {
+      id: "2028-03-15-fixture",
+      type: "incident",
+      titleEn: "March 2028 fixture",
+      titleZh: "二零二八年三月測試",
+      href: "https://example.com/march-2028",
+      summary: "A March 2028 fixture fact.",
+      zhSummary: "一宗二零二八年三月的測試事實。",
+      date: "2028-03-15 (HKT)",
       status: "fetched（2026-11-20 香港時間）",
     },
     gamma: {
@@ -197,8 +264,8 @@ ${items.map((item) => summaryMarkdown(item, options.update && item.id.endsWith("
   };
 }
 
-function classifyToy(current, incoming, chartMonths) {
-  return classify(current, incoming, { chartMonths: chartMonths === undefined ? months : chartMonths });
+function classifyToy(current, incoming) {
+  return classify(current, incoming);
 }
 
 function withRestatedCount(texts) {
@@ -259,6 +326,53 @@ function withFixture(texts) {
   other.ids.push(FIXTURE_ID);
   return {
     id: FIXTURE_ID,
+    total,
+    register: texts.register.replace("## Records\n", "## Records\n" + registerRecord),
+    summaries: texts.summaries
+      .replace("## Records\n", "## Records\n" + zhRecord)
+      .replace(/^\*\*紀錄數目：\*\*.*$/m, `**紀錄數目：** ${countLine}`),
+    presentation: JSON.stringify(presentation, null, 2) + "\n",
+  };
+}
+
+const JANUARY_2027_ID = "2027-01-15-fixture-incident";
+
+function withJanuary2027(texts) {
+  const current = assemble(texts);
+  if (current.errors.length) throw new Error(current.errors.join("\n"));
+  const total = current.records.length + 1;
+  const countLine = formatCountLine([...current.records, { type: "incident", status: "official" }]);
+  const registerRecord = `### 2027-01-15 (HKT; fixture, not an official record)
+
+- **Type:** incident
+- **Title:** January 2027 fixture / 二零二七年一月測試
+- **Official source:** Isolated test fixture. https://example.com/january-2027-incident
+- **Summary:** This fixture is not an official record.
+- **Legal reference:** None stated.
+- **Status:** official
+
+`;
+  const zhRecord = `### 2027-01-15 (HKT; fixture, not an official record)
+
+- **Type:** incident
+- **Official Chinese title:** 二零二七年一月測試
+- **Official Chinese source:** https://example.com/january-2027-incident
+- **Official Chinese summary:** 此為測試紀錄，不是官方事實。
+- **Legal reference (official Chinese):** 未有。
+- **ZH source status:** fetched（2027-01-15 香港時間）
+
+`;
+  const presentation = JSON.parse(texts.presentation);
+  presentation.records.unshift({
+    id: JANUARY_2027_ID,
+    titleEn: "January 2027 fixture",
+    sources: [{ title: "Fixture", site: "example.com", href: "https://example.com/january-2027-incident" }],
+  });
+  const other = presentation.patternGroups.find((group) => group.key === "other");
+  if (!other) throw new Error("沒有「其他」形態");
+  other.ids.push(JANUARY_2027_ID);
+  return {
+    id: JANUARY_2027_ID,
     total,
     register: texts.register.replace("## Records\n", "## Records\n" + registerRecord),
     summaries: texts.summaries
@@ -552,17 +666,104 @@ check("page structure or logic change is a draft even with appends and new recor
   expectDraft(prose);
   if (!prose.preambleChanged) throw new Error("preamble not flagged");
 
-  const chart = classifyToy(toy(), toy({ keys: ["late", "alpha"], update: true }));
+  const chart = classifyToy(toy(), toy({ keys: ["undated", "alpha"], update: true }));
   assertKind(chart, "append");
   expectDraft(chart);
   if (chart.blocks[0]?.reason !== "chart-month") throw new Error(JSON.stringify(chart.blocks));
 });
 
-check("chart month blocks publish", () => {
-  const result = classifyToy(toy({ keys: ["alpha"] }), toy({ keys: ["late", "alpha"] }));
+check("unparseable chart month blocks publish", () => {
+  const result = classifyToy(toy({ keys: ["alpha"] }), toy({ keys: ["undated", "alpha"] }));
   assertKind(result, "add");
   if (plan(result) !== "draft") throw new Error(plan(result));
   if (result.blocks[0]?.reason !== "chart-month") throw new Error(JSON.stringify(result.blocks));
+});
+
+check("a 2027-01 official incident auto-publishes and extends the chart months", () => {
+  const current = toy({ keys: ["alpha"] });
+  const incoming = toy({ keys: ["january2027", "alpha"] });
+  const result = classifyToy(current, incoming);
+  expectPublish(result, "add");
+  if (result.added.map((item) => item.id).join() !== "2027-01-15-fixture") throw new Error(JSON.stringify(result.added));
+  const assembled = assemble(incoming);
+  if (assembled.errors.length) throw new Error(assembled.errors.join("\n"));
+  const months = chartMonthsFromRecords(assembled.records);
+  if (months[0] !== "2025-11") throw new Error("chart start " + months[0]);
+  if (months[months.length - 1] !== "2027-01") throw new Error("chart end " + months[months.length - 1]);
+  if (!months.includes("2026-12") || !months.includes("2027-01")) throw new Error(months.join(","));
+  if (months.join(",") !== [...months].sort().join(",")) throw new Error("months not chronological");
+  for (let index = 1; index < months.length; index += 1) {
+    const prev = months[index - 1];
+    const year = Number(prev.slice(0, 4));
+    const month = Number(prev.slice(5, 7));
+    const expected = month === 12 ? `${year + 1}-01` : `${year}-${String(month + 1).padStart(2, "0")}`;
+    if (months[index] !== expected) throw new Error(`gap ${prev} -> ${months[index]}`);
+  }
+});
+
+check("append-only update with a 2027-01 official incident auto-publishes", () => {
+  const result = classifyToy(toy(), toy({ keys: ["january2027", "alpha"], update: true }));
+  expectPublish(result, "append");
+  if (result.added.map((item) => item.id).join() !== "2027-01-15-fixture") throw new Error(JSON.stringify(result.added));
+});
+
+check("a 2027-01 add with a rewrite stays a draft", () => {
+  const result = classifyToy(toy(), toy({ keys: ["january2027", "alpha"], summary: "A stated fact, revised." }));
+  assertKind(result, "mixed");
+  expectDraft(result);
+});
+
+check("a multi-year gap through 2028-03 auto-publishes and fills missing months", () => {
+  const incoming = toy({ keys: ["march2028", "alpha"] });
+  const result = classifyToy(toy({ keys: ["alpha"] }), incoming);
+  expectPublish(result, "add");
+  const months = chartMonthsFromRecords(assemble(incoming).records);
+  if (months[0] !== "2025-11" || months[months.length - 1] !== "2028-03") throw new Error(months.join(","));
+  if (!months.includes("2026-12") || !months.includes("2027-01") || !months.includes("2028-03")) {
+    throw new Error(months.join(","));
+  }
+  for (let index = 1; index < months.length; index += 1) {
+    const prev = months[index - 1];
+    const year = Number(prev.slice(0, 4));
+    const month = Number(prev.slice(5, 7));
+    const expected = month === 12 ? `${year + 1}-01` : `${year}-${String(month + 1).padStart(2, "0")}`;
+    if (months[index] !== expected) throw new Error(`gap ${prev} -> ${months[index]}`);
+  }
+});
+
+function expectOutOfRangeChartDraft(key, datetime) {
+  if (isChartMonth(key)) throw new Error(key + " was accepted");
+  if (chartMonthForRecord({ datetime }) !== null) throw new Error(datetime + " produced a chart month");
+  const baseline = chartMonthsFromRecords([{ datetime: "2026-12-15 (HKT)" }, { datetime: "2025-11-19 (HKT)" }]);
+  if (baseline[0] !== "2025-11" || baseline[baseline.length - 1] !== "2026-12") {
+    throw new Error("baseline " + baseline.join(","));
+  }
+  const started = Date.now();
+  const months = chartMonthsFromRecords([
+    { datetime: "2026-12-15 (HKT)" },
+    { datetime: "2025-11-19 (HKT)" },
+    { datetime },
+  ]);
+  if (Date.now() - started > 1000) throw new Error(datetime + " chart derivation hung");
+  if (months.join(",") !== baseline.join(",")) throw new Error(datetime + " changed months: " + months.join(","));
+  if (months.length > 1200) throw new Error(datetime + " expanded to " + months.length);
+  const result = classifyToy(toy({ keys: ["alpha"] }), toy({ keys: [key, "alpha"] }));
+  assertKind(result, "add");
+  expectDraft(result);
+  if (result.blocks[0]?.reason !== "chart-month") throw new Error(JSON.stringify(result.blocks));
+}
+
+check("9999-12-01 is rejected, does not hang, and drafts", () => {
+  expectOutOfRangeChartDraft("year9999", "9999-12-01 (HKT)");
+});
+
+check("9998-12-01 is rejected, does not expand the chart, and drafts", () => {
+  expectOutOfRangeChartDraft("year9998", "9998-12-01 (HKT)");
+});
+
+check("0001-01-01 and 0000-01-01 are rejected and do not corrupt 2025-11 through 2026-12", () => {
+  expectOutOfRangeChartDraft("year0001", "0001-01-01 (HKT)");
+  expectOutOfRangeChartDraft("year0000", "0000-01-01 (HKT)");
 });
 
 check("missing pattern is invalid", () => {
@@ -705,7 +906,7 @@ check("modify, mixed, and chart-month drafts are not dropped when a foreign dige
   const cases = [
     classifyToy(toy(), toy({ summary: "A stated fact, revised." })),
     classifyToy(toy({ keys: ["alpha"] }), toy({ keys: ["beta", "alpha"], summary: "A stated fact, revised." })),
-    classifyToy(toy({ keys: ["alpha"] }), toy({ keys: ["late", "alpha"] })),
+    classifyToy(toy({ keys: ["alpha"] }), toy({ keys: ["undated", "alpha"] })),
   ];
   for (const result of cases) {
     if (plan(result) !== "draft") throw new Error(result.kind + " " + plan(result));
@@ -726,21 +927,21 @@ check("orphan or duplicate record text is a draft even when the cutoff changes",
   const orphan = classify(production, {
     ...shifted,
     register: shifted.register.replace(heading, `${heading}\nQA-INJECTED-LINE-NOT-A-FIELD`),
-  }, { chartMonths: months });
+  });
   assertKind(orphan, "modify");
   if (plan(orphan) !== "draft") throw new Error(plan(orphan));
   if (!orphan.modified.some((item) => item.reasons.includes("raw"))) throw new Error(JSON.stringify(orphan.modified));
   const hidden = classify(production, {
     ...shifted,
     register: shifted.register.replace("- **Summary:**", "- **Summary:** QA HIDDEN FACT\n- **Summary:**"),
-  }, { chartMonths: months });
+  });
   assertKind(hidden, "modify");
   if (plan(hidden) !== "draft") throw new Error(plan(hidden));
   if (!hidden.scanChanged) throw new Error("cutoff change was lost");
   const prose = classify(production, {
     ...shifted,
     summaries: shifted.summaries.replace(/^\*\*紀錄數目：\*\*.*$/m, (line) => `${line} QA count prose`),
-  }, { chartMonths: months });
+  });
   assertKind(prose, "modify");
   if (plan(prose) !== "draft") throw new Error(plan(prose));
 });
@@ -754,7 +955,7 @@ check("glued count-line text is a draft and is not dropped", () => {
   const gluedCutoff = classify(production, {
     ...shifted,
     summaries: glueCountLabel(shifted.summaries),
-  }, { chartMonths: months });
+  });
   assertKind(gluedCutoff, "modify");
   if (plan(gluedCutoff) !== "draft" || !gluedCutoff.preambleChanged || !gluedCutoff.scanChanged) {
     throw new Error(JSON.stringify({ kind: gluedCutoff.kind, plan: plan(gluedCutoff), preamble: gluedCutoff.preambleChanged }));
@@ -762,13 +963,13 @@ check("glued count-line text is a draft and is not dropped", () => {
   const secondTotal = classify(production, {
     ...shifted,
     summaries: shifted.summaries.replace("分為：", "999筆分為："),
-  }, { chartMonths: months });
+  });
   assertKind(secondTotal, "modify");
   if (plan(secondTotal) !== "draft") throw new Error(plan(secondTotal));
   const labelOnly = classify(production, {
     ...production,
     summaries: glueCountLabel(production.summaries),
-  }, { chartMonths: months });
+  });
   assertKind(labelOnly, "modify");
   if (plan(labelOnly) !== "draft") throw new Error(plan(labelOnly));
   const exit = syncExit(plan(labelOnly));
@@ -812,7 +1013,7 @@ check("glued count-line text is a draft and is not dropped", () => {
       .replace("## Records\n", "## Records\n" + zhRecord)
       .replace(/^\*\*紀錄數目：\*\*.*$/m, `**紀錄數目：** ${gluedLine}`),
     presentation: JSON.stringify(presentation, null, 2) + "\n",
-  }, { chartMonths: months });
+  });
   if (plan(added) !== "draft" || added.blocks.length) {
     throw new Error(JSON.stringify({ kind: added.kind, plan: plan(added), blocks: added.blocks, errors: added.errors }));
   }
@@ -826,7 +1027,7 @@ check("a false count before the true count is a draft", () => {
   const alone = classify(production, {
     ...production,
     summaries: duplicateProsecution(production.summaries),
-  }, { chartMonths: months });
+  });
   assertKind(alone, "modify");
   if (plan(alone) !== "draft" || !alone.preambleChanged) throw new Error(JSON.stringify({ kind: alone.kind, plan: plan(alone) }));
   const exit = syncExit(plan(alone));
@@ -836,7 +1037,7 @@ check("a false count before the true count is a draft", () => {
   const withCutoff = classify(production, {
     ...shifted,
     summaries: duplicateProsecution(shifted.summaries),
-  }, { chartMonths: months });
+  });
   assertKind(withCutoff, "modify");
   if (plan(withCutoff) !== "draft" || !withCutoff.scanChanged || !withCutoff.preambleChanged) {
     throw new Error(JSON.stringify({ kind: withCutoff.kind, plan: plan(withCutoff) }));
@@ -845,7 +1046,7 @@ check("a false count before the true count is a draft", () => {
   const masked = classify(production, {
     ...shifted,
     summaries: shifted.summaries.replace(/^\*\*紀錄數目：\*\*.*$/m, (line) => `${line}«TOTAL»`),
-  }, { chartMonths: months });
+  });
   assertKind(masked, "modify");
   if (plan(masked) !== "draft") throw new Error(plan(masked));
 
@@ -885,14 +1086,14 @@ check("a false count before the true count is a draft", () => {
       .replace("## Records\n", "## Records\n" + zhRecord)
       .replace(/^\*\*紀錄數目：\*\*.*$/m, `**紀錄數目：** ${duplicateProsecution(countLine)}`),
     presentation: JSON.stringify(presentation, null, 2) + "\n",
-  }, { chartMonths: months });
+  });
   if (plan(added) !== "draft" || added.kind === "add" || added.blocks.length) {
     throw new Error(JSON.stringify({ kind: added.kind, plan: plan(added), blocks: added.blocks, errors: added.errors }));
   }
   const lastWrong = classify(production, {
     ...production,
     summaries: production.summaries.replace("檢控（prosecution）31", "檢控（prosecution）31、檢控（prosecution）999"),
-  }, { chartMonths: months });
+  });
   assertKind(lastWrong, "invalid");
   if (syncExit(plan(lastWrong)).exitCode !== 1) throw new Error(plan(lastWrong));
 });
@@ -901,7 +1102,7 @@ check("missing or incomplete count lines are invalid and open no pull request", 
   const removed = classify(production, {
     ...production,
     summaries: production.summaries.replace(/^\*\*紀錄數目：\*\*.*\n/m, ""),
-  }, { chartMonths: months });
+  });
   assertKind(removed, "invalid");
   const removedExit = syncExit(plan(removed));
   if (removedExit.exitCode !== 1 || removedExit.openPr) throw new Error(JSON.stringify(removedExit));
@@ -909,7 +1110,7 @@ check("missing or incomplete count lines are invalid and open no pull request", 
   const bare = classify(production, {
     ...production,
     summaries: production.summaries.replace(/^\*\*紀錄數目：\*\*.*$/m, `**紀錄數目：** ${total}筆。QA count prose`),
-  }, { chartMonths: months });
+  });
   assertKind(bare, "invalid");
   const bareExit = syncExit(plan(bare));
   if (bareExit.exitCode !== 1 || bareExit.openPr) throw new Error(JSON.stringify(bareExit));
@@ -1227,16 +1428,16 @@ check("apply scan-time rewrites a stale CALLOUT from the snapshot counts", () =>
 });
 
 check("production snapshot against itself is none", () => {
-  const result = classify(production, production, { chartMonths: months });
+  const result = classify(production, production);
   assertKind(result, "none");
   if (result.blocks.length) throw new Error(JSON.stringify(result.blocks));
-  const second = classify(production, production, { chartMonths: months });
+  const second = classify(production, production);
   if (JSON.stringify(result) !== JSON.stringify(second)) throw new Error("classify is not deterministic");
 });
 
 check("production scan-time only", () => {
   const incoming = shiftScan(production);
-  const result = classify(production, incoming, { chartMonths: months });
+  const result = classify(production, incoming);
   assertKind(result, "scan-time");
   if (plan(result) !== "publish") throw new Error(plan(result));
   if (result.modified.length || result.added.length || result.removed.length || result.preambleChanged) {
@@ -1246,7 +1447,7 @@ check("production scan-time only", () => {
 
 check("production dated update is not add", () => {
   const incoming = withUpdate(production);
-  const result = classify(production, incoming, { chartMonths: months });
+  const result = classify(production, incoming);
   expectPublish(result, "append");
   if (result.added.length || result.removed.length) throw new Error("dated update counted as new or removed");
   if (!result.modified.some((item) => item.appendOnly && item.reasons.includes("update"))) {
@@ -1256,7 +1457,7 @@ check("production dated update is not add", () => {
 
 check("production append with a new record, counts, and scan date auto-merges", () => {
   const incoming = shiftScan(withFixture(withUpdate(production)));
-  const result = classify(production, incoming, { chartMonths: months });
+  const result = classify(production, incoming);
   expectPublish(result, "append");
   if (result.added.length !== 1 || !result.scanChanged || result.preambleChanged || result.removed.length) {
     throw new Error(JSON.stringify({
@@ -1272,24 +1473,60 @@ check("production append with a new record, counts, and scan date auto-merges", 
 
 check("production add-only", () => {
   const incoming = withFixture(production);
-  const result = classify(production, incoming, { chartMonths: months });
+  const result = classify(production, incoming);
   assertKind(result, "add");
   if (plan(result) !== "publish") throw new Error(JSON.stringify({ plan: plan(result), blocks: result.blocks, errors: result.errors }));
   if (result.added.map((item) => item.id).join() !== incoming.id) throw new Error(JSON.stringify(result.added));
+});
+
+check("production 2027-01 official incident auto-publishes", () => {
+  const incoming = withJanuary2027(production);
+  const result = classify(production, incoming);
+  expectPublish(result, "add");
+  if (result.added.map((item) => item.id).join() !== incoming.id) throw new Error(JSON.stringify(result.added));
+  const assembled = assemble(incoming);
+  if (assembled.errors.length) throw new Error(assembled.errors.join("\n"));
+  const months = chartMonthsFromRecords(assembled.records);
+  if (!months.includes("2026-12") || !months.includes("2027-01")) {
+    throw new Error(months.join(","));
+  }
+  const before = chartMonthsFromRecords(assemble(production).records);
+  if (before[before.length - 1] === "2026-12" && months[months.length - 1] !== "2027-01") {
+    throw new Error("chart end " + months[months.length - 1]);
+  }
+});
+
+check("production append with a 2027-01 official incident auto-publishes", () => {
+  const incoming = shiftScan(withJanuary2027(withUpdate(production)));
+  const result = classify(production, incoming);
+  expectPublish(result, "append");
+  if (result.added.length !== 1 || result.added[0].id !== JANUARY_2027_ID) {
+    throw new Error(JSON.stringify(result.added));
+  }
+});
+
+check("production 2027-01 add with a rewrite stays a draft", () => {
+  const rewritten = {
+    ...production,
+    register: production.register.replace("no casualties were reported", "no casualties were reported — rewritten"),
+  };
+  const result = classify(production, withJanuary2027(rewritten));
+  assertKind(result, "mixed");
+  expectDraft(result);
 });
 
 check("production add without count line is invalid", () => {
   const incoming = withFixture(production);
   const original = production.summaries.match(/^\*\*紀錄數目：\*\*.*$/m)[0];
   incoming.summaries = incoming.summaries.replace(/^\*\*紀錄數目：\*\*.*$/m, original);
-  const result = classify(production, incoming, { chartMonths: months });
+  const result = classify(production, incoming);
   assertKind(result, "invalid");
 });
 
 check("production delete, rewrite, and page structure stay drafts", () => {
   const appended = shiftScan(withUpdate(production));
   const withExtra = withFixture(appended);
-  const removed = classify(withExtra, appended, { chartMonths: months });
+  const removed = classify(withExtra, appended);
   assertKind(removed, "modify");
   expectDraft(removed);
   if (removed.removed.map((item) => item.id).join() !== withExtra.id) throw new Error(JSON.stringify(removed.removed));
@@ -1298,7 +1535,7 @@ check("production delete, rewrite, and page structure stay drafts", () => {
     ...production,
     register: production.register.replace("no casualties were reported", "no casualties were reported — rewritten"),
   };
-  const mixed = classify(production, shiftScan(withFixture(rewritten)), { chartMonths: months });
+  const mixed = classify(production, shiftScan(withFixture(rewritten)));
   assertKind(mixed, "mixed");
   expectDraft(mixed);
   if (!mixed.added.length || !mixed.scanChanged || mixed.modified.some((item) => item.appendOnly)) {
@@ -1311,7 +1548,7 @@ check("production delete, rewrite, and page structure stay drafts", () => {
     "Fixture dated line, not an official fact.",
     "Fixture dated line, rewritten.",
   );
-  const history = classify(currentUpdate, shiftScan(withFixture(overwritten)), { chartMonths: months });
+  const history = classify(currentUpdate, shiftScan(withFixture(overwritten)));
   assertKind(history, "mixed");
   expectDraft(history);
   if (history.modified.some((item) => item.appendOnly)) throw new Error(JSON.stringify(history.modified));
@@ -1323,15 +1560,56 @@ check("production delete, rewrite, and page structure stay drafts", () => {
   const structure = classify(production, {
     ...production,
     presentation: JSON.stringify(relabeled, null, 2) + "\n",
-  }, { chartMonths: months });
+  });
   assertKind(structure, "modify");
   expectDraft(structure);
   if (!structure.taxonomy) throw new Error("pattern label not flagged");
 });
 
+if (process.env.SKIP_INTEGRATION !== "1") check("2027-01 add-only fixture publishes and renders in the chart months", () => {
+  const incoming = withJanuary2027(production);
+  const result = classify(production, incoming);
+  expectPublish(result, "add");
+  const dest = fs.mkdtempSync(path.join(os.tmpdir(), "sync-2027-"));
+  fs.cpSync(root, dest, {
+    recursive: true,
+    filter: (src) => {
+      const rel = path.relative(root, src);
+      if (!rel) return true;
+      const top = rel.split(path.sep)[0];
+      return top !== "node_modules" && top !== "dist" && top !== ".git";
+    },
+  });
+  fs.symlinkSync(path.join(root, "node_modules"), path.join(dest, "node_modules"), "dir");
+  applySnapshot(dest, incoming, result);
+  const steps = [
+    ["node", ["scripts/build-data.mjs"]],
+    ["node", [path.join(root, "node_modules/typescript/lib/tsc.js"), "--noEmit"]],
+    ["node", ["--experimental-strip-types", "scripts/test.mjs"]],
+  ];
+  for (const [cmd, args] of steps) {
+    const ran = spawnSync(cmd, args, { cwd: dest, encoding: "utf8" });
+    if (ran.status !== 0) {
+      throw new Error(`${cmd} ${args.join(" ")}\n${(ran.stdout || "").slice(-2500)}\n${(ran.stderr || "").slice(-2500)}`);
+    }
+  }
+  const built = JSON.parse(fs.readFileSync(path.join(dest, "src/data/register.json"), "utf8"));
+  if (built.records.length !== incoming.total) throw new Error("built " + built.records.length);
+  if (built.records[0].id !== incoming.id) throw new Error(built.records[0].id);
+  const months = chartMonthsFromRecords(built.records);
+  if (months[0] !== "2025-11" || months[months.length - 1] !== "2027-01" || !months.includes("2026-12")) {
+    throw new Error("chart months " + months.join(","));
+  }
+  const charts = fs.readFileSync(path.join(dest, "src/components/Charts.tsx"), "utf8");
+  if (!charts.includes("chartMonthsFromRecords") || !charts.includes("chartMonths.map")) {
+    throw new Error("chart renderer is not using the derived month sequence");
+  }
+  fs.rmSync(dest, { recursive: true, force: true });
+});
+
 if (process.env.SKIP_INTEGRATION !== "1") check("add-only fixture passes the data tests", () => {
   const incoming = withFixture(production);
-  const result = classify(production, incoming, { chartMonths: months });
+  const result = classify(production, incoming);
   assertKind(result, "add");
   const dest = fs.mkdtempSync(path.join(os.tmpdir(), "sync-add-"));
   fs.cpSync(root, dest, {

@@ -497,7 +497,7 @@ export function buildDeposit(baselineTexts, livingTexts, options = {}) {
     }
   }
 
-  const classified = classify(baseline.texts, texts, { chartMonths: options.chartMonths });
+  const classified = classify(baseline.texts, texts);
   const decision = plan(classified);
   if (classified.kind === "invalid" || classified.kind === "modify" || classified.kind === "mixed") {
     return {

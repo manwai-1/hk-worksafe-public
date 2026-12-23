@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { BY_ID, RECORDS, data } from "../data";
-import { CHART_MONTHS, monthAxisLabel, recordPeriod } from "../lib/period";
+import { chartMonthsFromRecords, monthAxisLabel, recordPeriod } from "../lib/period";
 import { isOfficialRecord } from "../lib/reported";
 
 const OFFICIAL_ONLY_CAPTION = "只計官方紀錄，已報道新聞不列入。";
@@ -12,25 +12,26 @@ const SERIES = [
 ];
 
 export function Charts() {
+  const chartMonths = useMemo(() => chartMonthsFromRecords(RECORDS), []);
   const monthChart = useMemo(() => {
     const counts = Object.fromEntries(
-      CHART_MONTHS.map((key) => [key, { incident: 0, prosecution: 0, alert: 0 }]),
-    ) as Record<(typeof CHART_MONTHS)[number], { incident: number; prosecution: number; alert: number }>;
+      chartMonths.map((key) => [key, { incident: 0, prosecution: 0, alert: 0 }]),
+    ) as Record<string, { incident: number; prosecution: number; alert: number }>;
     for (const record of RECORDS) {
       if (!isOfficialRecord(record)) continue;
       if (record.type !== "incident" && record.type !== "prosecution" && record.type !== "alert") continue;
       const period = recordPeriod(record.datetime);
       if (!period) continue;
-      const key = `${period.year}-${period.month}` as (typeof CHART_MONTHS)[number];
+      const key = `${period.year}-${period.month}`;
       if (!counts[key]) continue;
       counts[key][record.type] += 1;
     }
     let ceiling = 1;
-    for (const key of CHART_MONTHS) {
+    for (const key of chartMonths) {
       for (const series of SERIES) ceiling = Math.max(ceiling, counts[key][series.key]);
     }
     return { counts, ceiling };
-  }, []);
+  }, [chartMonths]);
 
   const bars = [...data.patternGroups]
     .map((group) => ({
@@ -51,7 +52,7 @@ export function Charts() {
         <p className="caption chart-cue">左右滑動查看其他月份</p>
         <div className="chart-scroll" role="region" aria-labelledby="month-chart-heading" tabIndex={0}>
           <div className="chart" aria-hidden="true">
-            {CHART_MONTHS.map((key) => (
+            {chartMonths.map((key) => (
               <div className="month-col" key={key}>
                 <div className="month-bars">
                   {SERIES.map((series) => {
