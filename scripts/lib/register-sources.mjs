@@ -855,7 +855,6 @@ export function plan(result) {
   if (result.kind === "invalid") return "fail";
   if (result.kind === "none") return "noop";
   if (result.blocks.length > 0) return "draft";
-  if (result.added.some((item) => item.status === "reported")) return "draft";
   if (result.kind === "add" || result.kind === "scan-time" || result.kind === "append") return "publish";
   return "draft";
 }

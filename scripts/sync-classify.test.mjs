@@ -1081,7 +1081,7 @@ check("reported row with an invented official source is invalid", () => {
   if (!pressResult.errors.some((error) => error.includes("含官方勞工處來源"))) throw new Error(pressResult.errors.join("\n"));
 });
 
-check("adding a reported id is draft and is not auto-merged", () => {
+check("adding a reported id is add-only and auto-merges", () => {
   const current = toy({ keys: ["alpha"] });
   const incoming = toy({
     keys: ["news", "alpha"],
@@ -1089,8 +1089,7 @@ check("adding a reported id is draft and is not auto-merged", () => {
     status: "fetched（2026-11-21 香港時間）",
   });
   const result = classifyToy(current, incoming);
-  assertKind(result, "add");
-  if (plan(result) !== "draft") throw new Error(plan(result));
+  expectPublish(result, "add");
   if (result.added.length !== 1 || result.added[0].status !== "reported" || result.added[0].id !== "2026-11-15-reported-fixture") {
     throw new Error(JSON.stringify(result.added));
   }
@@ -1099,6 +1098,50 @@ check("adding a reported id is draft and is not auto-merged", () => {
   }
   const exit = syncExit(plan(result));
   if (exit.exitCode !== null || !exit.openPr) throw new Error(JSON.stringify(exit));
+});
+
+check("append-only dated update with a new reported record auto-merges", () => {
+  const current = toy({ keys: ["alpha"] });
+  const incoming = withRestatedCount(toy({
+    keys: ["news", "alpha"],
+    update: true,
+    scan: "2026-11-21 09:10",
+    status: "fetched（2026-11-21 香港時間）",
+  }));
+  const result = classifyToy(current, incoming);
+  expectPublish(result, "append");
+  if (result.added.length !== 1 || result.added[0].status !== "reported") {
+    throw new Error(JSON.stringify(result.added));
+  }
+  if (!result.modified.length || !result.modified.every((item) => item.appendOnly)) {
+    throw new Error(JSON.stringify(result.modified));
+  }
+});
+
+check("reported add with a rewrite, deletion, or page-structure change stays a draft", () => {
+  const rewritten = classifyToy(
+    toy({ keys: ["alpha"] }),
+    toy({ keys: ["news", "alpha"], summary: "A stated fact, revised." }),
+  );
+  assertKind(rewritten, "mixed");
+  expectDraft(rewritten);
+  if (!rewritten.added.some((item) => item.status === "reported")) throw new Error(JSON.stringify(rewritten.added));
+
+  const deleted = classifyToy(
+    toy({ keys: ["alpha", "beta"] }),
+    toy({ keys: ["news", "alpha"] }),
+  );
+  assertKind(deleted, "mixed");
+  expectDraft(deleted);
+  if (deleted.removed.map((item) => item.id).join() !== "2026-11-02-beta") throw new Error(JSON.stringify(deleted.removed));
+
+  const reordered = classifyToy(
+    toy({ keys: ["alpha", "beta"] }),
+    toy({ keys: ["news", "beta", "alpha"] }),
+  );
+  assertKind(reordered, "mixed");
+  expectDraft(reordered);
+  if (!reordered.orderChanged) throw new Error("order not flagged");
 });
 
 check("official-only add is still auto-merge", () => {

@@ -71,27 +71,26 @@ Records are compared by id. A dated progress update on an existing record is not
 | Kind | Meaning | Plan |
 | --- | --- | --- |
 | `none` | Parsed snapshot matches `main` | Exit 0. No commit. |
-| `add` | New ids only. Existing bodies, relative order, pattern labels, and non-scan prose are unchanged. Derived counts may change so they match the records. | Publish after CI and auto-merge when every new id is `official` or `updated`. A new `reported` id is a draft and is not auto-merged. |
-| `append` | Existing records changed only by appended dated update lines. The snapshot may also add new ids and may update derived counts, statistics, or scan-date metadata. | Publish after CI and auto-merge when no new id is `reported`. A new `reported` id is a draft and is not auto-merged. |
+| `add` | New ids only. Existing bodies, relative order, pattern labels, and non-scan prose are unchanged. Derived counts may change so they match the records. | Publish after CI and auto-merge, including when a new id is `reported`. |
+| `append` | Existing records changed only by appended dated update lines. The snapshot may also add new ids and may update derived counts, statistics, or scan-date metadata. | Publish after CI and auto-merge, including when a new id is `reported`. |
 | `scan-time` | Only scan-date metadata, derived counts, or statistics changed. No record body change. | Publish after CI. Auto-merge. |
 | `modify` | An existing record’s historical text was rewritten, a record was removed, or page structure changed, and no new id was added. | Draft pull request. No auto-merge. |
 | `mixed` | At least one new id and at least one real modification or removal. An append plus a new id is `append`, not `mixed`. | Draft pull request. The body lists both. No auto-merge. |
 | `invalid` | The snapshot cannot be assembled (count mismatch, missing id, title or type mismatch, an official source URL missing from `presentation.json`, a `reported` record without a named dated news URL, a `reported` record that contains an official Labour Department source, an unknown status, record with no pattern group, bad JSON, missing cutoff). | Exit 1. No commit and no pull request. |
 
-Auto-merge (a normal pull request, not a draft) when the snapshot only does any combination of these, and adds no `reported` id:
+Auto-merge (a normal pull request, not a draft) when the snapshot only does any combination of these:
 
-- adds new official records (`status` `official` or `updated`)
+- adds new records (`status` `official`, `updated`, or `reported`)
 - appends dated progress updates to existing records
 - updates derived counts, statistics, or scan-date metadata
 
 Open a draft for the owner’s manual approval when the snapshot does any of these, even if it also adds records, appends updates, or refreshes counts and scan dates:
 
-- adds any id whose status is `reported`
 - deletes any record
 - rewrites or overwrites existing historical text
 - changes page structure or logic
 
-Adding a `reported` id is a draft and is not auto-merged, even when the diff is otherwise add-only or append-only and also updates derived counts or the cutoff. Adding official records, append-only dated updates, and scan-time metadata still auto-merge when they meet the rules above and the snapshot includes no new `reported` id. `nOfficial` counts `official` and `updated`. `nReported` counts `reported`. `total` is `nOfficial + nReported`. Any other status is unknown: the snapshot is `invalid`, and that status is not counted as 官方.
+Adding a `reported` id follows the same publish path as adding an official id when the diff is otherwise add-only or append-only and also updates derived counts or the cutoff. A `reported` record still has to pass the named, dated news-source checks; a missing citation or an official Labour Department source is `invalid`. `nOfficial` counts `official` and `updated`. `nReported` counts `reported`. `total` is `nOfficial + nReported`. Any other status is unknown: the snapshot is `invalid`, and that status is not counted as 官方.
 
 Append-only means the previous record text stays byte-identical. The new text is only dated update lines: a new field whose key starts with `Update`, is not `Updates`, and contains a `YYYY-MM-DD` date, or extra lines at the end of an existing update field where that field’s previous text is a byte-identical prefix and each added line contains a `YYYY-MM-DD` date. Those new lines come after every historical update line, or immediately before `Status` / `ZH source status` when that does not push a historical update line backward. `ZH source status` may change in the same record; that stamp is scan metadata. An undated update line, a line inserted before historical text, an edited or deleted earlier update, or any other change to an earlier line is not append-only.
 
@@ -139,7 +138,7 @@ The register caption uses `RECORDS.length`. `HEADER_LINE` and `CALLOUT` take `{t
 
 ## Merge rules
 
-Publish (`add` or `append` with no chart-month block and no new `reported` id, or `scan-time`):
+Publish (`add` or `append` with no chart-month block, or `scan-time`):
 
 1. Run `npm test` and `npm run build` on the snapshot branch.
 2. If either fails, do not push and exit 1.
@@ -148,7 +147,7 @@ Publish (`add` or `append` with no chart-month block and no new `reported` id, o
 
 A push made with the default `GITHUB_TOKEN` does not trigger `pages.yml`’s `on: push`. The dispatch uses the workflow file that is already on `main`. This repository’s Pages deploy steps are not edited.
 
-Draft (`modify`, `mixed`, a chart-month block, or any new `reported` id):
+Draft (`modify`, `mixed`, or a chart-month block):
 
 1. Run the same CI commands and record the result in the pull request body.
 2. Open a draft pull request. Do not enable auto-merge, do not request reviewers, and do not mention anyone.
@@ -157,7 +156,7 @@ Idempotency:
 
 - The snapshot digest is the SHA-256 of the three LF-normalized files. The pull request body contains `Snapshot-Digest: <hex>`.
 - Auto-merge and the Pages dispatch run only for a pull request that this repository opened from `sync/data-<first 12 hex>-…`, whose head is in this repository, and whose three source files hash to that same digest. A digest string in any other pull request, including another repository or an unrelated branch, is ignored.
-- For `modify`, `mixed`, a chart-month block, and any new `reported` id, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest. A delete, a rewrite of earlier text, or a page-structure change stays on that draft path even when the same snapshot also adds records or appends dated updates. `append` is a publish kind: it opens a normal pull request and is offered to auto-merge.
+- For `modify`, `mixed`, and a chart-month block, the run still opens or updates the draft on that sync branch and does not auto-merge, even if some other pull request body already contains the digest. A delete, a rewrite of earlier text, or a page-structure change stays on that draft path even when the same snapshot also adds records or appends dated updates. `append` is a publish kind: it opens a normal pull request and is offered to auto-merge.
 - A non-draft publish pull request that passes the checks above is offered to auto-merge again on the next run. Drafts are updated in place and are not auto-merged.
 - After merge, the next run classifies `none`.
 - If `main` was merged and Pages was not dispatched, the next run sees a `sync:` commit with no Pages run for that SHA and dispatches `pages.yml` once.
