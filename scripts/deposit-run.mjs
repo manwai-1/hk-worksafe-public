@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { chartMonthsFrom, loadTexts, SNAPSHOT_FILES } from "./lib/register-sources.mjs";
+import { loadTexts, SNAPSHOT_FILES } from "./lib/register-sources.mjs";
 import { buildDeposit, chooseBaseline, DEPOSIT_BRANCH, LIVING_BRANCH } from "./lib/deposit.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -22,10 +22,6 @@ function must(command, args) {
     throw new Error(`${command} ${args.join(" ")} 失敗\n${result.stderr || result.stdout || ""}`);
   }
   return result.stdout || "";
-}
-
-function chartMonths() {
-  return chartMonthsFrom(fs.readFileSync(path.join(repoRoot, "src/lib/period.ts"), "utf8"));
 }
 
 function writeTexts(dir, texts) {
@@ -78,7 +74,7 @@ function main() {
   const outDir = arg("--out-dir");
   if (baselineDir || livingDir || outDir) {
     if (!baselineDir || !livingDir) throw new Error("--baseline-dir 與 --living-dir 要一併使用");
-    const result = buildDeposit(loadTexts(baselineDir), loadTexts(livingDir), { chartMonths: chartMonths() });
+    const result = buildDeposit(loadTexts(baselineDir), loadTexts(livingDir));
     if (outDir && result.action === "deposit") writeTexts(outDir, result.texts);
     console.log(JSON.stringify({
       action: result.action,
@@ -119,7 +115,7 @@ function main() {
   const verifiedRef = fetchBranch(DEPOSIT_BRANCH);
   const verifiedTexts = verifiedRef ? readRemoteTexts(verifiedRef) : null;
   const chosen = chooseBaseline(mainTexts, verifiedTexts);
-  const result = buildDeposit(chosen.bundle.texts, living, { chartMonths: chartMonths() });
+  const result = buildDeposit(chosen.bundle.texts, living);
   console.log("基準：" + chosen.source);
   console.log(report(result));
   if (chosen.notes) for (const note of chosen.notes) console.log("note: " + note);

@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import {
   SNAPSHOT_FILES,
   applySnapshot,
-  chartMonthsFrom,
   classify,
   isSafeRef,
   bodyHasSnapshotDigest,
@@ -39,10 +38,6 @@ function must(command, args) {
     throw new Error(`${command} ${args.join(" ")} 失敗\n${result.stderr || result.stdout || ""}`);
   }
   return result.stdout || "";
-}
-
-function chartMonths() {
-  return chartMonthsFrom(fs.readFileSync(path.join(repoRoot, "src/lib/period.ts"), "utf8"));
 }
 
 function commitSubject(result) {
@@ -219,7 +214,7 @@ function readSnapshot(ref) {
 
 function main() {
   if (process.argv.includes("--self-check")) {
-    const result = classify(loadTexts(repoRoot), loadTexts(repoRoot), { chartMonths: chartMonths() });
+    const result = classify(loadTexts(repoRoot), loadTexts(repoRoot));
     const decision = plan(result);
     console.log(JSON.stringify({ kind: result.kind, plan: decision, errors: result.errors, blocks: result.blocks }));
     process.exit(result.kind === "none" && decision === "noop" && result.blocks.length === 0 ? 0 : 1);
@@ -229,7 +224,7 @@ function main() {
   const incomingDir = arg("--incoming-dir");
   if (currentDir || incomingDir) {
     if (!currentDir || !incomingDir) throw new Error("--current-dir 與 --incoming-dir 要一併使用");
-    const result = classify(loadTexts(currentDir), loadTexts(incomingDir), { chartMonths: chartMonths() });
+    const result = classify(loadTexts(currentDir), loadTexts(incomingDir));
     console.log(JSON.stringify({
       plan: plan(result),
       kind: result.kind,
@@ -270,7 +265,7 @@ function main() {
 
   const current = loadTexts(repoRoot);
   const incoming = readSnapshot(snapshot);
-  const result = classify(current, incoming, { chartMonths: chartMonths() });
+  const result = classify(current, incoming);
   const decision = plan(result);
   console.log(summarize(result));
   console.log("合併路徑：" + decision);
