@@ -1,4 +1,11 @@
-export { CHART_MONTH_START, chartMonthsFromRecords } from "./chart-months.mjs";
+export {
+  CHART_MONTH_START,
+  MAX_CHART_MONTHS,
+  MAX_CHART_YEAR,
+  MIN_CHART_YEAR,
+  chartMonthForRecord,
+  chartMonthsFromRecords,
+} from "./chart-months.mjs";
 
 const MONTH_FROM_NAME: Record<string, string> = {
   january: "01",

@@ -1,7 +1,12 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { chartMonthsFromRecords, isChartMonth, periodKey as chartPeriodKey } from "../../src/lib/chart-months.mjs";
+import {
+  chartMonthForRecord,
+  chartMonthsFromRecords,
+  isChartMonth,
+  periodKey as chartPeriodKey,
+} from "../../src/lib/chart-months.mjs";
 import { metaDescriptionFromHeader } from "../../src/lib/meta-description.mjs";
 
 export const SNAPSHOT_BRANCH = "incoming/verified";
@@ -140,7 +145,7 @@ export function periodKey(datetime) {
   return chartPeriodKey(datetime);
 }
 
-export { chartMonthsFromRecords };
+export { chartMonthForRecord, chartMonthsFromRecords, isChartMonth };
 
 export function isSafeRef(ref) {
   return (
@@ -732,9 +737,9 @@ function chartBlocks(incoming) {
   for (const record of incoming.records) {
     if (record.status === "reported") continue;
     if (!["incident", "prosecution", "alert"].includes(record.type)) continue;
-    const period = periodKey(record.heading);
-    if (!period || !isChartMonth(period) || !chartMonths.includes(period)) {
-      blocks.push({ id: record.id, reason: "chart-month", period: period || "" });
+    const period = chartMonthForRecord(record);
+    if (!period || !chartMonths.includes(period)) {
+      blocks.push({ id: record.id, reason: "chart-month", period: periodKey(record.heading) || "" });
     }
   }
   return blocks;

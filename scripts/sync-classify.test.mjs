@@ -7,8 +7,10 @@ import { fileURLToPath } from "node:url";
 import {
   applySnapshot,
   assemble,
+  chartMonthForRecord,
   chartMonthsFromRecords,
   classify,
+  isChartMonth,
   formatCountLine,
   isSafeRef,
   loadTexts,
@@ -125,6 +127,61 @@ function toy(options = {}) {
       summary: "An undated fixture fact.",
       zhSummary: "一宗沒有可歸入月份的測試事實。",
       date: "Date not stated (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year9999: {
+      id: "9999-12-01-fixture",
+      type: "incident",
+      titleEn: "Year 9999 fixture",
+      titleZh: "九九九九年測試",
+      href: "https://example.com/year-9999",
+      summary: "A year 9999 fixture fact.",
+      zhSummary: "一宗九九九九年的測試事實。",
+      date: "9999-12-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year9998: {
+      id: "9998-12-01-fixture",
+      type: "incident",
+      titleEn: "Year 9998 fixture",
+      titleZh: "九九九八年測試",
+      href: "https://example.com/year-9998",
+      summary: "A year 9998 fixture fact.",
+      zhSummary: "一宗九九九八年的測試事實。",
+      date: "9998-12-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year0001: {
+      id: "0001-01-01-fixture",
+      type: "incident",
+      titleEn: "Year 0001 fixture",
+      titleZh: "元年測試",
+      href: "https://example.com/year-0001",
+      summary: "A year 0001 fixture fact.",
+      zhSummary: "一宗元年的測試事實。",
+      date: "0001-01-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    year0000: {
+      id: "0000-01-01-fixture",
+      type: "incident",
+      titleEn: "Year 0000 fixture",
+      titleZh: "零年測試",
+      href: "https://example.com/year-0000",
+      summary: "A year 0000 fixture fact.",
+      zhSummary: "一宗零年的測試事實。",
+      date: "0000-01-01 (HKT)",
+      status: "fetched（2026-11-20 香港時間）",
+    },
+    march2028: {
+      id: "2028-03-15-fixture",
+      type: "incident",
+      titleEn: "March 2028 fixture",
+      titleZh: "二零二八年三月測試",
+      href: "https://example.com/march-2028",
+      summary: "A March 2028 fixture fact.",
+      zhSummary: "一宗二零二八年三月的測試事實。",
+      date: "2028-03-15 (HKT)",
       status: "fetched（2026-11-20 香港時間）",
     },
     gamma: {
@@ -654,6 +711,59 @@ check("a 2027-01 add with a rewrite stays a draft", () => {
   const result = classifyToy(toy(), toy({ keys: ["january2027", "alpha"], summary: "A stated fact, revised." }));
   assertKind(result, "mixed");
   expectDraft(result);
+});
+
+check("a multi-year gap through 2028-03 auto-publishes and fills missing months", () => {
+  const incoming = toy({ keys: ["march2028", "alpha"] });
+  const result = classifyToy(toy({ keys: ["alpha"] }), incoming);
+  expectPublish(result, "add");
+  const months = chartMonthsFromRecords(assemble(incoming).records);
+  if (months[0] !== "2025-11" || months[months.length - 1] !== "2028-03") throw new Error(months.join(","));
+  if (!months.includes("2026-12") || !months.includes("2027-01") || !months.includes("2028-03")) {
+    throw new Error(months.join(","));
+  }
+  for (let index = 1; index < months.length; index += 1) {
+    const prev = months[index - 1];
+    const year = Number(prev.slice(0, 4));
+    const month = Number(prev.slice(5, 7));
+    const expected = month === 12 ? `${year + 1}-01` : `${year}-${String(month + 1).padStart(2, "0")}`;
+    if (months[index] !== expected) throw new Error(`gap ${prev} -> ${months[index]}`);
+  }
+});
+
+function expectOutOfRangeChartDraft(key, datetime) {
+  if (isChartMonth(key)) throw new Error(key + " was accepted");
+  if (chartMonthForRecord({ datetime }) !== null) throw new Error(datetime + " produced a chart month");
+  const baseline = chartMonthsFromRecords([{ datetime: "2026-12-15 (HKT)" }, { datetime: "2025-11-19 (HKT)" }]);
+  if (baseline[0] !== "2025-11" || baseline[baseline.length - 1] !== "2026-12") {
+    throw new Error("baseline " + baseline.join(","));
+  }
+  const started = Date.now();
+  const months = chartMonthsFromRecords([
+    { datetime: "2026-12-15 (HKT)" },
+    { datetime: "2025-11-19 (HKT)" },
+    { datetime },
+  ]);
+  if (Date.now() - started > 1000) throw new Error(datetime + " chart derivation hung");
+  if (months.join(",") !== baseline.join(",")) throw new Error(datetime + " changed months: " + months.join(","));
+  if (months.length > 1200) throw new Error(datetime + " expanded to " + months.length);
+  const result = classifyToy(toy({ keys: ["alpha"] }), toy({ keys: [key, "alpha"] }));
+  assertKind(result, "add");
+  expectDraft(result);
+  if (result.blocks[0]?.reason !== "chart-month") throw new Error(JSON.stringify(result.blocks));
+}
+
+check("9999-12-01 is rejected, does not hang, and drafts", () => {
+  expectOutOfRangeChartDraft("year9999", "9999-12-01 (HKT)");
+});
+
+check("9998-12-01 is rejected, does not expand the chart, and drafts", () => {
+  expectOutOfRangeChartDraft("year9998", "9998-12-01 (HKT)");
+});
+
+check("0001-01-01 and 0000-01-01 are rejected and do not corrupt 2025-11 through 2026-12", () => {
+  expectOutOfRangeChartDraft("year0001", "0001-01-01 (HKT)");
+  expectOutOfRangeChartDraft("year0000", "0000-01-01 (HKT)");
 });
 
 check("missing pattern is invalid", () => {

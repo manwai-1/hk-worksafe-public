@@ -112,7 +112,7 @@ const registerSource = read("src/components/RegisterLayer.tsx");
 const appSource = read("src/App.tsx");
 const followSource = read("src/components/FollowLayer.tsx");
 
-const { chartMonthsFromRecords } = await import("../src/lib/chart-months.mjs");
+const { chartMonthForRecord, chartMonthsFromRecords, isChartMonth } = await import("../src/lib/chart-months.mjs");
 const chartMonths = chartMonthsFromRecords(data.records);
 const sums = { incident: 0, prosecution: 0, alert: 0 };
 for (const [key, counts] of Object.entries(monthCounts)) {
@@ -144,6 +144,18 @@ if (extendedMonths[extendedMonths.length - 1] !== nextKey || !extendedMonths.inc
 const january2027Months = chartMonthsFromRecords([...data.records, { datetime: "2027-01-15 (HKT)" }]);
 if (!january2027Months.includes("2027-01") || !january2027Months.includes("2026-12")) {
   fail("加入 2027-01 後趨勢圖月份未包含該月：" + january2027Months.join(","));
+}
+for (const bad of ["9999-12", "9998-12", "0001-01", "0000-01", "2101-01", "1999-12"]) {
+  if (isChartMonth(bad)) fail("超出範圍的圖表月份被接受：" + bad);
+}
+for (const bad of ["9999-12-01 (HKT)", "9998-12-01 (HKT)", "0001-01-01 (HKT)", "0000-01-01 (HKT)"]) {
+  if (chartMonthForRecord({ datetime: bad }) !== null) fail("超出範圍的紀錄月份未被拒絕：" + bad);
+  const guarded = chartMonthsFromRecords([...data.records, { datetime: bad }]);
+  if (guarded.join(",") !== chartMonths.join(",")) fail("超出範圍的紀錄改變了圖表月份：" + bad);
+  if (guarded.length > 1200) fail("圖表月份超過上限：" + guarded.length);
+}
+if (!isChartMonth("2027-01") || !isChartMonth("2026-12") || !isChartMonth("2000-01") || !isChartMonth("2100-12")) {
+  fail("有效圖表月份被拒絕");
 }
 if (chartsSource.includes(".reverse(") || chartsSource.includes("TABLE_MONTHS")) fail("趨勢圖反轉了月份陣列");
 if (!chartsSource.includes("chartMonths.map") || !chartsSource.includes("chartMonthsFromRecords")) fail("趨勢圖未按時間順序繪製");

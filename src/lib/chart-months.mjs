@@ -15,6 +15,9 @@ const MONTH_FROM_NAME = {
 
 /** First month of the published chart. Later snapshots keep this start unless a record is earlier. */
 export const CHART_MONTH_START = "2025-11";
+export const MIN_CHART_YEAR = 2000;
+export const MAX_CHART_YEAR = 2100;
+export const MAX_CHART_MONTHS = 1200;
 
 export function periodKey(datetime) {
   const iso = String(datetime).match(/^(\d{4})-(\d{2})/);
@@ -27,8 +30,18 @@ export function periodKey(datetime) {
   return month ? `${named[2]}-${month}` : null;
 }
 
+function parseChartMonth(key) {
+  if (typeof key !== "string") return null;
+  const match = key.match(/^(\d{4})-(0[1-9]|1[0-2])$/);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  if (year < MIN_CHART_YEAR || year > MAX_CHART_YEAR) return null;
+  return { year, month };
+}
+
 export function isChartMonth(key) {
-  return typeof key === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(key);
+  return parseChartMonth(key) !== null;
 }
 
 function recordDatetime(record) {
@@ -36,31 +49,45 @@ function recordDatetime(record) {
   return record.datetime || record.heading || "";
 }
 
-function nextMonth(key) {
-  let year = Number(key.slice(0, 4));
-  let month = Number(key.slice(5, 7)) + 1;
-  if (month === 13) {
-    year += 1;
-    month = 1;
-  }
-  return `${year}-${String(month).padStart(2, "0")}`;
+export function chartMonthForRecord(record) {
+  const datetime = typeof record === "string" ? record : recordDatetime(record);
+  const key = periodKey(datetime);
+  return isChartMonth(key) ? key : null;
+}
+
+function monthIndex(year, month) {
+  return year * 12 + (month - 1);
+}
+
+function formatChartMonth(index) {
+  const year = Math.floor(index / 12);
+  const month = (index % 12) + 1;
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}`;
 }
 
 /**
  * Continuous YYYY-MM sequence from the earliest chart/register month through the
- * latest parseable record month. Existing months stay in the sequence; a later
- * record such as 2027-01 extends the end.
+ * latest in-range record month. Existing months stay in the sequence; a later
+ * record such as 2027-01 extends the end. Years outside 2000–2100 are ignored.
  */
 export function chartMonthsFromRecords(records) {
-  let start = CHART_MONTH_START;
-  let end = CHART_MONTH_START;
+  const startParsed = parseChartMonth(CHART_MONTH_START);
+  let startIdx = monthIndex(startParsed.year, startParsed.month);
+  let endIdx = startIdx;
   for (const record of records || []) {
-    const key = periodKey(recordDatetime(record));
-    if (!isChartMonth(key)) continue;
-    if (key < start) start = key;
-    if (key > end) end = key;
+    const key = chartMonthForRecord(record);
+    const parsed = parseChartMonth(key);
+    if (!parsed) continue;
+    const index = monthIndex(parsed.year, parsed.month);
+    if (index < startIdx) startIdx = index;
+    if (index > endIdx) endIdx = index;
+  }
+  if (endIdx - startIdx + 1 > MAX_CHART_MONTHS) {
+    endIdx = startIdx + MAX_CHART_MONTHS - 1;
   }
   const months = [];
-  for (let key = start; key <= end; key = nextMonth(key)) months.push(key);
+  for (let index = startIdx; index <= endIdx; index += 1) {
+    months.push(formatChartMonth(index));
+  }
   return months;
 }
