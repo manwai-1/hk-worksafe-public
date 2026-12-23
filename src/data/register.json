@@ -1,6 +1,109 @@
 {
   "records": [
     {
+      "id": "2026-12-23-tseung-kwan-o-fatal-work-accident",
+      "datetime": "2026-12-23, afternoon (HKT; official Labour Department press release issued 15:03 HKT; Police alerted at 13:28 HKT per HK01 and Oriental Daily)",
+      "type": "incident",
+      "titleEn": "Labour Department investigates fatal work accident in Tseung Kwan O",
+      "titleZh": "勞工處調查將軍澳致命工作意外",
+      "summaryEn": "Official Labour Department press releases state that the Labour Department (LD) is investigating a fatal work accident that happened in Tseung Kwan O on the afternoon of 23 December 2026 in which a man died, and that the LD immediately deployed staff to the scene upon receiving a report to investigate its cause. The official releases do not state the street address, the deceased's age or employer, or the mechanism of the accident. Attributed dated news reports supply further details not confirmed by the LD: RTHK Chinese, HK01 and Oriental Daily report the location as a construction site at 1 Pak Shing Kok Road (百勝角路1號), Tseung Kwan O, with Police alerted at 13:28 HKT (or around 1:30 pm) and the male worker certified dead at the scene. RTHK English reports he was caught in a crane and notes photos showing the crane's jib appeared to have snapped, whereas HK01 notes a red crane component lay on the ground and states it was not yet known whether it had snapped or collapsed during installation. Oriental Daily (quoting the chief executive of the Association for the Rights of Industrial Accidents Victims, Siu Sin-man 蕭倩文) states the site is a Housing Department public housing construction site on the final day of foundation works, and that the deceased, a 51-year-old employee of a third-tier crane-dismantling subcontractor (三判拆機公司), was standing at the rear of a crawler crane during boom dismantling when a rotating pulley was suspected to have caught his clothing and pulled him in. Oriental Daily also quotes Hong Kong Construction Industry Employees General Union officer Ng Wai-leung (吳偉樑) saying the crane was being moved backward to dismantle counterweights and the worker's clothing or gear was suspected to have caught on the rear body of the machine.",
+      "summaryZh": "勞工處現正調查今日（十二月二十三日）下午在將軍澳發生的一宗致命工作意外，意外中一名男子死亡。勞工處接報後已即時派員到現場，現正就意外原因展開調查。官方新聞公報於2026年12月23日（星期三）香港時間15時03分發出。官方公報未列明街道地址、死者年齡、僱主名稱或意外經過。同日註有日期的新聞報道（非勞工處確認）補充：香港電台中文新聞（14時19分、15時20分）、香港01（13時54分刊登、15時07分更新）及東方日報（13時49分）均指事發地點為將軍澳百勝角路1號地盤，警方於下午1時28分（或近1時半）接報，男工當場證實死亡；東方日報引述工業傷亡權益會總幹事蕭倩文指，現場為房屋署公營房屋地盤，涉事地基工程最後一日，51歲三判拆機公司男工在拆卸履帶式起重機吊臂期間站於機尾，懷疑衣物被轉動中的滑輪捲入；另引述香港建造業總工會吳偉樑指機器向後移動拆卸壓重物期間，疑衣物或掛件勾到機身。香港01指現場一個紅色起重機組件倒地，未知是斷開還是安裝時塌下；香港電台英文報道（15時07分）稱吊臂似乎折斷。上述現場及經過詳情未獲勞工處官方公報證實。",
+      "legalEn": "None stated in the official Labour Department press releases.",
+      "legalZh": "官方中文公報未列明法例、章次或條次。",
+      "sourceNote": "",
+      "status": "official",
+      "officialSource": "Government of the Hong Kong Special Administrative Region, press release (Labour Department), issued at 15:03 HKT on 23 December 2026. English: https://www.info.gov.hk/gia/general/202612/23/P2026122300423.htm Chinese: https://www.info.gov.hk/gia/general/202612/23/P2026122300422.htm Attributed dated news reports supplying site and mechanism context not stated in the official press release: RTHK Chinese, 23 December 2026, 14:19 HKT: https://news.rthk.hk/rthk/ch/component/k2/1882582-20261223.htm RTHK Chinese, 23 December 2026, 15:20 HKT: https://news.rthk.hk/rthk/ch/component/k2/1882590-20261223.htm RTHK English, 23 December 2026, 15:07 HKT: https://news.rthk.hk/rthk/en/component/k2/1882585-20261223.htm HK01, by 馬耀文, published 23 December 2026 at 13:54 HKT, updated at 15:07 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60425057/%E5%B0%87%E8%BB%8D%E6%BE%B3%E5%9C%B0%E7%9B%A4%E7%94%B7%E5%B7%A5%E8%A2%AB%E5%9B%B0%E8%B5%B7%E9%87%8D%E6%A9%9F-%E7%95%B6%E5%A0%B4%E4%B8%8D%E6%B2%BB Oriental Daily (on.cc), published 23 December 2026 at 13:49 HKT: https://hk.on.cc/hk/bkn/cnt/news/20261223/bkn-20261223134929286-1223_00822_001.html Wen Wei Po, by 蕭景源, published 23 December 2026 at 15:08 HKT: https://www.wenweipo.com/a/202612/23/AP6b2b7377e4b005bed4cb003b.html",
+      "updatesEn": [],
+      "updatesZh": [],
+      "sources": [
+        {
+          "title": "HKSAR Government press release (Labour Department, English), issued 23 December 2026, 15:03 HKT",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/23/P2026122300423.htm"
+        },
+        {
+          "title": "香港特別行政區政府新聞公報（勞工處，中文），2026年12月23日15時03分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/23/P2026122300422.htm"
+        },
+        {
+          "title": "RTHK Chinese report (1882582), published 14:19 HKT, 23 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882582-20261223.htm"
+        },
+        {
+          "title": "RTHK Chinese report (1882590), published 15:20 HKT, 23 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882590-20261223.htm"
+        },
+        {
+          "title": "RTHK English report (1882585), published 15:07 HKT, 23 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/en/component/k2/1882585-20261223.htm"
+        },
+        {
+          "title": "HK01 report (Chinese), by 馬耀文, published 13:54 HKT, updated 15:07 HKT, 23 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60425057/%E5%B0%87%E8%BB%8D%E6%BE%B3%E5%9C%B0%E7%9B%A4%E7%94%B7%E5%B7%A5%E8%A2%AB%E5%9B%B0%E8%B5%B7%E9%87%8D%E6%A9%9F-%E7%95%B6%E5%A0%B4%E4%B8%8D%E6%B2%BB"
+        },
+        {
+          "title": "Oriental Daily (on.cc) report (Chinese), published 13:49 HKT, 23 December 2026",
+          "site": "hk.on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261223/bkn-20261223134929286-1223_00822_001.html"
+        },
+        {
+          "title": "Wen Wei Po report (Chinese), by 蕭景源, published 15:08 HKT, 23 December 2026",
+          "site": "wenweipo.com",
+          "href": "https://www.wenweipo.com/a/202612/23/AP6b2b7377e4b005bed4cb003b.html"
+        }
+      ],
+      "patternKey": "plant"
+    },
+    {
+      "id": "2026-12-22-tungchung-road-van-collision",
+      "datetime": "2026-12-22, about 08:00 HKT (official Police press release; HK01, Dimsum Daily and SCMP stated about 08:05 HKT)",
+      "type": "incident",
+      "titleEn": "Fatal head-on collision on Tung Chung Road, Lantau South, killing a 59-year-old female maintenance worker travelling to work in an employer-provided light goods vehicle",
+      "titleZh": "大嶼山南致命交通意外；東涌道車禍｜貨van為公司車接工人上班　慘死59歲婦任職維修雜工",
+      "summaryEn": "At about 8 am on 22 December 2026, a light goods vehicle (LGV) and a private car collided on Tung Chung Road (東涌道) near Lantau South Country Park (南大嶼郊野公園). According to the official Police press releases (issued 19:21 HKT), the LGV, driven by a 76-year-old man towards Mui Wo, reportedly lost control and rammed into a private car travelling towards Tung Chung driven by a 49-year-old woman; a 59-year-old female LGV passenger was trapped, rescued by firemen, rushed unconscious to North Lantau Hospital with no superficial injury, and certified dead at 09:23 HKT. Also trapped in the LGV and rescued were the 76-year-old male driver, another 59-year-old female passenger, and a 35-year-old male passenger, who sustained head, chest and foot injuries and were sent conscious to Tuen Mun Hospital, North Lantau Hospital and Princess Margaret Hospital respectively; the 49-year-old female private-car driver and a 6-year-old boy inside sustained head injuries and were sent conscious to North Lantau Hospital. The LGV driver was arrested on suspicion of dangerous driving causing death and detained for further enquiries; the Special Investigation Team of Traffic, New Territories South is investigating. No Labour Department press release or Work Safety Alert was found. After the 2026-12-22 17:07 HKT scan, dated news reports linked the fatal crash to work transport: HK01 (by 凌逸德, 17:09 HKT, updated 22:14 HKT), TVB News (18:39 HKT) and Dimsum Daily (by Dickson Tam, 19:22 HKT) quoted the Association for the Rights of Industrial Accidents Victims (工業傷亡權益會) stating that the deceased 59-year-old woman (surnamed Lee) was a maintenance worker/labourer (維修雜工 / 維修工人) travelling to work with colleagues in an employer-provided vehicle (company van), with HK01 adding they were heading to a small slope-netting job (斜坡鋪網的小型工程) on Lantau and TVB reporting tools and workers’ helmets scattered at the scene. Discrepancies noted: the official Police press release and HK01 state the LGV was travelling towards Mui Wo and the private car towards Tung Chung, whereas SCMP reported the reverse; the Police press release gives the three surviving LGV occupants’ hospitals as Tuen Mun, North Lantau and Princess Margaret respectively, whereas HK01 and Dimsum Daily report the 76-year-old driver and 35-year-old male passenger went to Princess Margaret Hospital and the surviving 59-year-old female passenger to Tuen Mun Hospital. Status is recorded as reported because the official Police release does not classify the collision as a work accident and no Labour Department statement exists.",
+      "summaryZh": "此條為已報道紀錄；掃描時未見勞工處就此意外發出的新聞公報或職安警示。警方政府新聞公報（2026年12月22日19時21分）將案件列為致命交通意外，未有提及死者職業或涉事車輛是否僱主提供：早上約八時，一名男子駕駛一輛輕型貨車沿東涌路往梅窩方向行駛，當駛至南大嶼郊野公園對開時，懷疑失控與一輛由一名女子駕駛、沿東涌路往東涌方向行駛的私家車相撞。一名五十九歲輕型貨車女乘客被困車內，由消防員救出，無表面傷痕，昏迷被送往北大嶼山醫院救治，於早上九時二十三分被證實死亡。同樣被困的七十六歲輕型貨車男司機、另一名五十九歲的輕型貨車女乘客和一名三十五歲男乘客亦由消防員救出，分別頭、胸和腳傷，清醒並被送往屯門醫院、北大嶼山醫院及瑪嘉烈醫院治理。四十九歲的私家車女司機和私家車內一名六歲男童頭傷，清醒送往北大嶼山醫院治理。該名輕型貨車司機涉嫌危險駕駛引致他人死亡被捕，現正被扣留調查。香港電台中文新聞（2026年12月22日20時40分）報道同一警方案情。香港01（撰文：凌逸德，2026年12月22日17時09分刊登、22時14分更新）及無綫新聞（2026年12月22日18時39分刊登）均引述工業傷亡權益會指，死者為59歲姓李維修雜工／維修工人，事發時與同事乘搭僱主提供的公司客貨車上班，香港01並指原訂到大嶼山進行斜坡鋪網的小型工程；無綫新聞並指現場散落工人帽、用具等。與警方公報有別之處：香港01指76歲姓李男司機及男乘客送往瑪嘉烈醫院、59歲姓張女乘客送往屯門醫院；《南華早報》英文報道指私家車往梅窩方向行駛，與警方公報及香港01所述方向相反。無綫新聞引述工業傷亡權益會總幹事蕭倩文提及《僱員補償條例》（未有述及章節或條文號）。",
+      "legalEn": "None stated in the official Police press release. In the TVB News report, the chief executive of the Association for the Rights of Industrial Accidents Victims, Siu Sin-man (蕭倩文), referred to the Employees’ Compensation Ordinance (《僱員補償條例》) in relation to injury or death while travelling in employer-provided transport (no cap or section number stated in the report).",
+      "legalZh": "警方公報未列明法例、章次或條次；無綫新聞引述工業傷亡權益會總幹事蕭倩文提及《僱員補償條例》（未列明章節或條文號）。",
+      "sourceNote": "",
+      "status": "reported",
+      "officialSource": "None (no Labour Department press release or Work Safety Alert on this incident was found at this scan, 2026-12-23 09:04 HKT; Hong Kong Police Force press releases P2026122200613 / P2026122200614 issued at 19:21 HKT on 22 December 2026 classified the event as a fatal traffic accident without stating work-relatedness or occupation). Named, dated news reports linking the vehicle to employer-provided work transport (published after the 2026-12-22 17:07 HKT scan): HK01, by 凌逸德, published 22 December 2026 at 17:09 HKT, updated at 22:14 HKT: https://www.hk01.com/%E7%AA%81%E7%99%BC/60424775/%E6%9D%B1%E6%B6%8C%E9%81%93%E8%BB%8A%E7%A6%8D-%E8%B2%A8van%E7%82%BA%E5%85%AC%E5%8F%B8%E8%BB%8A%E6%8E%A5%E5%B7%A5%E4%BA%BA%E4%B8%8A%E7%8F%AD-%E6%85%98%E6%AD%BB59%E6%AD%B2%E5%A9%A6%E4%BB%BB%E8%81%B7%E7%B6%AD%E4%BF%AE%E9%9B%9C%E5%B7%A5 TVB News (無綫新聞), published 22 December 2026 at 18:39 HKT: https://news.tvb.com/tc/1213264-%E6%9D%B1%E6%B6%8C%E9%81%93%E5%85%A9%E8%BB%8A%E8%BF%8E%E9%A0%AD%E7%9B%B8%E6%92%9E%E4%B8%80%E6%AD%BB%E4%BA%94%E5%82%B7%E6%93%9A%E6%82%89%E6%AD%BB%E8%80%85%E7%82%BA%E7%B6%AD%E4%BF%AE%E5%B7%A5%E4%BA%BA%E6%AD%A3%E4%B9%98%E5%85%AC%E5%8F%B8%E8%BB%8A%E4%B8%8A%E7%8F%AD Dimsum Daily, by Dickson Tam, published 22 December 2026 at 19:22 HKT: https://www.dimsumdaily.hk/female-maintenance-worker-surnamed-lee-59-killed-in-tung-chung-road-crash-on-lantau-island/ RTHK Chinese, published 22 December 2026 at 20:40 HKT (no work-relatedness stated): https://news.rthk.hk/rthk/ch/component/k2/1882496-20261222.htm South China Morning Post, by Edith Lin and Danny Mok, published 22 December 2026 at 11:47 HKT, updated at 22:17 HKT (no work-relatedness stated in excerpt read): https://www.scmp.com/news/hong-kong/society/article/3378934/woman-dead-3-others-injured-after-car-and-van-collide-hong-kongs-lantau-island",
+      "updatesEn": [],
+      "updatesZh": [],
+      "sources": [
+        {
+          "title": "HK01 report (Chinese), by 凌逸德, published 17:09 HKT, updated 22:14 HKT, 22 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60424775/%E6%9D%B1%E6%B6%8C%E9%81%93%E8%BB%8A%E7%A6%8D-%E8%B2%A8van%E7%82%BA%E5%85%AC%E5%8F%B8%E8%BB%8A%E6%8E%A5%E5%B7%A5%E4%BA%BA%E4%B8%8A%E7%8F%AD-%E6%85%98%E6%AD%BB59%E6%AD%B2%E5%A9%A6%E4%BB%BB%E8%81%B7%E7%B6%AD%E4%BF%AE%E9%9B%9C%E5%B7%A5"
+        },
+        {
+          "title": "TVB News report (Chinese), published 18:39 HKT, 22 December 2026",
+          "site": "news.tvb.com",
+          "href": "https://news.tvb.com/tc/1213264-%E6%9D%B1%E6%B6%8C%E9%81%93%E5%85%A9%E8%BB%8A%E8%BF%8E%E9%A0%AD%E7%9B%B8%E6%92%9E%E4%B8%80%E6%AD%BB%E4%BA%94%E5%82%B7%E6%93%9A%E6%82%89%E6%AD%BB%E8%80%85%E7%82%BA%E7%B6%AD%E4%BF%AE%E5%B7%A5%E4%BA%BA%E6%AD%A3%E4%B9%98%E5%85%AC%E5%8F%B8%E8%BB%8A%E4%B8%8A%E7%8F%AD"
+        },
+        {
+          "title": "Dimsum Daily report (English), by Dickson Tam, published 19:22 HKT, 22 December 2026",
+          "site": "dimsumdaily.hk",
+          "href": "https://www.dimsumdaily.hk/female-maintenance-worker-surnamed-lee-59-killed-in-tung-chung-road-crash-on-lantau-island/"
+        },
+        {
+          "title": "RTHK Chinese report, published 20:40 HKT, 22 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882496-20261222.htm"
+        },
+        {
+          "title": "South China Morning Post report (English), by Edith Lin and Danny Mok, published 11:47 HKT, updated 22:17 HKT, 22 December 2026",
+          "site": "www.scmp.com",
+          "href": "https://www.scmp.com/news/hong-kong/society/article/3378934/woman-dead-3-others-injured-after-car-and-van-collide-hong-kongs-lantau-island"
+        }
+      ],
+      "patternKey": "vehicle"
+    },
+    {
       "id": "2026-12-21-kaitak-sports-park-led-screen",
       "datetime": "2026-12-21, about 13:30 HKT (Kai Tak Sports Park, as reported by RTHK; the Police were told of about 2 pm; Oriental Daily stated 2:12 pm)",
       "type": "incident",
@@ -13,8 +116,18 @@
       "sourceNote": "",
       "status": "reported",
       "officialSource": "No Labour Department press release or Work Safety Alert on this incident was found at this scan (2026-12-22 09:02 HKT). Dated news reports, none stating a byline: Oriental Daily (on.cc), published 21 December 2026 at 18:00 HKT, updated 21:04 HKT: https://hk.on.cc/hk/bkn/cnt/news/20261221/bkn-20261221180029547-1221_00822_001.html Sing Tao Headline, published 21 December 2026 at 18:48 HKT, updated 21:00 HKT: https://www.stheadline.com/breaking-news/3650490/啟德主場館冧LED螢幕-男職員被擊中-昏迷送院搶救後回復知覺 RTHK Chinese, 21 December 2026, 19:17 HKT: https://news.rthk.hk/rthk/ch/component/k2/1882356-20261221.htm HK01, published 21 December 2026 at 20:39 HKT, updated 21:16 HKT (only the headline and description were readable): https://www.hk01.com/突發/60424420/啟德墮螢幕意外-演唱會後運送每塊7公斤led-突滑落擊中工人頭部 RTHK Chinese, 21 December 2026, 21:00 HKT: https://news.rthk.hk/rthk/ch/component/k2/1882366-20261221.htm RTHK English, 21 December 2026, 21:43 HKT: https://news.rthk.hk/rthk/en/component/k2/1882369-20261221.htm Dot News (點新聞), published 21 December 2026 at 23:14 HKT, updated 23:25 HKT: https://www.dotdotnews.com/a/202612/21/AP6b294245e4b076e7d573838d.html",
-      "updatesEn": [],
-      "updatesZh": [],
+      "updatesEn": [
+        {
+          "key": "Update (2026-12-22 17:07 HKT)",
+          "value": "After the previous routine scan at 2026-12-22 09:02 HKT, dated news reports added attributed details of the condition of the injured worker and of how the screens fell. No Labour Department press release or Work Safety Alert on this incident was found at this scan. Ming Pao (Daily Ming Pao, 港聞), dated 22 December 2026, labelled 【明報專訊】 and stating no byline and no publication time (https://news.mingpao.com/pns/港聞/article/20261222/s00002/1797876760799/啟德主場館墜顯示屏-工人遭擊中一度昏迷), stated that the Police received a report at about 2 pm on 21 December that a display screen in the main stadium of Kai Tak was suspected to have fallen from about 2 metres and struck the head of a 20-year-old male worker, who was suspected to have suffered a spinal injury (疑脊椎受傷) and fell unconscious, later regained consciousness, and was taken by ambulance to Queen Elizabeth Hospital, where his condition was serious (情况嚴重) after treatment; that, according to the investigation, the worker was dismantling display screens when a screen about 1 metre by 0.5 metre and about 7.6 kg suddenly slipped and struck his head, and he fell to the ground unconscious; and that the case was classified as an industrial accident with injury. Ming Pao also stated that Kai Tak Sports Park replied that a staff member of a contractor hired by the event organiser was injured while carrying out dismantling work in the main stadium; that the park had notified the relevant departments and reported to the Police; that, on preliminary understanding, the worker was wearing a safety helmet and was conscious when sent to hospital; and that the park had required the contractor to suspend the relevant works and would cooperate with the investigation. South China Morning Post, by Kristen Cheung, published 21 December 2026 at 8:50 pm and updated 22 December 2026 at 12:21 am (https://www.scmp.com/news/hong-kong/society/article/3378884/hong-kong-worker-injured-after-giant-tv-display-falls-kai-tak-stadium), stated that a worker remained in a serious condition in hospital after being hit on the head in an accident involving falling television displays at Kai Tak Stadium; that the Police said they received a report at 2:12 pm that equipment slipped and fell about 2 metres inside the stadium, striking the worker; and that a source said a colleague of the worker was at a height of about 20 metres, manually lowering three LED screens tied together when they suddenly dropped. Hong Kong Free Press, by James Lee, 22 December 2026 at 12:59 HKT (https://hongkongfp.com/2026/12/22/a-display-monitor-at-hong-kongs-flagship-events-stadium-has-fallen-from-a-height-of-two-metres-onto-a-workers-head-injuring-his-spine/), stated that a display monitor had fallen from a height of 2 metres onto a worker’s head, injuring his spine; that an initial investigation found that the 20-year-old worker was dismantling display screens at Kai Tak Stadium when one of them, measuring 1 metre by half a metre and weighing about 7.6 kg, fell and hit him on the head, knocking him unconscious; that the Police received a report at around 2 pm on Monday, and officers said at a briefing later that day that, after regaining consciousness, the man was taken to Queen Elizabeth Hospital and the incident was classified as an industrial accident involving injury; and that Kai Tak Sports Park said the contractor’s worker was injured during dismantling work at about 1:30 pm, that the worker was wearing a safety helmet, and that the contractor had been instructed to suspend the works. The South China Morning Post account was published before the 09:02 HKT scan but had not been entered in this register. The accounts of the worker’s condition after treatment (serious, according to Ming Pao and the South China Morning Post) and of the spinal injury (suspected, according to Ming Pao; stated by Hong Kong Free Press) are attributed news accounts, not a Labour Department or hospital finding. The source’s account of a colleague lowering the screens from about 20 metres differs from the earlier account that three tied-together screens had been placed on the ground. The status remains reported."
+        }
+      ],
+      "updatesZh": [
+        {
+          "key": "Update（2026-12-22 17:07 香港時間）",
+          "value": "上次例行掃描（2026年12月22日09時02分香港時間）之後，註有日期的新聞報道補充了傷者情况及屏幕墮下經過的轉述說法。掃描時未見勞工處就此意外發出的新聞公報或職安警示。明報（每日明報港聞，日期為2026年12月22日，標明【明報專訊】，沒有寫出作者及刊登時間：https://news.mingpao.com/pns/港聞/article/20261222/s00002/1797876760799/啟德主場館墜顯示屏-工人遭擊中一度昏迷）指，警方昨午2時許接報，指啟德主場館一個顯示屏懷疑從兩米高處墜下，擊中一名20歲男工人頭部，疑脊椎受傷暈倒，之後恢復知覺，由救護車送往伊利沙伯醫院，經治理後情况嚴重；據調查，事主當時進行拆除顯示屏工作，其間一塊約1米乘0.5米、重約7.6公斤的顯示屏突然滑落，擊中其頭部，倒地昏迷；案件列作工業意外有人受傷。明報並指，啟德體育園回覆稱，由活動主辦方聘用的承辦商一名工作人員，在啟德主場館進行拆卸工程時受傷；園方事後已按機制通知相關部門及報警；初步了解，事主當時有戴安全頭盔，清醒送院；啟德體育園已要求承辦商暫停相關工程，會配合調查。《南華早報》（英文，Kristen Cheung，2026年12月21日晚上8時50分刊登，12月22日凌晨0時21分更新：https://www.scmp.com/news/hong-kong/society/article/3378884/hong-kong-worker-injured-after-giant-tv-display-falls-kai-tak-stadium）指，一名工人在啟德主場館被墮下的電視顯示屏擊中頭部後，在醫院情况仍然嚴重；警方表示於下午2時12分接報，指場館內有設備滑落，從約2米高處墮下，擊中該工人；一名消息人士稱，該工人的一名同事當時在約20米高處，以人手吊下3塊綁在一起的LED屏幕，期間屏幕突然墮下。Hong Kong Free Press（英文，James Lee，2026年12月22日香港時間12時59分：https://hongkongfp.com/2026/12/22/a-display-monitor-at-hong-kongs-flagship-events-stadium-has-fallen-from-a-height-of-two-metres-onto-a-workers-head-injuring-his-spine/）指，一塊顯示屏從2米高處墮下擊中一名工人頭部，令其脊椎受傷；初步調查發現，該名20歲工人在啟德主場館拆卸顯示屏期間，其中一塊約1米乘半米、重約7.6公斤的顯示屏墮下擊中其頭部，令他昏迷；警方周一午後2時左右接報，警員當日較後在簡報會表示，該男子恢復知覺後被送往伊利沙伯醫院，事件列作工業意外有人受傷；啟德體育園表示，承辦商工人約下午1時半在拆卸工程期間受傷，當時有佩戴安全頭盔，園方已要求承辦商暫停工程。《南華早報》的報道在09時02分掃描前已刊登，但此前未記入本登記冊。關於傷者治理後情况（明報及《南華早報》指嚴重）及脊椎受傷（明報指疑脊椎受傷；Hong Kong Free Press指脊椎受傷）的說法，均為新聞報道的轉述，並非勞工處或醫院的判定。消息人士關於同事在約20米高處吊下屏幕的說法，與早前3塊綁好的屏幕放置於地面的說法不同。狀態維持已報道。"
+        }
+      ],
       "sources": [
         {
           "title": "Oriental Daily (on.cc) report (Chinese), published 18:00 HKT, updated 21:04 HKT, 21 December 2026, no byline stated",
@@ -3885,6 +3998,7 @@
       "key": "plant",
       "label": "起重或機械",
       "ids": [
+        "2026-12-23-tseung-kwan-o-fatal-work-accident",
         "2026-09-04-inconstruction",
         "2026-06-29-highly-concerned-about-fatal-work-accident-that",
         "2026-06-wsa-worker-struck-by-overturned-excavator",
@@ -3911,6 +4025,7 @@
       "key": "vehicle",
       "label": "車輛或倒車",
       "ids": [
+        "2026-12-22-tungchung-road-van-collision",
         "2026-12-10-oldpeak-tailgate",
         "2026-11-05-shatin",
         "2026-07-wsa-crushed-by-minibus-during-inspection",
