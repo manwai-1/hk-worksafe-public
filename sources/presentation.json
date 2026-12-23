@@ -1,6 +1,83 @@
 {
   "records": [
     {
+      "id": "2026-12-23-tseung-kwan-o-fatal-work-accident",
+      "titleEn": "Labour Department investigates fatal work accident in Tseung Kwan O",
+      "sources": [
+        {
+          "title": "HKSAR Government press release (Labour Department, English), issued 23 December 2026, 15:03 HKT",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/23/P2026122300423.htm"
+        },
+        {
+          "title": "香港特別行政區政府新聞公報（勞工處，中文），2026年12月23日15時03分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/23/P2026122300422.htm"
+        },
+        {
+          "title": "RTHK Chinese report (1882582), published 14:19 HKT, 23 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882582-20261223.htm"
+        },
+        {
+          "title": "RTHK Chinese report (1882590), published 15:20 HKT, 23 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882590-20261223.htm"
+        },
+        {
+          "title": "RTHK English report (1882585), published 15:07 HKT, 23 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/en/component/k2/1882585-20261223.htm"
+        },
+        {
+          "title": "HK01 report (Chinese), by 馬耀文, published 13:54 HKT, updated 15:07 HKT, 23 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60425057/%E5%B0%87%E8%BB%8D%E6%BE%B3%E5%9C%B0%E7%9B%A4%E7%94%B7%E5%B7%A5%E8%A2%AB%E5%9B%B0%E8%B5%B7%E9%87%8D%E6%A9%9F-%E7%95%B6%E5%A0%B4%E4%B8%8D%E6%B2%BB"
+        },
+        {
+          "title": "Oriental Daily (on.cc) report (Chinese), published 13:49 HKT, 23 December 2026",
+          "site": "hk.on.cc",
+          "href": "https://hk.on.cc/hk/bkn/cnt/news/20261223/bkn-20261223134929286-1223_00822_001.html"
+        },
+        {
+          "title": "Wen Wei Po report (Chinese), by 蕭景源, published 15:08 HKT, 23 December 2026",
+          "site": "wenweipo.com",
+          "href": "https://www.wenweipo.com/a/202612/23/AP6b2b7377e4b005bed4cb003b.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-tungchung-road-van-collision",
+      "titleEn": "Fatal head-on collision on Tung Chung Road, Lantau South, killing a 59-year-old female maintenance worker travelling to work in an employer-provided light goods vehicle",
+      "sources": [
+        {
+          "title": "HK01 report (Chinese), by 凌逸德, published 17:09 HKT, updated 22:14 HKT, 22 December 2026",
+          "site": "hk01.com",
+          "href": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60424775/%E6%9D%B1%E6%B6%8C%E9%81%93%E8%BB%8A%E7%A6%8D-%E8%B2%A8van%E7%82%BA%E5%85%AC%E5%8F%B8%E8%BB%8A%E6%8E%A5%E5%B7%A5%E4%BA%BA%E4%B8%8A%E7%8F%AD-%E6%85%98%E6%AD%BB59%E6%AD%B2%E5%A9%A6%E4%BB%BB%E8%81%B7%E7%B6%AD%E4%BF%AE%E9%9B%9C%E5%B7%A5"
+        },
+        {
+          "title": "TVB News report (Chinese), published 18:39 HKT, 22 December 2026",
+          "site": "news.tvb.com",
+          "href": "https://news.tvb.com/tc/1213264-%E6%9D%B1%E6%B6%8C%E9%81%93%E5%85%A9%E8%BB%8A%E8%BF%8E%E9%A0%AD%E7%9B%B8%E6%92%9E%E4%B8%80%E6%AD%BB%E4%BA%94%E5%82%B7%E6%93%9A%E6%82%89%E6%AD%BB%E8%80%85%E7%82%BA%E7%B6%AD%E4%BF%AE%E5%B7%A5%E4%BA%BA%E6%AD%A3%E4%B9%98%E5%85%AC%E5%8F%B8%E8%BB%8A%E4%B8%8A%E7%8F%AD"
+        },
+        {
+          "title": "Dimsum Daily report (English), by Dickson Tam, published 19:22 HKT, 22 December 2026",
+          "site": "dimsumdaily.hk",
+          "href": "https://www.dimsumdaily.hk/female-maintenance-worker-surnamed-lee-59-killed-in-tung-chung-road-crash-on-lantau-island/"
+        },
+        {
+          "title": "RTHK Chinese report, published 20:40 HKT, 22 December 2026",
+          "site": "news.rthk.hk",
+          "href": "https://news.rthk.hk/rthk/ch/component/k2/1882496-20261222.htm"
+        },
+        {
+          "title": "South China Morning Post report (English), by Edith Lin and Danny Mok, published 11:47 HKT, updated 22:17 HKT, 22 December 2026",
+          "site": "www.scmp.com",
+          "href": "https://www.scmp.com/news/hong-kong/society/article/3378934/woman-dead-3-others-injured-after-car-and-van-collide-hong-kongs-lantau-island"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-kaitak-sports-park-led-screen",
       "titleEn": "Male worker injured when an LED screen struck him during dismantling work in the main stadium of Kai Tak Sports Park",
       "sources": [
@@ -2411,6 +2488,7 @@
       "key": "plant",
       "label": "起重或機械",
       "ids": [
+        "2026-12-23-tseung-kwan-o-fatal-work-accident",
         "2026-09-04-inconstruction",
         "2026-06-29-highly-concerned-about-fatal-work-accident-that",
         "2026-06-wsa-worker-struck-by-overturned-excavator",
@@ -2437,6 +2515,7 @@
       "key": "vehicle",
       "label": "車輛或倒車",
       "ids": [
+        "2026-12-22-tungchung-road-van-collision",
         "2026-12-10-oldpeak-tailgate",
         "2026-11-05-shatin",
         "2026-07-wsa-crushed-by-minibus-during-inspection",
