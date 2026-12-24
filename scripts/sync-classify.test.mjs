@@ -382,19 +382,35 @@ function withJanuary2027(texts) {
   };
 }
 
+function appendAfterFirstRecord(markdown, line) {
+  const recordsAt = markdown.search(/^## Records\s*$/m);
+  if (recordsAt < 0) throw new Error("沒有 Records");
+  const bodyAt = markdown.indexOf("\n", recordsAt) + 1;
+  const head = markdown.slice(0, bodyAt);
+  const body = markdown.slice(bodyAt);
+  const firstAt = body.search(/^### /m);
+  if (firstAt < 0) throw new Error("沒有紀錄");
+  const nextRel = body.slice(firstAt + 1).search(/^### /m);
+  const end = nextRel < 0 ? body.length : firstAt + 1 + nextRel;
+  const record = body.slice(firstAt, end);
+  const trimmed = record.replace(/\s+$/, "");
+  const gap = record.slice(trimmed.length);
+  return head + body.slice(0, firstAt) + trimmed + "\n" + line + gap + body.slice(end);
+}
+
 function withUpdate(texts) {
-  // Insert on the first record. Its status stamp is the last field. The first
-  // "- **Status:** official" in this snapshot is followed by a real Update, so
-  // a fixture line there is a rewrite rather than an append.
+  // Append after the last existing line of the first record, including any
+  // real dated Update already sitting after Status / ZH source status.
+  // Inserting before those stamps is a rewrite once a later Update exists.
   return {
     ...texts,
-    register: texts.register.replace(
-      /- \*\*Status:\*\* \S+/,
-      "- **Update (2098-12-31 23:59 HKT):** Fixture dated line, not an official fact.\n$&",
+    register: appendAfterFirstRecord(
+      texts.register,
+      "- **Update (2098-12-31 23:59 HKT):** Fixture dated line, not an official fact.",
     ),
-    summaries: texts.summaries.replace(
-      "- **ZH source status:**",
-      "- **Update（2098-12-31 23:59 香港時間）：** 測試用日期更新，不是官方事實。\n- **ZH source status:**",
+    summaries: appendAfterFirstRecord(
+      texts.summaries,
+      "- **Update（2098-12-31 23:59 香港時間）：** 測試用日期更新，不是官方事實。",
     ),
   };
 }
