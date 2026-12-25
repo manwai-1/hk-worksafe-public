@@ -23,6 +23,26 @@
           "title": "勞工處指引索引（中文）",
           "site": "labour.gov.hk",
           "href": "https://www.labour.gov.hk/tc/public/content2_8c.htm"
+        },
+        {
+          "title": "Official page (English)",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/eng/public/od/GN_MEWP.htm"
+        },
+        {
+          "title": "官方網頁（中文）",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/tc/public/od/GN_MEWP.htm"
+        },
+        {
+          "title": "Guidance PDF (English)",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/eng/public/os/C/EWP.pdf"
+        },
+        {
+          "title": "指引 PDF（中文）",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/tc/public/pdf/os/C/EWP.pdf"
         }
       ]
     },
