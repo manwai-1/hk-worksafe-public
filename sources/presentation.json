@@ -1,6 +1,32 @@
 {
   "records": [
     {
+      "id": "2026-12-24-mewp-guidance-training-grace-period-extension",
+      "titleEn": "Extension of grace period for operator training requirements set out in \"Guidance Notes on Safe Use of Mobile Elevating Work Platforms\"",
+      "sources": [
+        {
+          "title": "HKSAR Government press release (Labour Department, English), issued 24 December 2026, 10:30 HKT",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/24/P2026122300230.htm"
+        },
+        {
+          "title": "香港特別行政區政府新聞公報（勞工處，中文），2026年12月24日10時30分發出",
+          "site": "info.gov.hk",
+          "href": "https://www.info.gov.hk/gia/general/202612/24/P2026122300228.htm"
+        },
+        {
+          "title": "Labour Department guidance notes index (English)",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/eng/public/content2_8c.htm"
+        },
+        {
+          "title": "勞工處指引索引（中文）",
+          "site": "labour.gov.hk",
+          "href": "https://www.labour.gov.hk/tc/public/content2_8c.htm"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-tseung-kwan-o-fatal-work-accident",
       "titleEn": "Labour Department investigates fatal work accident in Tseung Kwan O",
       "sources": [
@@ -2607,6 +2633,7 @@
       "key": "other",
       "label": "其他",
       "ids": [
+        "2026-12-24-mewp-guidance-training-grace-period-extension",
         "2026-12-wsa-suspected-chemical-poisoning-adhesive",
         "2026-12-15-tokwawan-lokshan-collapse",
         "2026-12-08-suntak-extinguisher",
