@@ -149,6 +149,66 @@ check("identical living snapshot is noop", () => {
   assertAction(result, "noop");
 });
 
+function appendAfterFirstRecord(markdown, line) {
+  const marker = markdown.search(/^## Records\s*$/m);
+  if (marker < 0) throw new Error("沒有 ## Records");
+  const head = markdown.slice(0, marker);
+  const body = markdown.slice(marker);
+  const firstAt = body.search(/^### /m);
+  if (firstAt < 0) throw new Error("沒有紀錄");
+  const nextRel = body.slice(firstAt + 1).search(/^### /m);
+  const end = nextRel < 0 ? body.length : firstAt + 1 + nextRel;
+  const record = body.slice(firstAt, end);
+  const trimmed = record.replace(/\s+$/, "");
+  const gap = record.slice(trimmed.length);
+  return head + body.slice(0, firstAt) + trimmed + "\n" + line + gap + body.slice(end);
+}
+
+check("rerunning the deposited 106-record snapshot is noop", () => {
+  const production = loadTexts(root);
+  const assembled = assemble(production);
+  if (assembled.errors.length) throw new Error(assembled.errors.join("\n"));
+  if (assembled.records.length !== 106) throw new Error("record count " + assembled.records.length);
+  const result = deposit(production, production);
+  assertAction(result, "noop");
+  if (result.classified?.kind !== "none") {
+    throw new Error(JSON.stringify({ kind: result.classified?.kind, plan: result.decision }));
+  }
+});
+
+check("later scan that only appends a dated update is append", () => {
+  const baseline = loadTexts(root);
+  const assembled = assemble(baseline);
+  if (assembled.records.length !== 106) throw new Error("record count " + assembled.records.length);
+  const living = {
+    ...baseline,
+    register: appendAfterFirstRecord(
+      baseline.register,
+      "- **Update (2098-12-31 23:59 HKT):** Fixture dated line, not an official fact.",
+    ),
+    summaries: appendAfterFirstRecord(
+      baseline.summaries,
+      "- **Update（2098-12-31 23:59 香港時間）：** 測試用日期更新，不是官方事實。",
+    ),
+  };
+  const result = deposit(baseline, living);
+  assertAction(result, "deposit");
+  if (!result.texts.register.includes("Fixture dated line, not an official fact.")) {
+    throw new Error("missing register append");
+  }
+  if (!result.texts.summaries.includes("測試用日期更新，不是官方事實。")) {
+    throw new Error("missing zh append");
+  }
+  const statusLine = "- **ZH source status:** fetched（2026-12-29 09:04 香港時間）\n\n- **Update（2026-12-29 17:10 香港時間）：**";
+  if (!result.texts.summaries.includes(statusLine)) {
+    throw new Error("ZH source status blank line after the stamp was not kept");
+  }
+  const classified = classify(baseline, result.texts);
+  if (classified.kind !== "append" || plan(classified) !== "publish") {
+    throw new Error(JSON.stringify({ kind: classified.kind, plan: plan(classified), modified: classified.modified }));
+  }
+});
+
 check("append-only dated update is deposited", () => {
   const baseline = toy({ extraRegister: publishedUpdate, extraZh: publishedZhUpdate });
   const living = toy({

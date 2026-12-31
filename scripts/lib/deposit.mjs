@@ -231,7 +231,8 @@ function appendLivingUpdates(baselineChunk, livingRaw, notes, id, side) {
 }
 
 function replaceZhStatus(chunk, livingRaw) {
-  const livingStatus = (fieldBlocks(livingRaw).find((block) => block.key === "ZH source status") || {}).text;
+  const livingBlock = (fieldBlocks(livingRaw).find((block) => block.key === "ZH source status") || {}).text || "";
+  const livingStatus = livingBlock.split("\n")[0];
   if (!livingStatus) return chunk;
   const match = chunk.match(/^- \*\*ZH source status[:：]\*\*.*$/m);
   if (!match) return chunk;
